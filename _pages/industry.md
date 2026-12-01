@@ -16,6 +16,7 @@ nav_order: 3
     <p><strong>Research Assistant</strong> | Jan 2021 &ndash; Present</p>
     <p>Developing a cognitively plausible neural-symbolic parser for syntactic disambiguation in Minimalist Grammar, in collaboration with <a href="https://www.cs.arizona.edu/person/sandiway-fong">Sandiway Fong</a> at the University of Arizona. This work bridges formal linguistics and neural computation, exploring how symbolic grammatical constraints can be integrated with learned representations.</p>
     <p>Published at <strong>ICAART 2026</strong>: <a href="https://doi.org/10.5220/0014481700004052">"A Cognitively Plausible Neural-Symbolic Model for Syntactic Disambiguation in Minimalist Grammar."</a></p>
+    <p>To appear in Springer <strong>Lecture Notes in Artificial Intelligence</strong> (Dec 2026): "Processing Structural Ambiguity in Minimalist Grammar," with Hilton Alers-Valent&iacute;n and Sandiway Fong.</p>
     <p>Presentations: <a href="https://doi.org/10.5281/zenodo.19342701">"How do Humans Interpret Sentences?"</a> (ICAART) &bull; <a href="https://doi.org/10.5281/zenodo.14246313">"Hybrid Architecture Symbolic Parser and Neural Lexicon"</a> (IAP Poster) &bull; <a href="https://doi.org/10.5281/zenodo.14241654">"Bayesian N-gram Model for HASPNeL Lexical Likelihood Estimator"</a> (Workshop)</p>
     <p><a href="https://www.uprm.edu/portada/2022/12/16/nsf-computacion/" target="_blank">Featured in UPRM's NSF computing research article &rarr;</a></p>
   </div>

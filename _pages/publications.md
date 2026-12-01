@@ -15,8 +15,7 @@ nav_order: 2
 
 <div class="publications">
 
-{% bibliography --query @inproceedings* %}
-{% bibliography --query @conference* %}
+{% bibliography --query @inproceedings* @conference* %}
 
 </div>
 
