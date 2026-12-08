@@ -80,7 +80,12 @@ ul.task-list input[type="checkbox"] {
 
 @media (min-width: 576px) {
   .profile {
-    width: 30%;
+    width: 22%;
+    min-width: 180px;
+
+    .more-info {
+      font-size: 0.8rem;
+    }
 
     .address {
       p {

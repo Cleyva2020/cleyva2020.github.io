@@ -3,8 +3,7 @@
     "name": "Carlos A. Leyva-Capote",
     "label": "Researcher",
     "image": "",
-    "email": "carlos.leyva@upr.edu",
-    "phone": "(787) 368-9541",
+    "email": "cleyva2020@gmail.com",
     "summary": "Applied Mathematics M.S. student at UPRM researching computational cognitive modeling, neural-symbolic AI, and natural language processing.",
     "location": {
       "city": "Mayag\u00fcez",
@@ -55,9 +54,7 @@
       "startDate": "2022-05-01",
       "endDate": "2022-08-01",
       "summary": "",
-      "highlights": [
-        "Delivered end-to-end NLU feature for proactive assistive suggestions in Google Workspace."
-      ]
+      "highlights": ["Delivered end-to-end NLU feature for proactive assistive suggestions in Google Workspace."]
     },
     {
       "name": "Johns Hopkins University Applied Physics Laboratory (JHU APL)",
@@ -103,9 +100,7 @@
       "startDate": "2021-01-01",
       "endDate": "",
       "summary": "",
-      "highlights": [
-        "Developing a cognitively plausible neural-symbolic parser for syntactic disambiguation."
-      ]
+      "highlights": ["Developing a cognitively plausible neural-symbolic parser for syntactic disambiguation."]
     },
     {
       "name": "National Science Foundation LREU",
@@ -125,9 +120,7 @@
       "startDate": "2021-02-01",
       "endDate": "2021-12-01",
       "summary": "",
-      "highlights": [
-        "Fine-tuned ASR models via supervised teacher-student distillation, achieving 48% WER for extreme dysarthria."
-      ]
+      "highlights": ["Fine-tuned ASR models via supervised teacher-student distillation, achieving 48% WER for extreme dysarthria."]
     }
   ],
   "volunteer": [],
@@ -158,10 +151,7 @@
       "endDate": "2025-05-01",
       "score": "3.83",
       "courses": [],
-      "highlights": [
-        "Specialization: Curricular Sequence in Cognitive Science",
-        "GPA: 3.83 / 4.00, Magna Cum Laude"
-      ]
+      "highlights": ["Specialization: Curricular Sequence in Cognitive Science", "GPA: 3.83 / 4.00, Magna Cum Laude"]
     }
   ],
   "awards": [
@@ -218,41 +208,31 @@
       "name": "Languages",
       "level": "",
       "icon": "fa-solid fa-code",
-      "keywords": [
-        "Python", "C++", "C", "Java", "C#", "R", "MATLAB", "SQL", "LaTeX"
-      ]
+      "keywords": ["Python", "C++", "C", "Java", "C#", "R", "MATLAB", "SQL", "LaTeX"]
     },
     {
       "name": "Deep Learning",
       "level": "",
       "icon": "fa-solid fa-brain",
-      "keywords": [
-        "PyTorch", "JAX", "TensorFlow", "Hugging Face", "Unity"
-      ]
+      "keywords": ["PyTorch", "JAX", "TensorFlow", "Hugging Face", "Unity"]
     },
     {
       "name": "Scientific Computing",
       "level": "",
       "icon": "fa-solid fa-chart-line",
-      "keywords": [
-        "NumPy", "Pandas", "Scikit-learn", "Tidyverse (R)", "Plotly"
-      ]
+      "keywords": ["NumPy", "Pandas", "Scikit-learn", "Tidyverse (R)", "Plotly"]
     },
     {
       "name": "Infrastructure & Tools",
       "level": "",
       "icon": "fa-solid fa-server",
-      "keywords": [
-        "Linux", "Git", "SLURM (HPC)", "Google Cloud Platform (GCP)", "Docker"
-      ]
+      "keywords": ["Linux", "Git", "SLURM (HPC)", "Google Cloud Platform (GCP)", "Docker"]
     },
     {
       "name": "Research Methodologies",
       "level": "",
       "icon": "fa-solid fa-flask",
-      "keywords": [
-        "Neural-Symbolic AI", "Multimodal AI", "Bayesian Inference", "NLP"
-      ]
+      "keywords": ["Neural-Symbolic AI", "Multimodal AI", "Bayesian Inference", "NLP"]
     }
   ],
   "languages": [
@@ -271,20 +251,12 @@
     {
       "name": "Computational Cognitive Modeling",
       "icon": "fa-solid fa-brain",
-      "keywords": [
-        "Inductive Biases",
-        "Cognitive AI",
-        "Language Understanding"
-      ]
+      "keywords": ["Inductive Biases", "Cognitive AI", "Language Understanding"]
     },
     {
       "name": "Neural-Symbolic AI",
       "icon": "fa-solid fa-diagram-project",
-      "keywords": [
-        "Hybrid Architectures",
-        "Minimalist Grammar",
-        "Compositional Semantics"
-      ]
+      "keywords": ["Hybrid Architectures", "Minimalist Grammar", "Compositional Semantics"]
     }
   ],
   "references": [],

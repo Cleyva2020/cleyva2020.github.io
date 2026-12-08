@@ -12,7 +12,7 @@ profile:
   more_info: >
     <p>University of Puerto Rico</p>
     <p>Mayag&uuml;ez, PR</p>
-    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:carlos.leyva@upr.edu">carlos.leyva@upr.edu</a></p>
+    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:cleyva2020@gmail.com">cleyva2020@gmail.com</a></p>
     <p><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/carlos-leyva-capote" target="_blank">LinkedIn</a></p>
 
 selected_papers: true
@@ -32,6 +32,6 @@ latest_posts:
 
 I am interested in using **computational cognitive modeling** to reveal our inductive biases and leverage those insights to build better learning systems (**Cognitive AI**). My work spans **language** as a medium for understanding cognition, and **neural-symbolic approaches** that bridge connectionist and symbolic paradigms.
 
-I've worked with [Hilton Alers-Valent&iacute;n](https://www.uprm.edu/p/linguistica/hilton) and [Sandiway Fong](https://sandiway.arizona.edu/) on building a [Competence](https://sandiway.arizona.edu/smtparser/index.html) and [Performance Model (HASPNeL) of Language](https://www.uprm.edu/cps-iot/nlp/).
+I worked with [Hilton Alers-Valent&iacute;n](https://www.uprm.edu/p/linguistica/hilton) and [Sandiway Fong](https://sandiway.arizona.edu/) building a [Competence](https://sandiway.arizona.edu/smtparser/index.html) and [Performance Model (HASPNeL) of Language](https://www.uprm.edu/cps-iot/nlp/).
 
 I am **co-founder and CTO** of [Runa Labs](https://www.joinruna.com), helping companies put AI to work, starting with meetings as searchable company memory.

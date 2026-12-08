@@ -14,11 +14,7 @@ nav_order: 3
   <div class="col-md-10 col-9">
     <h4 class="mb-1">Runa Labs</h4>
     <p><strong>Co-Founder &amp; CTO</strong> | May 2026 &ndash; Present</p>
-    <ul>
-      <li>Built the ASR pipeline behind botless meeting transcription at 50% lower cost than the industry standard.</li>
-      <li>Built an end-to-end eval harness for AI coding agents: VMs run Runa beside live meeting clients, replaying scripted calls so every change is scored on transcription and speaker attribution against ground truth.</li>
-      <li>Interviewed hundreds of users, translating their feedback into product requirements and roadmap priorities.</li>
-    </ul>
+    <p>Built the ASR pipeline behind botless meeting transcription at 50% lower cost than the industry standard. Built an end-to-end eval harness for AI coding agents: VMs run Runa beside live meeting clients, replaying scripted calls so every change is scored on transcription and speaker attribution against ground truth. Interviewed hundreds of users, translating their feedback into product requirements and roadmap priorities.</p>
     <p>Featured in: <a href="https://www.elnuevodia.com/negocios/empresas-comercios/notas/de-silicon-valley-a-puerto-rico-dos-jovenes-boricuas-buscan-cambiar-como-las-empresas-usan-la-ia/" target="_blank">El Nuevo D&iacute;a</a> &bull; <a href="https://teleonce.com/programas/enlamanana/jovenes-boricuas-desarrollan-plataforma-de-inteligencia-artificial-para-empresas/" target="_blank">TeleOnce</a> &bull; <a href="https://www.metro.pr/estilo-vida/2026/05/26/jovenes-desarrollan-desde-puerto-rico-tecnologia-de-inteligencia-artificial-para-empresas/" target="_blank">Metro Puerto Rico</a></p>
   </div>
 </div>
