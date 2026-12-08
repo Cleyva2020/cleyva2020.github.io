@@ -9,11 +9,28 @@ nav_order: 3
 
 <div class="row mb-4 align-items-start">
   <div class="col-md-2 col-3 text-center pt-2">
+    <a href="https://www.joinruna.com" target="_blank"><img src="/assets/img/logos/runa.png" class="img-fluid" style="max-height: 80px;" alt="Runa Labs"></a>
+  </div>
+  <div class="col-md-10 col-9">
+    <h4 class="mb-1">Runa Labs</h4>
+    <p><strong>Co-Founder &amp; CTO</strong> | May 2026 &ndash; Present</p>
+    <ul>
+      <li>Built the ASR pipeline behind botless meeting transcription at 50% lower cost than the industry standard.</li>
+      <li>Built an end-to-end eval harness for AI coding agents: VMs run Runa beside live meeting clients, replaying scripted calls so every change is scored on transcription and speaker attribution against ground truth.</li>
+      <li>Interviewed hundreds of users, translating their feedback into product requirements and roadmap priorities.</li>
+    </ul>
+    <p>Featured in: <a href="https://www.elnuevodia.com/negocios/empresas-comercios/notas/de-silicon-valley-a-puerto-rico-dos-jovenes-boricuas-buscan-cambiar-como-las-empresas-usan-la-ia/" target="_blank">El Nuevo D&iacute;a</a> &bull; <a href="https://teleonce.com/programas/enlamanana/jovenes-boricuas-desarrollan-plataforma-de-inteligencia-artificial-para-empresas/" target="_blank">TeleOnce</a> &bull; <a href="https://www.metro.pr/estilo-vida/2026/05/26/jovenes-desarrollan-desde-puerto-rico-tecnologia-de-inteligencia-artificial-para-empresas/" target="_blank">Metro Puerto Rico</a></p>
+  </div>
+</div>
+<hr>
+
+<div class="row mb-4 align-items-start">
+  <div class="col-md-2 col-3 text-center pt-2">
     <img src="/assets/img/logos/nsf.svg" class="img-fluid" style="max-height: 80px;" alt="NSF">
   </div>
   <div class="col-md-10 col-9">
     <h4 class="mb-1">NLP / Computational Linguistics Group @ UPRM</h4>
-    <p><strong>Research Assistant</strong> | Jan 2021 &ndash; Present</p>
+    <p><strong>Research Assistant</strong> | Dec 2020 &ndash; Dec 2026</p>
     <p>Developing a cognitively plausible neural-symbolic parser for syntactic disambiguation in Minimalist Grammar, in collaboration with <a href="https://www.cs.arizona.edu/person/sandiway-fong">Sandiway Fong</a> at the University of Arizona. This work bridges formal linguistics and neural computation, exploring how symbolic grammatical constraints can be integrated with learned representations.</p>
     <p>Published at <strong>ICAART 2026</strong>: <a href="https://doi.org/10.5220/0014481700004052">"A Cognitively Plausible Neural-Symbolic Model for Syntactic Disambiguation in Minimalist Grammar."</a></p>
     <p>To appear in Springer <strong>Lecture Notes in Artificial Intelligence</strong> (Dec 2026): "Processing Structural Ambiguity in Minimalist Grammar," with Hilton Alers-Valent&iacute;n and Sandiway Fong.</p>
@@ -29,8 +46,8 @@ nav_order: 3
   </div>
   <div class="col-md-10 col-9">
     <h4 class="mb-1">Johns Hopkins University Applied Physics Laboratory</h4>
-    <p><strong>AI Researcher</strong> &mdash; AI, Neuroscience, and Complex Systems Group | May 2025 &ndash; Present</p>
-    <p>Developing a multimodal speech-decoding framework building on <a href="https://github.com/facebookresearch/av_hubert">AV-HuBERT</a>, fusing video, audio, and neural signals to support assistive communication for speakers with dysarthria. Conducted modality ablation studies, improving Phoneme Error Rate by 12% and Word Error Rate by 11% over baseline.</p>
+    <p><strong>AI Researcher</strong> &mdash; AI, Neuroscience, and Complex Systems Group | May 2025 &ndash; Apr 2026</p>
+    <p>Developed a multimodal speech-decoding framework building on <a href="https://github.com/facebookresearch/av_hubert">AV-HuBERT</a>, fusing video, audio, and neural signals to support assistive communication for speakers with dysarthria. Conducted modality ablation studies, improving Phoneme Error Rate by 12% and Word Error Rate by 11% over baseline.</p>
     <p>Presentations: <a href="https://doi.org/10.5281/zenodo.19644261">"Multimodal Speech Recognition"</a> &bull; <a href="https://doi.org/10.5281/zenodo.19644394">"Materials Engineering and Technology for Autonomous Labs"</a> &bull; <a href="https://doi.org/10.5281/zenodo.19644446">Poster</a></p>
   </div>
 </div>
