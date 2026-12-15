@@ -1,6 +1,6 @@
 ---
 layout: page
-title: hobbies
+title: Hobbies
 permalink: /hobbies/
 description:
 nav: true

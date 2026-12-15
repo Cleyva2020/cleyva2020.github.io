@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: >
   Computer Science &amp; Engineering with Cognitive Science B.S. &bull; Applied Mathematics M.S. (on leave)
