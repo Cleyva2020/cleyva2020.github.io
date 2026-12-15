@@ -30,8 +30,8 @@ latest_posts:
   limit: 3
 ---
 
-I am interested in using **computational cognitive modeling** to reveal our inductive biases and leverage those insights to build better learning systems (**Cognitive AI**). My work spans **language** as a medium for understanding cognition, and **neural-symbolic approaches** that bridge connectionist and symbolic paradigms.
+I am currently the Co-Founder and CTO of [Runa Labs](https://www.joinruna.com/), where I work on building AI systems that help organizations capture, structure, and leverage their collective knowledge. Previously, I worked at Google, Johns Hopkins Applied Physics Laboratory, and MIT Lincoln Laboratory. I have also conducted research on computational models of language and cognition through the [HASPNeL project](https://www.uprm.edu/cps-iot/nlp/), working with [Hilton Alers-Valent&iacute;n](https://www.uprm.edu/p/linguistica/hilton) and [Sandiway Fong](https://sandiway.arizona.edu/).
 
-I worked with [Hilton Alers-Valent&iacute;n](https://www.uprm.edu/p/linguistica/hilton) and [Sandiway Fong](https://sandiway.arizona.edu/) building a [Competence](https://sandiway.arizona.edu/smtparser/index.html) and [Performance Model (HASPNeL) of Language](https://www.uprm.edu/cps-iot/nlp/).
+## Research
 
-I am **co-founder and CTO** of [Runa Labs](https://www.joinruna.com), helping companies put AI to work, starting with meetings as searchable company memory.
+My research interests center on understanding the computational principles underlying intelligence, particularly the mechanisms that enable abstraction, generalization, and learning. A central question motivating my work is what an intelligent system should have built into its architecture versus what it should acquire through experience. I investigate this through computational cognitive modeling, studying language as a window into human cognition, and developing neuro-symbolic approaches that bridge connectionist and symbolic representations.
