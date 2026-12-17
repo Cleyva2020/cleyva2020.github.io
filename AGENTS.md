@@ -10,7 +10,8 @@ This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own
 - Commits go to his personal GitHub account (Cleyva2020), with no assistant attribution lines.
 - No new dependencies, trackers or third-party scripts without asking. The outside requests the pages make are:
   Google Fonts (the two typefaces), `i.ytimg.com` (the still picture of the talk on the home page), and YouTube's
-  player, only after a visitor asks to watch the talk.
+  player, only after a visitor asks to watch the talk. With a code in `goatcounter` (`_config.yml`), every page also
+  loads GoatCounter's counting script from `gc.zgo.at`; it sets no cookies.
 - One theme. The site is light; the only dark surface is behind the film of the talk. There is no dark mode and no
   theme switch.
 

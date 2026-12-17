@@ -11,6 +11,10 @@ lang: en
 # The pictures beside the papers (_data/visuals.yml). Off while they are being worked on.
 pub_pictures: false
 
+# Visitor counts with GoatCounter (no cookies). The code is the first part of the address of the GoatCounter site,
+# as in CODE.goatcounter.com. Empty: nothing is loaded.
+goatcounter: ""
+
 # Navigation, in order. `external: true` opens a file instead of a page.
 nav:
   - title: Publications
