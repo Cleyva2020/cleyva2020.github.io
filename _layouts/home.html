@@ -47,18 +47,23 @@ layout: default
           height="1245"
           alt="Portrait of {{ site.title }}"
         >
-        <figcaption class="edu">
-          {%- for degree in page.degrees -%}
-            <span>{{ degree }}</span>
-          {%- endfor -%}
-          {%- for part in page.place -%}
-            <span>{{ part }}</span>
-          {%- endfor -%}
-        </figcaption>
       </figure>
     </div>
     <div class="main">
       <div class="bio">{{ content }}</div>
+      {%- comment -%} Where he studied: under the introduction, level with the foot of the portrait. {%- endcomment -%}
+      <div class="edu">
+        <p>
+          {%- for degree in page.degrees -%}
+            <span>{{ degree }}</span>
+          {%- endfor -%}
+        </p>
+        <p>
+          {%- for part in page.place -%}
+            <span>{{ part }}</span>
+          {%- endfor -%}
+        </p>
+      </div>
     </div>
   </div>
 </section>
@@ -146,7 +151,8 @@ layout: default
 </section>
 
 {%- comment -%}
-  Recent public repositories (_data/repos.yml). Each line is the repository's own description on GitHub.
+  Recent public repositories (_data/repos.yml). Each has the question it asks, what it found, in the words of its
+  README, and a small chart of the numbers that say so.
 {%- endcomment -%}
 {%- if site.data.repos -%}
   <section class="ch" aria-labelledby="h-code">
@@ -162,7 +168,13 @@ layout: default
           {%- for repo in site.data.repos -%}
             <li>
               <a class="repo" href="https://github.com/{{ socials.github_username }}/{{ repo.name }}">
-                <span class="repo-about">{{ repo.about }}</span>
+                <span class="repo-about">{{ repo.asks | default: repo.about }}</span>
+                {%- if repo.found or repo.figure -%}
+                  <span class="repo-body">
+                    {%- if repo.found -%}<span class="repo-found">{{ repo.found }}</span>{%- endif -%}
+                    {%- if repo.figure -%}{% include repo-figure.html figure=repo.figure %}{%- endif -%}
+                  </span>
+                {%- endif -%}
                 <span class="repo-meta">
                   <span class="repo-name">{% include icon.html name="github" %}{{ repo.name }}</span>
                   <span class="repo-lang">{{ repo.language }}</span>

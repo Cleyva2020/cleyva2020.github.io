@@ -1,20 +1,78 @@
 # Public repositories shown on the home page, in the order listed.
 # `name` is the repository's name under the GitHub account in socials.yml.
 # `about` is the repository's own description on GitHub, word for word.
+# `asks` is the question the repository asks and `found` what it found, both in the words of its README.
+# `figure` is the small chart beside it; every number in it is in the README's abstract.
+#   bars:  one bar to a row, from 0 to `max`.
+#   split: bars either side of zero (a negative value is a saving).
+#   pairs: two values to a row on a line from 0 to `max`: `from` (an open dot) and `to` (a full one).
 
 - name: review-vs-resolve
   about: >-
     Review or re-solve: what one more model call buys after a first answer, and why a review mostly hands the
     answer back.
+  asks: >-
+    After a model answers, is it better to ask it to review its answer, or to start a new chat and ask the same
+    question again?
+  found: >-
+    A review mostly hands the first answer back: 179 of 185 right answers stayed right, and 20 of 35 wrong ones
+    came back as the same wrong number.
+  figure:
+    kind: bars
+    caption: After a wrong first answer, ended right
+    max: 1
+    rows:
+      - name: a review
+        value: 0.34
+      - name: a new attempt
+        value: 0.71
   language: Python
 
 - name: library-tax
   about: >-
     What a learned library costs the program searches that do not use it, and what gives the cost back.
+  asks: >-
+    What does a learned library cost the program searches that do not use it, and what gives the cost back?
+  found: >-
+    Every added symbol also takes probability from the others, so every program that does not use the library
+    gets longer and is found later. Learning one set of symbol weights from past solutions gives back little of
+    that cost: 11% [&minus;5, 27]. Weights that know exactly which tasks use the library give back 87% [80, 94].
+  figure:
+    kind: split
+    caption: Bits of search
+    rows:
+      - name: the 168 tasks that use it
+        value: -4.4
+        label: saves 4.4
+      - name: the other 32 tasks
+        value: 0.84
+        label: costs 0.84
   language: Python
 
 - name: skill-vs-harness
   about: >-
     Skill or harness: do written instructions or a step-by-step program make a model a better reviewer?
     Registered tests on reports with planted flaws.
+  asks: >-
+    To make a model review a research report well, is it enough to give it written instructions, or must a
+    program walk it through the report one claim at a time?
+  found: >-
+    With no instructions the reviewers' main error was the false alarm, not the miss. claude-opus-5-5,
+    claude-sonnet-5-5 and claude-haiku-5-5 caught every flaw with and without the guide.
+  figure:
+    kind: pairs
+    caption: Sound copies flagged, of 96
+    max: 96
+    from: without the guide
+    to: with it
+    rows:
+      - name: Opus
+        from: 29
+        to: 1
+      - name: Sonnet
+        from: 49
+        to: 0
+      - name: Haiku
+        from: 94
+        to: 46
   language: Python

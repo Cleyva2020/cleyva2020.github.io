@@ -1,0 +1,58 @@
+{%- comment -%}
+  The small chart beside a repository (`include.figure`, from _data/repos.yml). It is read as one picture: the
+  sentence in `aria-label` says every number in it, and the marks themselves are hidden from a screen reader.
+{%- endcomment -%}
+{%- assign f = include.figure -%}
+{%- capture said -%}
+  {{ f.caption }}:
+  {%- for row in f.rows %} {{ row.name }}, {% if f.kind == 'pairs' %}{{ row.from }} {{ f.from }} and {{ row.to }} {{ f.to }}{% else %}{{ row.label | default: row.value }}{% endif %}{% unless forloop.last %};{% endunless %}{% endfor %}.
+{%- endcapture -%}
+<figure class="fig fig-{{ f.kind }}" role="img" aria-label="{{ said | strip | strip_newlines }}">
+  <figcaption aria-hidden="true">
+    <span>{{ f.caption }}</span>
+    {%- if f.kind == 'pairs' -%}
+      <span class="fig-key"><i class="fig-dot is-open"></i>{{ f.from }}</span>
+      <span class="fig-key"><i class="fig-dot"></i>{{ f.to }}</span>
+    {%- endif -%}
+  </figcaption>
+  {%- if f.kind == 'split' -%}
+    {%- comment -%} Where zero is: as far along as the largest saving is of the whole span. {%- endcomment -%}
+    {%- assign low = 0 -%}
+    {%- assign high = 0 -%}
+    {%- for row in f.rows -%}
+      {%- if row.value < low -%}{%- assign low = row.value -%}{%- endif -%}
+      {%- if row.value > high -%}{%- assign high = row.value -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign span = high | minus: low -%}
+    {%- assign zero = low | abs | times: 100.0 | divided_by: span | round: 2 -%}
+  {%- endif -%}
+  <div class="fig-rows" aria-hidden="true">
+    {%- for row in f.rows -%}
+      <span class="fig-name">{{ row.name }}</span>
+      {%- if f.kind == 'bars' -%}
+        <span class="fig-track"><i class="fig-bar" style="--w: {{ row.value | times: 100.0 | divided_by: f.max | round: 2 }}%"></i></span>
+        <span class="fig-val">{{ row.value }}</span>
+      {%- elsif f.kind == 'split' -%}
+        {%- assign w = row.value | abs | times: 100.0 | divided_by: span | round: 2 -%}
+        <span class="fig-track">
+          <i class="fig-zero" style="--at: {{ zero }}%"></i>
+          {%- if row.value < 0 -%}
+            <i class="fig-bar is-neg" style="--from: {{ zero | minus: w | round: 2 }}%; --w: {{ w }}%"></i>
+          {%- else -%}
+            <i class="fig-bar" style="--from: {{ zero }}%; --w: {{ w }}%"></i>
+          {%- endif -%}
+        </span>
+        <span class="fig-val">{{ row.label }}</span>
+      {%- else -%}
+        {%- assign a = row.from | times: 100.0 | divided_by: f.max | round: 2 -%}
+        {%- assign b = row.to | times: 100.0 | divided_by: f.max | round: 2 -%}
+        <span class="fig-track is-line">
+          <i class="fig-link" style="--from: {{ b }}%; --w: {{ a | minus: b | round: 2 }}%"></i>
+          <i class="fig-dot is-open" style="--at: {{ a }}%"></i>
+          <i class="fig-dot" style="--at: {{ b }}%"></i>
+        </span>
+        <span class="fig-val">{{ row.from }} &rarr; {{ row.to }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</figure>

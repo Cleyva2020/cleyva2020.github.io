@@ -18,8 +18,8 @@ small [Jekyll](https://jekyllrb.com) site with its own layouts and one styleshee
 | Navigation, site title and description      | `_config.yml`                                                           |
 | CV                                          | replace `assets/pdf/Carlos_Leyva_CV.pdf`                                |
 | Colours, type, layout                       | `assets/css/site.css` (colours and fonts are the variables at the top)  |
-| The repositories on the home page           | `_data/repos.yml`                                                       |
-| The experiment on the home page             | `_includes/figure-ambiguity.html`, `_includes/scene.html` (the two pictures), `assets/js/site.js` |
+| The repositories on the home page           | `_data/repos.yml` (question, finding and the numbers of the small chart) |
+| The experiment on the home page             | `_includes/figure-ambiguity.html`, `assets/js/site.js` (which also draws the two people) |
 | The derivations the experiment plays        | `_data/derivation.json`, written by `_src/derivation/run.sh` (see below)  |
 | Icons                                       | `_includes/icon.html`                                                   |
 | The site mark                               | `_includes/mark.html`                                                   |
@@ -65,5 +65,5 @@ The derivations in `_data/derivation.json` are the output of the
 [SMT parser](https://sandiway.arizona.edu/smtparser/index.html) of Sandiway Fong.
 The citation script (`bin/update_scholar_citations.py`), its workflow and `_plugins/hide-custom-bibtex.rb` come from
 [al-folio](https://github.com/alshedivat/al-folio), under the MIT license in `LICENSE`. Text is set in Schibsted
-Grotesk, with Newsreader for example sentences (italic) and for questions (upright), both served by Google Fonts. The logos and the profile icons
-belong to their organisations.
+Grotesk, with Baskervville for the example sentence and for questions, both served by Google Fonts. The logos and
+the profile icons belong to their organisations.
