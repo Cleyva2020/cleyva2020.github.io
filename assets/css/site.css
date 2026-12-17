@@ -493,9 +493,10 @@ strong {
 
 /* ---------- Home: the experiment ----------
 
-   One dark stage. On the left the sentence, which becomes the foot of its own tree; on the right the question
-   and the two pictures that answer it. The stage has two states, set by the script on [data-state]:
-   "ask" (the sentence and the pictures) and "tree" (the structure of the chosen reading). */
+   One dark stage. On the left the sentence, whose words come down as heads and are merged, two at a time, into
+   the object of the chosen reading; on the right the question and the two pictures that answer it. The stage
+   has two states, set by the script on [data-state]: "ask" (the sentence and the pictures) and "tree" (the
+   derivation of the chosen reading). */
 
 .fig {
   margin: 0;
@@ -549,59 +550,36 @@ strong {
   vector-effect: non-scaling-stroke;
 }
 
+/* The accent marks the phrase the two readings disagree about: its two branches and the one that attaches it. */
 .tree line.is-pp {
   stroke: var(--hot);
   stroke-width: 2px;
 }
 
-.tree line.is-mark {
-  stroke: var(--hot);
-  stroke-width: 1.5px;
-}
-
-/* Once the script has measured the drawing it gives the size of one screen pixel in box units (--px), and the
-   lines take their weight from that. */
-.tree.is-live line {
-  vector-effect: none;
-  stroke-width: calc(1.25px * var(--px));
-}
-
-.tree.is-live line.is-pp {
-  stroke-width: calc(2px * var(--px));
-}
-
-.tree.is-live line.is-mark {
-  stroke-width: calc(1.5px * var(--px));
-}
-
-.node,
-.leaf {
+/* The heads. As the page is sent (and without JavaScript) each is put by its left edge and its middle; the
+   script then takes them over and moves them itself. */
+.head,
+.word {
   position: absolute;
   left: calc(var(--x) * 1%);
   top: calc(var(--y) / 68 * 100%);
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   line-height: 1;
   white-space: nowrap;
+  pointer-events: none;
 }
 
-.node {
-  font-size: clamp(0.625rem, 2.5cqw, 1rem);
-  font-weight: 650;
-  letter-spacing: 0.01em;
+.tree.is-live .head,
+.tree.is-live .word {
+  left: 0;
+  top: 0;
+  transform: none;
 }
 
-.node.is-pre {
-  color: var(--night-dim);
-  font-weight: 500;
-}
-
-.node.is-pp {
-  color: var(--hot);
-}
-
-/* The words. The same cut of the typeface is used at both sizes (no optical sizing), so a word keeps its
-   proportions when it shrinks from the sentence to a leaf. */
-.leaf,
+/* The same cut of the typeface is used at both sizes (no optical sizing), so a word keeps its proportions
+   when it shrinks from the sentence to a head. */
+.head,
+.word,
 .sentence {
   font-family: var(--serif);
   font-style: italic;
@@ -610,28 +588,49 @@ strong {
   letter-spacing: -0.012em;
 }
 
-.leaf {
-  /* Follows the drawing all the way down, so the words never run into each other. */
-  font-size: min(4.3cqw, 2rem);
+.head,
+.word {
+  /* Follows the drawing all the way down. At this size the seven heads of the wider workspace fit in one
+     row; if they do not (another typeface), the script sets --fit. */
+  font-size: calc(min(3.85cqw, 2rem) * var(--fit, 1));
 }
 
-.leaf.is-pp {
+/* What a head selects or carries. */
+.head sub {
+  position: relative;
+  top: 0.3em;
+  margin-left: 0.04em;
+  color: var(--night-dim);
+  font-size: 0.68em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+.head.is-pp {
   color: var(--hot);
 }
 
-/* "The" as a sentence opens, "the" as a leaf: both are there, one on top of the other. */
-.leaf.is-first {
-  display: grid;
+.head.is-pp sub {
+  color: var(--hot);
+  color: color-mix(in srgb, var(--hot) 84%, transparent);
 }
 
-.leaf.is-first > span {
-  grid-area: 1 / 1;
-  justify-self: center;
+/* The words of the sentence that are not heads are only there while it is a sentence. */
+.tree:not(.is-live) .word {
+  display: none;
 }
 
-.leaf.is-first .cap,
-.leaf.is-stop {
-  opacity: 0;
+/* Which workspace of the derivation is on show. */
+.ws {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--night-dim);
+  font-size: clamp(0.6875rem, 1.75cqw, 0.8125rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 /* The sentence as first shown. Hidden: it only tells the script where each word begins. */
@@ -655,23 +654,9 @@ strong {
   width: max-content;
 }
 
-.stage[data-state="ask"] .leaf {
-  transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+/* While it is a sentence it is all one colour. */
+.stage[data-state="ask"] .head {
   color: var(--night-ink);
-}
-
-.stage[data-state="ask"] .leaf.is-first .cap,
-.stage[data-state="ask"] .leaf.is-stop {
-  opacity: 1;
-}
-
-.stage[data-state="ask"] .leaf.is-first .low {
-  opacity: 0;
-}
-
-.stage[data-state="ask"] .tree svg,
-.stage[data-state="ask"] .node {
-  opacity: 0 !important;
 }
 
 /* The question and its two pictures. */
@@ -867,14 +852,18 @@ strong {
   opacity: 0;
 }
 
-.js .stage:not(.is-ready) .leaf,
+.js .stage:not(.is-ready) .head,
+.js .stage:not(.is-ready) .word,
 .js .stage:not(.is-ready) .panel {
   opacity: 0;
 }
 
-/* Without JavaScript the figure is the tree for (a), with no pictures to choose from. */
+/* Without JavaScript, or without the derivations, the figure is the finished object for (a), with no pictures
+   to choose from. */
 html:not(.js) .ask-q,
-html:not(.js) .cards {
+html:not(.js) .cards,
+.stage.is-still .ask-q,
+.stage.is-still .cards {
   display: none;
 }
 
@@ -2011,7 +2000,7 @@ html:not(.js) .rule-key {
     animation: appear 0.7s ease-out both;
   }
 
-  .stage.is-ready[data-state="ask"] .leaf {
+  .stage.is-ready[data-state="ask"] .is-said {
     animation: word 0.55s var(--ease) both;
     animation-delay: calc(350ms + var(--k) * 190ms);
   }
@@ -2030,20 +2019,10 @@ html:not(.js) .rule-key {
     animation-delay: 2340ms;
   }
 
-  /* A picture is chosen: every word travels from its place in the sentence to its place under the tree. The
-     script gives each word the moment it sets off (--d, in milliseconds): the last line goes first. */
-  .stage.is-moving .leaf {
-    transition:
-      transform 0.72s cubic-bezier(0.6, 0.02, 0.2, 1) calc(var(--d, 0) * 1ms),
-      color 0.5s ease calc(0.45s + var(--d, 0) * 1ms);
-  }
-
-  .stage.is-moving .leaf.is-first > span {
-    transition: opacity 0.3s ease 0.3s;
-  }
-
-  .stage.is-moving .leaf.is-stop {
-    transition: opacity 0.2s;
+  /* A picture is chosen: the script brings the words down as heads, and the phrase the readings disagree
+     about takes the accent once it has landed. */
+  .stage[data-state="tree"] .head {
+    transition: color 0.5s ease 0.6s;
   }
 
   .stage.is-told .ask-a,
@@ -2261,6 +2240,20 @@ html:not(.js) .rule-key {
     border: 1px solid #999;
     background: none;
     color: #000;
+  }
+
+  /* The figure on paper: dark on white, the accent kept. */
+  .stage[data-state="ask"] .head {
+    color: #000;
+  }
+
+  .tree line:not(.is-pp) {
+    stroke: #777;
+  }
+
+  .head:not(.is-pp) sub,
+  .ws {
+    color: #555;
   }
 
   a {

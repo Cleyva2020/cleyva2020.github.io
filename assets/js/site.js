@@ -1,7 +1,7 @@
 /*
   Carlos A. Leyva-Capote: site script. No libraries.
 
-  1. The experiment on the home page: a sentence, two pictures, one tree.
+  1. The experiment on the home page: a sentence, two pictures, two derivations.
   2. The signature at the foot of every page: the nickname, printed by Rule 30.
   3. The talk video, loaded only when it is asked for.
 */
@@ -10,16 +10,8 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function mix(a, b, t) {
-    return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  }
-
   function clamp01(v) {
     return v < 0 ? 0 : v > 1 ? 1 : v;
-  }
-
-  function easeInOut(k) {
-    return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   }
 
   function easeOut(k) {
@@ -28,96 +20,176 @@
 
   /* ---------- 1. The experiment ----------
 
-     "The detective saw the man with binoculars" has two analyses (Fig. 11 of the paper):
-       (a) the PP is a daughter of VP, beside V and the object NP;
-       (b) the PP and the object NP form an NP of their own, and that NP is the daughter of VP.
+     "The detective saw the man with binoculars" has two derivations in the SMT parser, one for each reading.
+     _data/derivation.json holds them as the parser reported them: the heads it starts from, and the set that
+     Merge forms at each step. The page hands them over in a JSON block inside the figure.
 
-     The figure starts as the sentence alone ("ask"). When a picture is chosen the words drop to the foot of the
-     tree and the tree grows from them, merge by merge ("tree"). After that the other picture moves one joint:
-     the point where the object NP and the PP meet lies on VP in (a) and is the extra NP (NPx) in (b). Every
-     other node keeps its place. t = 0 is (a), t = 1 is (b).
+     The figure starts as the sentence alone ("ask"). When a picture is chosen the words come down as heads
+     into a row, the workspace, and the object is built from them one Merge at a time ("tree"). Choosing the
+     other picture folds the object back into the workspace, changes the one head that differs, and builds the
+     other object.
 
-     Coordinates are in a 100 x 68 box and are repeated, for (a), in _includes/figure-ambiguity.html. */
+     The drawing follows the figures of the paper: binary, no labels on the sets, and the two members of a set
+     one level below it. A head keeps its column, so the object reads from left to right; what changes from
+     step to step is the level a head stands on. Every item of the workspace rests on the floor: a head that
+     has not been merged is on the bottom row, and a set stands as tall as its deepest member.
 
-  var BOX_H = 68;
-  var WORD_Y = 62.6;
-  var NODES = {
-    S: [32.35, 3.5],
-    NPs: [12.625, 15.5],
-    VP: [52.05, 15.5],
-    Det1: [5.2, 27.5],
-    N1: [20.05, 27.5],
-    V: [35.65, 27.5],
-    NPx: [65.7, 27.5],
-    NPo: [52.05, 39.5],
-    PP: [79.35, 39.5],
-    Det2: [46.35, 51.5],
-    N2: [57.75, 51.5],
-    P: [70.45, 51.5],
-    NPb: [88.25, 51.5],
-  };
-  var BRANCHES = ["S-NPs", "S-VP", "NPs-Det1", "NPs-N1", "VP-V", "NPo-Det2", "NPo-N2", "PP-P", "PP-NPb"];
-  // Each word and the label straight above it, in the order of the sentence.
-  var STEMS = [
-    ["Det1", "the1"],
-    ["N1", "detective"],
-    ["V", "saw"],
-    ["Det2", "the2"],
-    ["N2", "man"],
-    ["P", "with"],
-    ["NPb", "binoculars"],
-  ];
+     Everything drawn is a function of one clock, in milliseconds: 0 is the sentence, `rowAt` is the workspace,
+     and the steps of a reading follow. Folding is the same drawing with the clock running down, so a choice
+     can be changed at any moment. */
 
-  // When each part of the tree is drawn, in milliseconds after a picture is chosen. The sentence comes down a
-  // line at a time, the last line first, so that no word has to pass through another (`leave` says when each
-  // word sets off). A word's label rises as the word lands, a branch grows from the lower node to the upper
-  // one, and a phrase is formed as soon as its last word has arrived.
+  var GAP = 0.62; // between two heads in the workspace, in em
   var LINE_GAP = 170; // between one line of the sentence setting off and the next
-  var WORD_GAP = 60; // between one word and the next on the same line
-  var TRAVEL = 720; // how long a word takes to come down; the stylesheet uses the same figure
+  var TRAVEL = 720; // how long a word takes to come down
+  var BEAT = 240; // between the last head landing and the first Merge
+  var LEG = 260; // how long the two branches of a new set take to meet
+  var REST = 60; // between one Merge and the next
+  var FOLD = 520; // how long a finished object takes to fold back into the workspace
+  var SWAP = 380; // how long the workspace takes to change from one reading's heads to the other's
 
-  function schedule(reading, leave) {
-    var plan = { edge: {}, node: {}, end: 0 };
-    var up = {};
-    var last = 0;
+  // A cubic Bézier easing, as in CSS.
+  function bezier(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      var lo = 0;
+      var hi = 1;
+      var u = x;
+      for (var i = 0; i < 20; i++) {
+        u = (lo + hi) / 2;
+        if (3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u < x) lo = u;
+        else hi = u;
+      }
+      return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+    };
+  }
 
-    STEMS.forEach(function (pair) {
-      var at = (leave[pair[1]] || 0) + TRAVEL - 140;
-      up[pair[1]] = at;
-      last = Math.max(last, at);
-      plan.edge[pair[0] + "-" + pair[1]] = [at, 280];
-      plan.node[pair[0]] = at + 160;
+  var travel = bezier(0.6, 0.02, 0.2, 1);
+  var soft = bezier(0.3, 0, 0.15, 1);
+
+  // "{a, {b, c}}" as a tree. A set has two members (`kids`), a head has none; `key` is the item as written.
+  function readSet(text) {
+    var i = 0;
+    function item(parent) {
+      var node = { key: "", parent: parent, kids: null, step: 0 };
+      var from = i;
+      if (text.charAt(i) === "{") {
+        i += 1;
+        var left = item(node);
+        i += 2;
+        var right = item(node);
+        i += 1;
+        node.kids = [left, right];
+      } else {
+        while (i < text.length && text.charAt(i) !== "," && text.charAt(i) !== "}") i += 1;
+      }
+      node.key = text.slice(from, i);
+      return node;
+    }
+    var root = item(null);
+    if (i !== text.length || !root.kids) throw new Error("not a set: " + text);
+    return root;
+  }
+
+  function height(item) {
+    return item.kids ? 1 + Math.max(height(item.kids[0]), height(item.kids[1])) : 0;
+  }
+
+  // One derivation, ready to be drawn: its items, the level of each after every step, and when each step
+  // happens. A step first lifts the shorter of the two items it merges until they stand level, then the two
+  // branches of the new set grow up from them and meet.
+  function makeReading(def) {
+    var steps = def.steps;
+    var count = steps.length;
+    var root = readSet(steps[count - 1].merge);
+    var items = [];
+    var leaves = [];
+    var byKey = {};
+    (function walk(item) {
+      if (byKey[item.key]) throw new Error("twice in the object: " + item.key);
+      byKey[item.key] = item;
+      items.push(item);
+      if (item.kids) item.kids.forEach(walk);
+      else leaves.push(item);
+    })(root);
+
+    // The set each step makes: all of them, each once, and never before its members.
+    var made = steps.map(function (step, i) {
+      var set = byKey[step.merge];
+      if (!set || !set.kids || set.step) throw new Error("not a new set of the object: " + step.merge);
+      set.kids.forEach(function (kid) {
+        if (kid.kids && !kid.step) throw new Error("made before its member: " + step.merge);
+      });
+      set.step = i + 1;
+      return set;
+    });
+    if (made.length !== items.length - leaves.length) throw new Error("a set of the object is never made");
+
+    var there = {};
+    def.initial.forEach(function (key) {
+      there[key] = true;
+    });
+    leaves.forEach(function (leaf) {
+      var cut = leaf.key.indexOf("_");
+      leaf.base = cut === -1 ? leaf.key : leaf.key.slice(0, cut);
+      leaf.feature = cut === -1 ? "" : leaf.key.slice(cut + 1);
+      // A head that is not in the starting workspace (C) comes in with the step that merges it.
+      leaf.enters = there[leaf.key] ? 0 : leaf.parent.step;
     });
 
-    function merge(parent, edges, when) {
-      edges.forEach(function (key) {
-        plan.edge[key] = [when, 340];
+    // lv[s]: the level of an item once s steps are done. Before an item exists it waits where it will appear.
+    items.forEach(function (item) {
+      item.lv = [];
+    });
+    function settle(s) {
+      (function rest(item) {
+        if (item.kids && item.step > s) {
+          item.kids.forEach(rest);
+          return;
+        }
+        var top = height(item);
+        (function down(member, depth) {
+          member.lv[s] = top - depth;
+          if (!member.kids) return;
+          down(member.kids[0], depth + 1);
+          down(member.kids[1], depth + 1);
+        })(item, 0);
+      })(root);
+    }
+    for (var s = 0; s <= count; s++) settle(s);
+    items.forEach(function (item) {
+      var first = item.kids ? item.step : item.enters;
+      for (var k = first - 1; k >= 0; k--) item.lv[k] = item.lv[first];
+    });
+
+    var plan = [null];
+    var at = 0;
+    for (s = 1; s <= count; s++) {
+      var rise = 0;
+      for (var n = 0; n < items.length; n++) rise = Math.max(rise, Math.abs(items[n].lv[s] - items[n].lv[s - 1]));
+      var comes = made[s - 1].kids.some(function (kid) {
+        return !kid.kids && kid.enters === s;
       });
-      plan.node[parent] = when + 240;
+      var lift = rise ? 220 + 30 * rise : 0;
+      var legAt = at + (rise ? lift * 0.6 : comes ? 140 : 0);
+      plan.push({ at: at, lift: lift, legAt: legAt });
+      at = legAt + LEG + REST;
     }
 
-    merge("NPs", ["NPs-Det1", "NPs-N1"], Math.max(up.the1, up.detective) + 320);
-    merge("NPo", ["NPo-Det2", "NPo-N2"], Math.max(up.the2, up.man) + 320);
-    merge("PP", ["PP-P", "PP-NPb"], Math.max(up["with"], up.binoculars) + 320);
-
-    var at = last + 720;
-    if (reading === "b") {
-      merge("NPx", ["J-NPo", "J-PP"], at);
-      at += 420;
-      merge("VP", ["VP-V", "VP-J"], at);
-    } else {
-      merge("VP", ["VP-V", "J-NPo", "J-PP"], at);
-    }
-
-    at += 420;
-    merge("S", ["S-NPs", "S-VP"], at);
-
-    at += 400;
-    plan.edge["mark-pp"] = [at, 420];
-    plan.edge["mark-host"] = [at + 120, 420];
-    plan.told = at + 100;
-    plan.end = at + 600;
-    return plan;
+    return {
+      root: root,
+      items: items,
+      leaves: leaves,
+      leaf: {},
+      made: made,
+      plan: plan,
+      length: at - REST,
+      names: steps.map(function (step) {
+        return step.ws;
+      }),
+      row: 0,
+      dy: 0,
+    };
   }
 
   function initAmbiguity(fig) {
@@ -125,19 +197,43 @@
     var tree = fig.querySelector("[data-tree]");
     var seg = fig.querySelector("[data-seg]");
     var sentence = fig.querySelector("[data-sentence]");
+    var source = fig.querySelector("[data-derivation]");
     if (!stage || !tree || !seg || !sentence) return;
+    var svg = tree.querySelector("svg");
+    var readout = tree.querySelector("[data-ws]");
 
-    var lines = {};
-    tree.querySelectorAll("line[data-e]").forEach(function (el) {
-      lines[el.getAttribute("data-e")] = el;
+    var heads = {};
+    tree.querySelectorAll("[data-h]").forEach(function (el) {
+      var name = el.getAttribute("data-h");
+      heads[name] = {
+        el: el,
+        base: el.querySelector(".hb"),
+        subs: Array.prototype.slice.call(el.querySelectorAll("sub")),
+        // The word of the sentence it comes from, and whether it is that word itself.
+        from: el.getAttribute("data-from") || name,
+        own: !el.hasAttribute("data-from"),
+        hot: el.classList.contains("is-pp"),
+        worn: undefined,
+        ghost: null,
+        leave: 0,
+        cx: 0,
+        cy: 0,
+        sc: 1,
+      };
     });
-    var nodes = {};
-    tree.querySelectorAll("[data-n]").forEach(function (el) {
-      nodes[el.getAttribute("data-n")] = el;
-    });
-    var words = {};
+    var words = [];
     tree.querySelectorAll("[data-w]").forEach(function (el) {
-      words[el.getAttribute("data-w")] = el;
+      words.push({
+        el: el,
+        key: el.getAttribute("data-w"),
+        // A word either rides beside a head and fades as it sets off, or lands on a head and turns into it.
+        rides: el.getAttribute("data-rides"),
+        to: el.getAttribute("data-to"),
+        ghost: null,
+        leave: 0,
+        w: 0,
+        h: 0,
+      });
     });
     var ghosts = {};
     sentence.querySelectorAll("[data-g]").forEach(function (el) {
@@ -145,148 +241,321 @@
     });
     var buttons = Array.prototype.slice.call(seg.querySelectorAll("[data-reading]"));
     var sets = Array.prototype.slice.call(fig.querySelectorAll("[data-set]"));
+    var lines = Array.prototype.slice.call(svg.querySelectorAll("line"));
+
+    // Without the derivations there is nothing to play: the finished object in the markup stays as it is.
+    var readings = {};
+    var ids = [];
+    try {
+      var defs = JSON.parse(source.textContent);
+      ids = Object.keys(defs);
+      ids.forEach(function (id) {
+        var R = (readings[id] = makeReading(defs[id]));
+        R.leaves.forEach(function (leaf) {
+          var head = heads[leaf.base];
+          if (!head || !head.base) throw new Error("no element for " + leaf.key);
+          leaf.head = head;
+          leaf.sub = head.el.querySelector('sub[data-r="' + id + '"]') || head.el.querySelector("sub:not([data-r])");
+          if (leaf.feature && !leaf.sub) throw new Error("no subscript for " + leaf.key);
+          if (!leaf.feature) leaf.sub = null;
+          else if (leaf.sub.textContent !== leaf.feature) leaf.sub.textContent = leaf.feature;
+          R.leaf[leaf.base] = leaf;
+        });
+        // What the accent colour points at: a set whose heads all carry it.
+        (function tint(item) {
+          if (!item.kids) return (item.hot = item.head.hot);
+          var a = tint(item.kids[0]);
+          var b = tint(item.kids[1]);
+          return (item.hot = a && b);
+        })(R.root);
+      });
+      if (!ids.length) throw new Error("no derivation");
+    } catch (error) {
+      stage.setAttribute("data-state", "tree");
+      stage.classList.add("is-still", "is-ready", "is-told");
+      return;
+    }
 
     var state = "ask";
-    var t = 0;
-    var target = 0;
+    var cur = ids[0]; // the reading being drawn
+    var goal = null; // the reading that was asked for
+    var next = null; // the reading the workspace is changing into, while it changes
+    var turn = 0; // how far that change has gone, 0 to 1
+    var again = false; // the same picture was chosen once more: fold, then build again
+    var clock = 0;
+    var rowAt = TRAVEL + BEAT;
+    var told = false;
+    var said = null;
+    var captioned = null; // the reading whose caption is on show
 
-    // How far an edge stays clear of a label or a word, in box units. Measured, because labels do not
-    // shrink as far as the drawing does on a small screen.
-    var padNode = 1.85;
-    var padWord = 2.45;
-    var markY = 65.6;
-    var extent = null;
+    var em = 16;
+    var scale = 1; // the size of the sentence over the size of a head
+    var y0 = 0; // the middle of the bottom row
+    var pad = 0; // how far above the middle of a head its branch stops
 
-    // Sizes come from layout (offset*), not from the painted boxes, because the words are moved and
-    // scaled while the figure is still a sentence.
+    // A head shows one subscript at a time.
+    function wear(head, sub) {
+      if (head.worn === sub) return;
+      head.subs.forEach(function (el) {
+        el.hidden = el !== sub;
+      });
+      head.worn = sub;
+    }
+
+    // Sizes come from layout (offset*), not from the painted boxes, because the words are moved and scaled
+    // while the figure is still a sentence. In each reading the heads are set in a row, centred, in the order
+    // they have in the finished object; a set is drawn midway between its two members.
     function measure() {
       var w = tree.clientWidth;
       var h = tree.clientHeight;
       if (!w || !h) return false;
-      var ux = w / 100;
-      var uy = h / BOX_H;
-      // One screen pixel in box units: the stylesheet sets line weights with it.
-      tree.style.setProperty("--px", (1 / ux).toFixed(4));
-      var label = nodes.S.offsetHeight / uy;
-      var word = words.saw.offsetHeight / uy;
-      padNode = label / 2 + 0.6;
-      padWord = word / 2 + 0.3;
-      markY = Math.min(BOX_H - 0.6, WORD_Y + word / 2 + 0.85);
-      extent = {};
-      Object.keys(words).forEach(function (key) {
-        var el = words[key];
-        extent[key] = [(el.offsetLeft - el.offsetWidth / 2) / ux, (el.offsetLeft + el.offsetWidth / 2) / ux];
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      tree.style.removeProperty("--fit");
+      for (var pass = 0; pass < 2; pass++) {
+        em = parseFloat(getComputedStyle(heads[readings[cur].leaves[0].base].el).fontSize);
+        var widest = 0;
+        ids.forEach(function (id) {
+          var R = readings[id];
+          var total = 0;
+          var n = 0;
+          R.leaves.forEach(function (leaf) {
+            wear(leaf.head, leaf.sub);
+            leaf.bw = leaf.head.base.offsetWidth;
+            leaf.w = leaf.head.el.offsetWidth;
+            leaf.h = leaf.head.el.offsetHeight;
+            if (leaf.enters) return;
+            total += leaf.w;
+            n += 1;
+          });
+          R.row = total + GAP * em * (n - 1);
+          widest = Math.max(widest, R.row);
+        });
+        // The stylesheet sizes the type so that the wider workspace fits; with another typeface it may not.
+        var room = w - 0.5 * em;
+        if (pass || widest <= room) break;
+        tree.style.setProperty("--fit", (room / widest).toFixed(4));
+      }
+
+      y0 = h - 0.95 * em;
+      pad = 0.56 * em;
+      ids.forEach(function (id) {
+        var R = readings[id];
+        var x = (w - R.row) / 2;
+        R.leaves.forEach(function (leaf) {
+          if (leaf.enters) return;
+          leaf.left = x;
+          leaf.x = x + leaf.bw / 2;
+          x += leaf.w + GAP * em;
+        });
+        // A head that comes in later stands above the left edge of what it merges with.
+        R.leaves.forEach(function (leaf) {
+          if (!leaf.enters) return;
+          var beside = leaf.parent.kids[leaf.parent.kids[0] === leaf ? 1 : 0];
+          while (beside.kids) beside = beside.kids[0];
+          leaf.left = beside.left;
+          leaf.x = leaf.left + leaf.bw / 2;
+        });
+        (function centre(item) {
+          if (!item.kids) return;
+          item.kids.forEach(centre);
+          item.x = (item.kids[0].x + item.kids[1].x) / 2;
+        })(R.root);
+        R.dy = (y0 - 0.25 * em) / height(R.root);
+      });
+      words.forEach(function (word) {
+        word.w = word.el.offsetWidth;
+        word.h = word.el.offsetHeight;
       });
       return true;
     }
 
-    // Where each word sits while the figure is a sentence: on its twin in the hidden paragraph. The lines of
-    // that paragraph also give the order of leaving (--d, in milliseconds): the last line first, and along a
-    // line from the left. The full stop keeps to the word it follows.
-    var leave = {};
-
+    // Where each word is while the figure is a sentence: on its twin in the hidden paragraph. The lines of
+    // that paragraph also give the order of leaving: the last line first, and a line all at once, so that no
+    // word has to pass through another.
     function place() {
       var box = tree.getBoundingClientRect();
-      var size = parseFloat(getComputedStyle(sentence).fontSize) / parseFloat(getComputedStyle(words.saw).fontSize);
+      scale = parseFloat(getComputedStyle(sentence).fontSize) / em;
+      var spots = {};
       var tops = [];
-      var rects = {};
-      Object.keys(words).forEach(function (key) {
-        if (!ghosts[key]) return;
-        var r = (rects[key] = ghosts[key].getBoundingClientRect());
+      Object.keys(ghosts).forEach(function (key) {
+        var r = ghosts[key].getBoundingClientRect();
         var top = Math.round(r.top);
+        spots[key] = { x: r.left + r.width / 2 - box.left, y: r.top + r.height / 2 - box.top, top: top };
         if (tops.indexOf(top) === -1) tops.push(top);
       });
       tops.sort(function (a, b) {
         return b - a;
       });
-      var inLine = {};
-      Object.keys(rects).forEach(function (key) {
-        var el = words[key];
-        var r = rects[key];
-        var line = tops.indexOf(Math.round(r.top));
-        var nth = inLine[line] || 0;
-        if (key === "stop") nth = Math.max(0, nth - 1);
-        else inLine[line] = nth + 1;
-        leave[key] = line * LINE_GAP + nth * WORD_GAP;
-        el.style.setProperty("--d", String(leave[key]));
-        el.style.setProperty("--tx", (r.left + r.width / 2 - box.left - el.offsetLeft).toFixed(2) + "px");
-        el.style.setProperty("--ty", (r.top + r.height / 2 - box.top - el.offsetTop).toFixed(2) + "px");
-        el.style.setProperty("--s", size.toFixed(4));
+      function leave(spot) {
+        return spot ? tops.indexOf(spot.top) * LINE_GAP : 0;
+      }
+      Object.keys(heads).forEach(function (name) {
+        var head = heads[name];
+        head.ghost = spots[head.from] || null;
+        head.leave = leave(head.ghost);
       });
-    }
-
-    function below(p) {
-      return [p[0], p[1] + padNode];
-    }
-
-    function above(p) {
-      return [p[0], p[1] - padNode];
-    }
-
-    // The tree while it grows: `plan` says when each part starts, `grown` is the time since it began.
-    var plan = null;
-    var grown = 0;
-
-    function part(key) {
-      if (!plan) return 1;
-      var e = plan.edge[key];
-      return e ? easeOut(clamp01((grown - e[0]) / e[1])) : 1;
-    }
-
-    // Draws an edge from its lower end `b` towards its upper end `a`, as far as it has grown.
-    function setLine(key, a, b) {
-      var el = lines[key];
-      if (!el) return 0;
-      var p = part(key);
-      var top = p >= 1 ? a : mix(b, a, p);
-      el.setAttribute("x1", top[0].toFixed(2));
-      el.setAttribute("y1", top[1].toFixed(2));
-      el.setAttribute("x2", b[0].toFixed(2));
-      el.setAttribute("y2", b[1].toFixed(2));
-      el.style.visibility = p > 0 ? "visible" : "hidden";
-      return p;
-    }
-
-    function setNode(key, alpha) {
-      var a = alpha;
-      if (plan) a *= clamp01((grown - (plan.node[key] || 0)) / 260);
-      nodes[key].style.opacity = a >= 1 ? "" : a.toFixed(3);
-    }
-
-    function draw() {
-      BRANCHES.forEach(function (key) {
-        var ends = key.split("-");
-        setLine(key, below(NODES[ends[0]]), above(NODES[ends[1]]));
+      words.forEach(function (word) {
+        word.ghost = spots[word.key] || null;
+        word.leave = leave(word.ghost);
       });
-      STEMS.forEach(function (pair) {
-        var p = NODES[pair[0]];
-        setLine(pair[0] + "-" + pair[1], below(p), [p[0], WORD_Y - padWord]);
+      rowAt = (tops.length - 1) * LINE_GAP + TRAVEL + BEAT;
+    }
+
+    function lineAt(i) {
+      while (lines.length <= i) {
+        var el = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        svg.appendChild(el);
+        lines.push(el);
+      }
+      return lines[i];
+    }
+
+    var lifted = [];
+    var grown = [];
+
+    // Draws the figure as it is at `clock`.
+    function render() {
+      var R = readings[cur];
+      var T = next ? readings[next] : null;
+      var slide = T ? soft(turn) : 0;
+      var since = clock - rowAt;
+      var steps = R.made.length;
+      var done = 0;
+      var s;
+      for (s = 1; s <= steps; s++) {
+        var step = R.plan[s];
+        lifted[s] = step.lift ? soft(clamp01((since - step.at) / step.lift)) : since >= step.at ? 1 : 0;
+        var leg = clamp01((since - step.legAt) / LEG);
+        grown[s] = easeOut(leg);
+        if (leg > 0.6) done = s;
+      }
+
+      R.items.forEach(function (item) {
+        var level = item.lv[0];
+        for (var i = 1; i <= steps; i++) {
+          var d = item.lv[i] - item.lv[i - 1];
+          if (d) level += d * lifted[i];
+        }
+        item.y = y0 - level * R.dy;
       });
 
-      // The joint: on VP in (a), the extra NP in (b).
-      var from = below(NODES.VP);
-      var top = mix(from, above(NODES.NPx), t);
-      var bottom = mix(from, below(NODES.NPx), t);
-      var centre = mix(from, NODES.NPx, t);
-      setLine("VP-J", from, top);
-      if (t < 0.02) lines["VP-J"].style.visibility = "hidden";
-      setLine("J-NPo", bottom, above(NODES.NPo));
-      setLine("J-PP", bottom, above(NODES.PP));
-      nodes.NPx.style.setProperty("--x", centre[0].toFixed(2));
-      nodes.NPx.style.setProperty("--y", centre[1].toFixed(2));
+      R.leaves.forEach(function (leaf) {
+        var head = leaf.head;
+        var twin = T ? T.leaf[leaf.base] : null;
+        // Its column at this moment: its own, or on the way to the one it has in the other reading.
+        var x = (leaf.at = twin ? leaf.x + (twin.x - leaf.x) * slide : leaf.x);
+        var p = clamp01((clock - head.leave) / TRAVEL);
+        var e = head.ghost ? travel(p) : 1;
+        head.cx = head.ghost ? head.ghost.x + (x - head.ghost.x) * e : x;
+        head.cy = head.ghost ? head.ghost.y + (leaf.y - head.ghost.y) * e : leaf.y;
+        head.sc = 1 + (scale - 1) * (1 - e);
+        var style = head.el.style;
+        style.transformOrigin = (leaf.bw / 2).toFixed(2) + "px 50%";
+        style.transform =
+          "translate(" +
+          (head.cx - leaf.bw / 2).toFixed(2) +
+          "px," +
+          (head.cy - leaf.h / 2).toFixed(2) +
+          "px) scale(" +
+          head.sc.toFixed(4) +
+          ")";
+        // C comes in with its step; the three heads of "saw" appear as that word arrives.
+        var alpha = 1;
+        if (leaf.enters) alpha = clamp01((since - R.plan[leaf.enters].at) / 240);
+        else if (!head.own) alpha = clamp01((p - 0.45) / 0.4);
+        style.opacity = alpha >= 1 ? "" : alpha.toFixed(3);
 
-      Object.keys(nodes).forEach(function (key) {
-        setNode(key, key === "NPx" ? clamp01((t - 0.45) / 0.4) : 1);
+        // The subscript comes up as the head lands. While the workspace changes, one gives way to the other.
+        var sub = leaf.sub;
+        var shade = head.ghost ? clamp01((clock - head.leave - TRAVEL + 160) / 260) : 1;
+        if (twin && twin.sub !== sub) {
+          if (turn < 0.5) shade *= 1 - clamp01(turn / 0.4);
+          else {
+            sub = twin.sub;
+            shade *= clamp01((turn - 0.6) / 0.4);
+          }
+        }
+        wear(head, sub);
+        if (sub) sub.style.opacity = shade >= 1 ? "" : shade.toFixed(3);
       });
-      if (nodes.NPx.style.opacity === "") nodes.NPx.style.opacity = "1";
 
-      // The underlines: "with binoculars" always, and what it goes with ("saw", then "the man"). They are
-      // drawn from the left, so the left end is passed as the lower one.
-      if (extent) {
-        setLine("mark-pp", [extent.binoculars[1], markY], [extent["with"][0], markY]);
-        var a = [extent.saw[0], extent.saw[1]];
-        var b = [extent.the2[0], extent.man[1]];
-        setLine("mark-host", [a[1] + (b[1] - a[1]) * t, markY], [a[0] + (b[0] - a[0]) * t, markY]);
+      words.forEach(function (word) {
+        var x = 0;
+        var y = 0;
+        var sc = 1;
+        var alpha = 0;
+        var head = word.rides ? heads[word.rides] : null;
+        if (word.ghost && head && head.ghost) {
+          // Beside its head, as far from it as in the sentence, and gone soon after setting off.
+          sc = head.sc;
+          x = head.cx + ((word.ghost.x - head.ghost.x) * sc) / scale;
+          y = head.cy + ((word.ghost.y - head.ghost.y) * sc) / scale;
+          alpha = 1 - clamp01((clock - head.leave) / TRAVEL / 0.3);
+        } else if (word.ghost && R.leaf[word.to]) {
+          // Onto the head it turns into, giving way to it as it arrives.
+          var p = clamp01((clock - word.leave) / TRAVEL);
+          var e = travel(p);
+          var to = R.leaf[word.to].at;
+          sc = 1 + (scale - 1) * (1 - e);
+          x = word.ghost.x + (to - word.ghost.x) * e;
+          y = word.ghost.y + (y0 - word.ghost.y) * e;
+          alpha = 1 - clamp01((p - 0.3) / 0.4);
+        }
+        var style = word.el.style;
+        style.visibility = alpha > 0 ? "visible" : "hidden";
+        if (alpha <= 0) return;
+        style.transform =
+          "translate(" + (x - word.w / 2).toFixed(2) + "px," + (y - word.h / 2).toFixed(2) + "px) scale(" + sc.toFixed(4) + ")";
+        style.opacity = alpha >= 1 ? "" : alpha.toFixed(3);
+      });
+
+      // The two branches of each set, drawn from its members up to where they meet.
+      var used = 0;
+      R.made.forEach(function (set, i) {
+        var g = grown[i + 1];
+        set.kids.forEach(function (kid, j) {
+          var el = lineAt(2 * i + j);
+          used = 2 * i + j + 1;
+          if (g <= 0) {
+            el.style.visibility = "hidden";
+            return;
+          }
+          var foot = kid.y - (kid.kids ? 0 : pad);
+          el.setAttribute("x1", (kid.x + (set.x - kid.x) * g).toFixed(2));
+          el.setAttribute("y1", (foot + (set.y - foot) * g).toFixed(2));
+          el.setAttribute("x2", kid.x.toFixed(2));
+          el.setAttribute("y2", foot.toFixed(2));
+          el.classList.toggle("is-pp", !!kid.hot);
+          el.style.visibility = "visible";
+        });
+      });
+      for (var i = used; i < lines.length; i++) lines[i].style.visibility = "hidden";
+
+      if (readout) {
+        var name = done ? R.names[done - 1] : readout.getAttribute("data-first") || "";
+        if (name !== said) {
+          readout.textContent = name;
+          said = name;
+        }
+        readout.style.opacity = clamp01((since + 400) / 260).toFixed(3);
+      }
+
+      // The caption is for the object on show, so it changes when the workspace does, not when a picture is
+      // chosen.
+      if (state === "tree") {
+        var shown = next && turn >= 0.5 ? next : cur;
+        if (shown !== captioned) {
+          captioned = shown;
+          sets.forEach(function (el) {
+            el.hidden = el.getAttribute("data-set") !== shown;
+          });
+        }
+      }
+
+      // What the object says, and where it comes from, wait until the first one is nearly built.
+      if (!told && since >= R.length - 380) {
+        told = true;
+        stage.classList.add("is-told");
       }
     }
 
@@ -295,89 +564,86 @@
       buttons.forEach(function (b) {
         b.setAttribute("aria-pressed", String(b.getAttribute("data-reading") === reading));
       });
-      sets.forEach(function (s) {
-        s.hidden = s.getAttribute("data-set") !== reading;
-      });
     }
 
     var frame = 0;
-    var timer = 0;
+    var before = 0;
 
-    // First choice: the sentence becomes the tree for that reading.
-    function reveal(reading) {
-      state = "tree";
-      t = target = reading === "b" ? 1 : 0;
-      mark(reading);
-      if (reduce.matches) {
-        stage.setAttribute("data-state", "tree");
-        stage.classList.add("is-told");
-        draw();
-        return;
-      }
-      plan = schedule(reading, leave);
-      grown = 0;
-      var began = performance.now();
-      stage.classList.add("is-moving");
-      stage.setAttribute("data-state", "tree");
-      draw();
-      timer = setTimeout(function () {
-        stage.classList.add("is-told");
-      }, plan.told);
-      frame = requestAnimationFrame(function grow(now) {
-        grown = now - began;
-        if (grown >= plan.end) {
-          settle();
-          return;
+    // Moves the clock towards what was asked for: on to the end of the reading on show, or back to the
+    // workspace, through the change of heads, and on to the end of the other reading.
+    function tick(now) {
+      var dt = Math.max(0, Math.min(50, now - before));
+      before = now;
+      var R = readings[cur];
+      var busy = true;
+      if (goal !== cur || again) {
+        if (clock > rowAt) {
+          clock = Math.max(rowAt, clock - (dt * R.length) / FOLD);
+        } else {
+          clock = Math.min(rowAt, clock + dt);
+          if (goal === cur) again = false;
+          else {
+            next = goal;
+            turn += dt / SWAP;
+            if (turn >= 1) {
+              cur = goal;
+              next = null;
+              turn = 0;
+            }
+          }
         }
-        draw();
-        frame = requestAnimationFrame(grow);
-      });
+      } else if (turn > 0) {
+        clock = Math.min(rowAt, clock + dt);
+        turn = Math.max(0, turn - dt / SWAP);
+        if (!turn) next = null;
+      } else if (clock < rowAt + R.length) {
+        clock = Math.min(rowAt + R.length, clock + dt);
+      } else {
+        busy = false;
+      }
+      render();
+      frame = busy ? requestAnimationFrame(tick) : 0;
     }
 
-    function settle() {
-      cancelAnimationFrame(frame);
-      clearTimeout(timer);
-      plan = null;
-      stage.classList.remove("is-moving");
-      stage.classList.add("is-told");
-      draw();
-    }
-
-    // Later choices: one joint moves.
-    var DURATION = 820;
-
-    function show(reading) {
-      if (plan) settle();
-      target = reading === "b" ? 1 : 0;
+    function choose(reading) {
+      if (!readings[reading]) return;
       mark(reading);
-      cancelAnimationFrame(frame);
+      if (state === "ask") {
+        state = "tree";
+        cur = reading;
+        clock = 0;
+        stage.setAttribute("data-state", "tree");
+      } else if (reading === goal) {
+        again = true;
+      }
+      goal = reading;
       if (reduce.matches) {
-        t = target;
-        draw();
+        cancelAnimationFrame(frame);
+        frame = 0;
+        cur = goal;
+        next = null;
+        turn = 0;
+        again = false;
+        clock = rowAt + readings[cur].length;
+        render();
         return;
       }
-      var startT = t;
-      var began = performance.now();
-      frame = requestAnimationFrame(function step(now) {
-        var k = clamp01((now - began) / DURATION);
-        t = startT + (target - startT) * easeInOut(k);
-        draw();
-        if (k < 1) frame = requestAnimationFrame(step);
-      });
+      if (!frame) {
+        before = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
     }
 
     buttons.forEach(function (b) {
       b.addEventListener("click", function () {
-        var reading = b.getAttribute("data-reading");
-        if (state === "ask") reveal(reading);
-        else show(reading);
+        choose(b.getAttribute("data-reading"));
       });
     });
 
     function refresh() {
       if (!measure()) return;
       if (state === "ask") place();
-      draw();
+      render();
     }
 
     stage.setAttribute("data-state", "ask");
@@ -385,8 +651,8 @@
     sets.forEach(function (s) {
       s.hidden = true;
     });
-    refresh();
     tree.classList.add("is-live");
+    refresh();
     if ("ResizeObserver" in window) new ResizeObserver(refresh).observe(stage);
 
     // The words are placed by their measured size, so they wait for the typefaces (but not for long).

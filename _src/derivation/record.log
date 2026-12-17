@@ -1,0 +1,332 @@
+% Janus 1.5.2 embeds Python 3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]
+Manual & tutorial: https://sandiway.arizona.edu Sandiway Fong (2024,2025,2026)
+Run: ?- parse(List,SO,L). (; for more answers)
+  List = [..words] (input), SO = syntactic object (output) L = [..] spellout (output)
+See derivation: ?- report. (<- after parse/3) ?- summary. (short) 
+  for a long report ?- retract(no_fill).
+Words: the detective saw the man with binoculars 
+Initial WS: binoculars  with_θ:v  man_the  see_θ  v_see:θ:pst  INFL_v  detective_the  
+INT/EXT: {C, {INFL_v, {{binoculars, {v_see:θ:pst, {see_θ, {man_the, detective_the}}}}, {with_θ:v, binoculars}}}}
+EXT: binoculars 3sg pst see {[the,man],[and],[the,detective]} with 
+Spellout: binoculars saw {[the,man],[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_see:θ:pst, {see_θ, {binoculars, detective_the}}}}, {with_θ:v, man_the}}}}
+EXT: the man 3sg pst see {binoculars,[and],[the,detective]} with 
+Spellout: the man saw {binoculars,[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, {binoculars, man_the}}}}, {with_θ:v, detective_the}}}}
+EXT: the detective 3sg pst see {binoculars,[and],[the,man]} with 
+Spellout: the detective saw {binoculars,[and],[the,man]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_see:θ:pst, {see_θ, binoculars}}}, {with_θ:v, detective_the}}}}
+EXT: the man 3sg pst see binoculars with the detective 
+Spellout: the man saw binoculars with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, binoculars}}}, {with_θ:v, man_the}}}}
+EXT: the detective 3sg pst see binoculars with the man 
+Spellout: the detective saw binoculars with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{{man_the, detective_the}, {v_see:θ:pst, {see_θ, binoculars}}}, {with_θ:v, binoculars}}}}
+EXT: {[the,man],[and],[the,detective]} 3sg pst see binoculars with binoculars 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, detective_the}}}}
+EXT: binoculars 3sg pst see the man with the detective 
+Spellout: binoculars saw the man with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, binoculars}}}}
+EXT: the detective 3sg pst see the man with binoculars 
+Spellout: the detective saw the man with binoculars 
+Parse found! 
+INT/EXT: {C, {INFL_v, {{{binoculars, detective_the}, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, man_the}}}}
+EXT: {binoculars,[and],[the,detective]} 3sg pst see the man with the man 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_see:θ:pst, {see_θ, detective_the}}}, {with_θ:v, man_the}}}}
+EXT: binoculars 3sg pst see the detective with the man 
+Spellout: binoculars saw the detective with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_see:θ:pst, {see_θ, detective_the}}}, {with_θ:v, binoculars}}}}
+EXT: the man 3sg pst see the detective with binoculars 
+Spellout: the man saw the detective with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{{binoculars, man_the}, {v_see:θ:pst, {see_θ, detective_the}}}, {with_θ:v, detective_the}}}}
+EXT: {binoculars,[and],[the,man]} 3sg pst see the detective with the detective 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, {binoculars, man_the}}}}, {with_θ:v, detective_the}}}}
+EXT: the detective 3sg pst see {binoculars,[and],[the,man]} with 
+Spellout: the detective saw {binoculars,[and],[the,man]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_see:θ:pst, {see_θ, {binoculars, detective_the}}}}, {with_θ:v, man_the}}}}
+EXT: the man 3sg pst see {binoculars,[and],[the,detective]} with 
+Spellout: the man saw {binoculars,[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_see:θ:pst, {see_θ, {man_the, detective_the}}}}, {with_θ:v, binoculars}}}}
+EXT: binoculars 3sg pst see {[the,man],[and],[the,detective]} with 
+Spellout: binoculars saw {[the,man],[and],[the,detective]} with 
+Blocked: inconsistent with input!
+Initial WS: binoculars  with_θ:θRnoun  man_the  see_θ  v_see:θ:pst  INFL_v  detective_the  
+INT/EXT: {C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, binoculars}}}}}}}
+EXT: the detective 3sg pst see the man with binoculars 
+Spellout: the detective saw the man with binoculars 
+Parse found! 
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, binoculars}}, {v_see:θ:pst, {see_θ, detective_the}}}}}
+EXT: the man with binoculars 3sg pst see the detective 
+Spellout: the man with binoculars saw the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_see:θ:pst, {see_θ, {{man_the, {with_θ:θRnoun, binoculars}}, detective_the}}}}}}
+EXT: binoculars 3sg pst see {[the,man,with,binoculars],[and],[the,detective]} 
+Spellout: binoculars saw {[the,man,with,binoculars],[and],[the,detective]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_see:θ:pst, {see_θ, {detective_the, {with_θ:θRnoun, binoculars}}}}}}}
+EXT: the man 3sg pst see the detective with binoculars 
+Spellout: the man saw the detective with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, binoculars}}, {v_see:θ:pst, {see_θ, man_the}}}}}
+EXT: the detective with binoculars 3sg pst see the man 
+Spellout: the detective with binoculars saw the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_see:θ:pst, {see_θ, {{detective_the, {with_θ:θRnoun, binoculars}}, man_the}}}}}}
+EXT: binoculars 3sg pst see {[the,detective,with,binoculars],[and],[the,man]} 
+Spellout: binoculars saw {[the,detective,with,binoculars],[and],[the,man]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_see:θ:pst, {see_θ, {{man_the, detective_the}, {with_θ:θRnoun, binoculars}}}}}}}
+Error: Case: object "{man_the,detective_the}" not ACC
+INT/EXT: {C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {binoculars, {with_θ:θRnoun, man_the}}}}}}}
+EXT: the detective 3sg pst see binoculars with the man 
+Spellout: the detective saw binoculars with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, man_the}}, {v_see:θ:pst, {see_θ, detective_the}}}}}
+EXT: binoculars with the man 3sg pst see the detective 
+Spellout: binoculars with the man saw the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_see:θ:pst, {see_θ, {{binoculars, {with_θ:θRnoun, man_the}}, detective_the}}}}}}
+EXT: the man 3sg pst see {[binoculars,with,the,man],[and],[the,detective]} 
+Spellout: the man saw {[binoculars,with,the,man],[and],[the,detective]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_see:θ:pst, {see_θ, {detective_the, {with_θ:θRnoun, man_the}}}}}}}
+EXT: binoculars 3sg pst see the detective with the man 
+Spellout: binoculars saw the detective with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, man_the}}, {v_see:θ:pst, {see_θ, binoculars}}}}}
+EXT: the detective with the man 3sg pst see binoculars 
+Spellout: the detective with the man saw binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_see:θ:pst, {see_θ, {{detective_the, {with_θ:θRnoun, man_the}}, binoculars}}}}}}
+EXT: the man 3sg pst see {[the,detective,with,the,man],[and],binoculars} 
+Spellout: the man saw {[the,detective,with,the,man],[and],binoculars} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_see:θ:pst, {see_θ, {{binoculars, detective_the}, {with_θ:θRnoun, man_the}}}}}}}
+Error: Case: object "{binoculars,detective_the}" not ACC
+INT/EXT: {C, {INFL_v, {man_the, {v_see:θ:pst, {see_θ, {binoculars, {with_θ:θRnoun, detective_the}}}}}}}
+EXT: the man 3sg pst see binoculars with the detective 
+Spellout: the man saw binoculars with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, detective_the}}, {v_see:θ:pst, {see_θ, man_the}}}}}
+EXT: binoculars with the detective 3sg pst see the man 
+Spellout: binoculars with the detective saw the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {{binoculars, {with_θ:θRnoun, detective_the}}, man_the}}}}}}
+EXT: the detective 3sg pst see {[binoculars,with,the,detective],[and],[the,man]} 
+Spellout: the detective saw {[binoculars,with,the,detective],[and],[the,man]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, detective_the}}}}}}}
+EXT: binoculars 3sg pst see the man with the detective 
+Spellout: binoculars saw the man with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, detective_the}}, {v_see:θ:pst, {see_θ, binoculars}}}}}
+EXT: the man with the detective 3sg pst see binoculars 
+Spellout: the man with the detective saw binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {{man_the, {with_θ:θRnoun, detective_the}}, binoculars}}}}}}
+EXT: the detective 3sg pst see {[the,man,with,the,detective],[and],binoculars} 
+Spellout: the detective saw {[the,man,with,the,detective],[and],binoculars} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {{binoculars, man_the}, {with_θ:θRnoun, detective_the}}}}}}}
+Error: Case: object "{binoculars,man_the}" not ACC
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, man_the}}, {v_see:θ:pst, {see_θ, binoculars}}}}}
+EXT: the detective with the man 3sg pst see binoculars 
+Spellout: the detective with the man saw binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, detective_the}}, {v_see:θ:pst, {see_θ, binoculars}}}}}
+EXT: the man with the detective 3sg pst see binoculars 
+Spellout: the man with the detective saw binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, binoculars}}, {v_see:θ:pst, {see_θ, man_the}}}}}
+EXT: the detective with binoculars 3sg pst see the man 
+Spellout: the detective with binoculars saw the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, detective_the}}, {v_see:θ:pst, {see_θ, man_the}}}}}
+EXT: binoculars with the detective 3sg pst see the man 
+Spellout: binoculars with the detective saw the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, binoculars}}, {v_see:θ:pst, {see_θ, detective_the}}}}}
+EXT: the man with binoculars 3sg pst see the detective 
+Spellout: the man with binoculars saw the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, man_the}}, {v_see:θ:pst, {see_θ, detective_the}}}}}
+EXT: binoculars with the man 3sg pst see the detective 
+Spellout: binoculars with the man saw the detective 
+Blocked: inconsistent with input!
+Initial WS: binoculars  with_θ:v  man_the  saw_θ  v_saw:θ:pres  INFL_v  detective_the  
+INT/EXT: {C, {INFL_v, {{binoculars, {v_saw:θ:pres, {saw_θ, {man_the, detective_the}}}}, {with_θ:v, binoculars}}}}
+EXT: binoculars 3sg pres saw {[the,man],[and],[the,detective]} with 
+Spellout: binoculars saws {[the,man],[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_saw:θ:pres, {saw_θ, {binoculars, detective_the}}}}, {with_θ:v, man_the}}}}
+EXT: the man 3sg pres saw {binoculars,[and],[the,detective]} with 
+Spellout: the man saws {binoculars,[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_saw:θ:pres, {saw_θ, {binoculars, man_the}}}}, {with_θ:v, detective_the}}}}
+EXT: the detective 3sg pres saw {binoculars,[and],[the,man]} with 
+Spellout: the detective saws {binoculars,[and],[the,man]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_saw:θ:pres, {saw_θ, binoculars}}}, {with_θ:v, detective_the}}}}
+EXT: the man 3sg pres saw binoculars with the detective 
+Spellout: the man saws binoculars with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_saw:θ:pres, {saw_θ, binoculars}}}, {with_θ:v, man_the}}}}
+EXT: the detective 3sg pres saw binoculars with the man 
+Spellout: the detective saws binoculars with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{{man_the, detective_the}, {v_saw:θ:pres, {saw_θ, binoculars}}}, {with_θ:v, binoculars}}}}
+EXT: {[the,man],[and],[the,detective]} 3sg pres saw binoculars with binoculars 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_saw:θ:pres, {saw_θ, man_the}}}, {with_θ:v, detective_the}}}}
+EXT: binoculars 3sg pres saw the man with the detective 
+Spellout: binoculars saws the man with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_saw:θ:pres, {saw_θ, man_the}}}, {with_θ:v, binoculars}}}}
+EXT: the detective 3sg pres saw the man with binoculars 
+Spellout: the detective saws the man with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{{binoculars, detective_the}, {v_saw:θ:pres, {saw_θ, man_the}}}, {with_θ:v, man_the}}}}
+EXT: {binoculars,[and],[the,detective]} 3sg pres saw the man with the man 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_saw:θ:pres, {saw_θ, detective_the}}}, {with_θ:v, man_the}}}}
+EXT: binoculars 3sg pres saw the detective with the man 
+Spellout: binoculars saws the detective with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_saw:θ:pres, {saw_θ, detective_the}}}, {with_θ:v, binoculars}}}}
+EXT: the man 3sg pres saw the detective with binoculars 
+Spellout: the man saws the detective with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{{binoculars, man_the}, {v_saw:θ:pres, {saw_θ, detective_the}}}, {with_θ:v, detective_the}}}}
+EXT: {binoculars,[and],[the,man]} 3sg pres saw the detective with the detective 
+Blocked: EXT inconsistent!
+INT/EXT: {C, {INFL_v, {{detective_the, {v_saw:θ:pres, {saw_θ, {binoculars, man_the}}}}, {with_θ:v, detective_the}}}}
+EXT: the detective 3sg pres saw {binoculars,[and],[the,man]} with 
+Spellout: the detective saws {binoculars,[and],[the,man]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {v_saw:θ:pres, {saw_θ, {binoculars, detective_the}}}}, {with_θ:v, man_the}}}}
+EXT: the man 3sg pres saw {binoculars,[and],[the,detective]} with 
+Spellout: the man saws {binoculars,[and],[the,detective]} with 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {v_saw:θ:pres, {saw_θ, {man_the, detective_the}}}}, {with_θ:v, binoculars}}}}
+EXT: binoculars 3sg pres saw {[the,man],[and],[the,detective]} with 
+Spellout: binoculars saws {[the,man],[and],[the,detective]} with 
+Blocked: inconsistent with input!
+Initial WS: binoculars  with_θ:θRnoun  man_the  saw_θ  v_saw:θ:pres  INFL_v  detective_the  
+INT/EXT: {C, {INFL_v, {detective_the, {v_saw:θ:pres, {saw_θ, {man_the, {with_θ:θRnoun, binoculars}}}}}}}
+EXT: the detective 3sg pres saw the man with binoculars 
+Spellout: the detective saws the man with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, binoculars}}, {v_saw:θ:pres, {saw_θ, detective_the}}}}}
+EXT: the man with binoculars 3sg pres saw the detective 
+Spellout: the man with binoculars saws the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_saw:θ:pres, {saw_θ, {{man_the, {with_θ:θRnoun, binoculars}}, detective_the}}}}}}
+EXT: binoculars 3sg pres saw {[the,man,with,binoculars],[and],[the,detective]} 
+Spellout: binoculars saws {[the,man,with,binoculars],[and],[the,detective]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_saw:θ:pres, {saw_θ, {detective_the, {with_θ:θRnoun, binoculars}}}}}}}
+EXT: the man 3sg pres saw the detective with binoculars 
+Spellout: the man saws the detective with binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, binoculars}}, {v_saw:θ:pres, {saw_θ, man_the}}}}}
+EXT: the detective with binoculars 3sg pres saw the man 
+Spellout: the detective with binoculars saws the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_saw:θ:pres, {saw_θ, {{detective_the, {with_θ:θRnoun, binoculars}}, man_the}}}}}}
+EXT: binoculars 3sg pres saw {[the,detective,with,binoculars],[and],[the,man]} 
+Spellout: binoculars saws {[the,detective,with,binoculars],[and],[the,man]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_saw:θ:pres, {saw_θ, {{man_the, detective_the}, {with_θ:θRnoun, binoculars}}}}}}}
+Error: Case: object "{man_the,detective_the}" not ACC
+INT/EXT: {C, {INFL_v, {detective_the, {v_saw:θ:pres, {saw_θ, {binoculars, {with_θ:θRnoun, man_the}}}}}}}
+EXT: the detective 3sg pres saw binoculars with the man 
+Spellout: the detective saws binoculars with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, man_the}}, {v_saw:θ:pres, {saw_θ, detective_the}}}}}
+EXT: binoculars with the man 3sg pres saw the detective 
+Spellout: binoculars with the man saws the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_saw:θ:pres, {saw_θ, {{binoculars, {with_θ:θRnoun, man_the}}, detective_the}}}}}}
+EXT: the man 3sg pres saw {[binoculars,with,the,man],[and],[the,detective]} 
+Spellout: the man saws {[binoculars,with,the,man],[and],[the,detective]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_saw:θ:pres, {saw_θ, {detective_the, {with_θ:θRnoun, man_the}}}}}}}
+EXT: binoculars 3sg pres saw the detective with the man 
+Spellout: binoculars saws the detective with the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, man_the}}, {v_saw:θ:pres, {saw_θ, binoculars}}}}}
+EXT: the detective with the man 3sg pres saw binoculars 
+Spellout: the detective with the man saws binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_saw:θ:pres, {saw_θ, {{detective_the, {with_θ:θRnoun, man_the}}, binoculars}}}}}}
+EXT: the man 3sg pres saw {[the,detective,with,the,man],[and],binoculars} 
+Spellout: the man saws {[the,detective,with,the,man],[and],binoculars} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {man_the, {v_saw:θ:pres, {saw_θ, {{binoculars, detective_the}, {with_θ:θRnoun, man_the}}}}}}}
+Error: Case: object "{binoculars,detective_the}" not ACC
+INT/EXT: {C, {INFL_v, {man_the, {v_saw:θ:pres, {saw_θ, {binoculars, {with_θ:θRnoun, detective_the}}}}}}}
+EXT: the man 3sg pres saw binoculars with the detective 
+Spellout: the man saws binoculars with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, detective_the}}, {v_saw:θ:pres, {saw_θ, man_the}}}}}
+EXT: binoculars with the detective 3sg pres saw the man 
+Spellout: binoculars with the detective saws the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_saw:θ:pres, {saw_θ, {{binoculars, {with_θ:θRnoun, detective_the}}, man_the}}}}}}
+EXT: the detective 3sg pres saw {[binoculars,with,the,detective],[and],[the,man]} 
+Spellout: the detective saws {[binoculars,with,the,detective],[and],[the,man]} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {binoculars, {v_saw:θ:pres, {saw_θ, {man_the, {with_θ:θRnoun, detective_the}}}}}}}
+EXT: binoculars 3sg pres saw the man with the detective 
+Spellout: binoculars saws the man with the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, detective_the}}, {v_saw:θ:pres, {saw_θ, binoculars}}}}}
+EXT: the man with the detective 3sg pres saw binoculars 
+Spellout: the man with the detective saws binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_saw:θ:pres, {saw_θ, {{man_the, {with_θ:θRnoun, detective_the}}, binoculars}}}}}}
+EXT: the detective 3sg pres saw {[the,man,with,the,detective],[and],binoculars} 
+Spellout: the detective saws {[the,man,with,the,detective],[and],binoculars} 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {detective_the, {v_saw:θ:pres, {saw_θ, {{binoculars, man_the}, {with_θ:θRnoun, detective_the}}}}}}}
+Error: Case: object "{binoculars,man_the}" not ACC
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, man_the}}, {v_saw:θ:pres, {saw_θ, binoculars}}}}}
+EXT: the detective with the man 3sg pres saw binoculars 
+Spellout: the detective with the man saws binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, detective_the}}, {v_saw:θ:pres, {saw_θ, binoculars}}}}}
+EXT: the man with the detective 3sg pres saw binoculars 
+Spellout: the man with the detective saws binoculars 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{detective_the, {with_θ:θRnoun, binoculars}}, {v_saw:θ:pres, {saw_θ, man_the}}}}}
+EXT: the detective with binoculars 3sg pres saw the man 
+Spellout: the detective with binoculars saws the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, detective_the}}, {v_saw:θ:pres, {saw_θ, man_the}}}}}
+EXT: binoculars with the detective 3sg pres saw the man 
+Spellout: binoculars with the detective saws the man 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{man_the, {with_θ:θRnoun, binoculars}}, {v_saw:θ:pres, {saw_θ, detective_the}}}}}
+EXT: the man with binoculars 3sg pres saw the detective 
+Spellout: the man with binoculars saws the detective 
+Blocked: inconsistent with input!
+INT/EXT: {C, {INFL_v, {{binoculars, {with_θ:θRnoun, man_the}}, {v_saw:θ:pres, {saw_θ, detective_the}}}}}
+EXT: binoculars with the man 3sg pres saw the detective 
+Spellout: binoculars with the man saws the detective 
+Blocked: inconsistent with input!
+Initial WS: binoculars  with_θ:v  man_the  saw_θ  v_saw:θ:nonf  detective_the  
+Initial WS: binoculars  with_θ:θRnoun  man_the  saw_θ  v_saw:θ:nonf  detective_the  
+REPORT LENGTH: 2124

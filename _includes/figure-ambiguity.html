@@ -1,16 +1,22 @@
 {%- comment -%}
-  The experiment on the home page: one sentence, two pictures, two structures.
+  The experiment on the home page: one sentence, two pictures, two derivations.
 
-  A visitor reads the sentence, picks the picture that matches what they read, and the tree for that reading grows
-  from the words up. The other picture then moves one joint of the same tree: the phrase "with binoculars" hangs
-  from the verb phrase (a) or from the noun phrase (b). It redraws Fig. 11 of "Processing Structural Ambiguity in
-  Minimalist Grammar".
+  A visitor reads the sentence, picks the picture that matches what they read, and the parser's derivation of
+  that reading is played: the words become heads in a workspace, and Merge puts them together two at a time, in
+  the order the parser did. The other picture plays the other derivation. The steps are in
+  _data/derivation.json, which _src/derivation/run.sh writes from the parser's own report; the script reads
+  them from the JSON block at the end of this figure.
 
-  The markup below is the finished tree for (a), so the figure is complete without JavaScript. assets/js/site.js
-  holds the same coordinates, puts the words back into a sentence to begin with, and draws everything after that.
+  The markup below is the finished object for (a), so the figure is complete without JavaScript.
+  assets/js/site.js lays the same object out from the data, puts the words back into a sentence to begin with,
+  and draws everything after that.
 
-  Coordinates are in a 100 x 68 box. --x and --y place a label by its centre; --k is a word's place in the sentence.
-  If the geometry changes, change it in site.js and copy the numbers it produces for (a) here.
+  A head is its word and, as a subscript, what it selects or carries. "with" has two entries in the lexicon,
+  one for each reading, so it has two subscripts here. Three heads come from one word, "saw" (data-from), and
+  the two determiners and the full stop become no head at all (.word): "the" is the subscript of its noun.
+
+  The coordinates are for the page without JavaScript, in a 100 x 68 box: --x is a head's left edge, --y its
+  middle. AGENTS.md says how to make them again.
 {%- endcomment -%}
 <figure class="fig" data-ambiguity>
   <div class="stage" data-stage>
@@ -22,58 +28,46 @@
         data-tree
       >
         <svg viewBox="0 0 100 68" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <line data-e="S-NPs" x1="32.35" y1="5.35" x2="12.62" y2="13.65" />
-          <line data-e="S-VP" x1="32.35" y1="5.35" x2="52.05" y2="13.65" />
-          <line data-e="NPs-Det1" x1="12.62" y1="17.35" x2="5.2" y2="25.65" />
-          <line data-e="NPs-N1" x1="12.62" y1="17.35" x2="20.05" y2="25.65" />
-          <line data-e="VP-V" x1="52.05" y1="17.35" x2="35.65" y2="25.65" />
-          <line data-e="VP-J" style="visibility: hidden" x1="52.05" y1="17.35" x2="52.05" y2="17.35" />
-          <line data-e="J-NPo" x1="52.05" y1="17.35" x2="52.05" y2="37.65" />
-          <line class="is-pp" data-e="J-PP" x1="52.05" y1="17.35" x2="79.35" y2="37.65" />
-          <line data-e="NPo-Det2" x1="52.05" y1="41.35" x2="46.35" y2="49.65" />
-          <line data-e="NPo-N2" x1="52.05" y1="41.35" x2="57.75" y2="49.65" />
-          <line data-e="PP-P" x1="79.35" y1="41.35" x2="70.45" y2="49.65" />
-          <line data-e="PP-NPb" x1="79.35" y1="41.35" x2="88.25" y2="49.65" />
-          <line data-e="Det1-the1" x1="5.2" y1="29.35" x2="5.2" y2="60.15" />
-          <line data-e="N1-detective" x1="20.05" y1="29.35" x2="20.05" y2="60.15" />
-          <line data-e="V-saw" x1="35.65" y1="29.35" x2="35.65" y2="60.15" />
-          <line data-e="Det2-the2" x1="46.35" y1="53.35" x2="46.35" y2="60.15" />
-          <line data-e="N2-man" x1="57.75" y1="53.35" x2="57.75" y2="60.15" />
-          <line data-e="P-with" x1="70.45" y1="53.35" x2="70.45" y2="60.15" />
-          <line data-e="NPb-binoculars" x1="88.25" y1="53.35" x2="88.25" y2="60.15" />
-          {%- comment -%} Two underlines pair the phrase with what it goes with: "saw" in (a), "the man" in (b). {%- endcomment -%}
-          <line class="is-mark" data-e="mark-pp" x1="66.45" y1="65.6" x2="97.5" y2="65.6" />
-          <line class="is-mark" data-e="mark-host" x1="32.25" y1="65.6" x2="39.05" y2="65.6" />
+          {%- comment -%} Two branches for each Merge, in the order of the derivation. {%- endcomment -%}
+          <line x1="54.21" y1="53.78" x2="49.62" y2="62.18" />
+          <line x1="54.21" y1="53.78" x2="58.81" y2="62.18" />
+          <line x1="45.14" y1="43.21" x2="36.06" y2="51.62" />
+          <line x1="45.14" y1="43.21" x2="54.21" y2="53.78" />
+          <line x1="34.31" y1="32.65" x2="23.48" y2="41.06" />
+          <line x1="34.31" y1="32.65" x2="45.14" y2="43.21" />
+          <line class="is-pp" x1="79.02" y1="32.65" x2="70.83" y2="41.06" />
+          <line class="is-pp" x1="79.02" y1="32.65" x2="87.22" y2="41.06" />
+          <line x1="56.67" y1="22.09" x2="34.31" y2="32.65" />
+          <line class="is-pp" x1="56.67" y1="22.09" x2="79.02" y2="32.65" />
+          <line x1="33.05" y1="11.53" x2="9.43" y2="19.93" />
+          <line x1="33.05" y1="11.53" x2="56.67" y2="22.09" />
+          <line x1="19.82" y1="0.96" x2="6.6" y2="9.37" />
+          <line x1="19.82" y1="0.96" x2="33.05" y2="11.53" />
         </svg>
 
-        <span class="node" data-n="S" style="--x: 32.35; --y: 3.5" aria-hidden="true">S</span>
-        <span class="node" data-n="NPs" style="--x: 12.62; --y: 15.5" aria-hidden="true">NP</span>
-        <span class="node" data-n="VP" style="--x: 52.05; --y: 15.5" aria-hidden="true">VP</span>
-        <span class="node is-pre" data-n="Det1" style="--x: 5.2; --y: 27.5" aria-hidden="true">Det</span>
-        <span class="node is-pre" data-n="N1" style="--x: 20.05; --y: 27.5" aria-hidden="true">N</span>
-        <span class="node is-pre" data-n="V" style="--x: 35.65; --y: 27.5" aria-hidden="true">V</span>
-        <span class="node" data-n="NPx" style="--x: 52.05; --y: 17.35; opacity: 0" aria-hidden="true">NP</span>
-        <span class="node" data-n="NPo" style="--x: 52.05; --y: 39.5" aria-hidden="true">NP</span>
-        <span class="node is-pp" data-n="PP" style="--x: 79.35; --y: 39.5" aria-hidden="true">PP</span>
-        <span class="node is-pre" data-n="Det2" style="--x: 46.35; --y: 51.5" aria-hidden="true">Det</span>
-        <span class="node is-pre" data-n="N2" style="--x: 57.75; --y: 51.5" aria-hidden="true">N</span>
-        <span class="node is-pre" data-n="P" style="--x: 70.45; --y: 51.5" aria-hidden="true">P</span>
-        <span class="node is-pre" data-n="NPb" style="--x: 88.25; --y: 51.5" aria-hidden="true">NP</span>
+        {%- comment -%} The heads, from left to right in the finished object. {%- endcomment -%}
+        <span class="head" data-h="C" style="--x: 5.31; --y: 11.51" aria-hidden="true"><span class="hb">C</span></span>
+        <span class="head" data-h="INFL" data-from="saw" style="--x: 5.31; --y: 22.07" aria-hidden="true"><span class="hb">INFL</span><sub>v</sub></span>
+        <span class="head is-said" data-h="detective" style="--x: 17.24; --y: 43.2; --k: 1" aria-hidden="true"><span class="hb">detective</span><sub>the</sub></span>
+        <span class="head" data-h="v" data-from="saw" style="--x: 35.17; --y: 53.76" aria-hidden="true"><span class="hb">v</span><sub>see:θ:pst</sub></span>
+        <span class="head" data-h="see" data-from="saw" style="--x: 47.6; --y: 64.32" aria-hidden="true"><span class="hb">see</span><sub>θ</sub></span>
+        <span class="head is-said" data-h="man" style="--x: 55.49; --y: 64.32; --k: 4" aria-hidden="true"><span class="hb">man</span><sub>the</sub></span>
+        <span class="head is-said is-pp" data-h="with" style="--x: 67.59; --y: 43.2; --k: 5" aria-hidden="true"><span class="hb">with</span><sub data-r="a">θ:v</sub><sub data-r="b" hidden>θ:θRnoun</sub></span>
+        <span class="head is-said is-pp" data-h="binoculars" style="--x: 79.69; --y: 43.2; --k: 6" aria-hidden="true"><span class="hb">binoculars</span></span>
 
-        {%- comment -%} The first word carries both spellings: "The" while it is a sentence, "the" as a leaf. {%- endcomment -%}
-        <span class="leaf is-first" data-w="the1" style="--x: 5.2; --y: 62.6; --k: 0" aria-hidden="true"><span class="cap">The</span><span class="low">the</span></span>
-        <span class="leaf" data-w="detective" style="--x: 20.05; --y: 62.6; --k: 1" aria-hidden="true">detective</span>
-        <span class="leaf" data-w="saw" style="--x: 35.65; --y: 62.6; --k: 2" aria-hidden="true">saw</span>
-        <span class="leaf" data-w="the2" style="--x: 46.35; --y: 62.6; --k: 3" aria-hidden="true">the</span>
-        <span class="leaf" data-w="man" style="--x: 57.75; --y: 62.6; --k: 4" aria-hidden="true">man</span>
-        <span class="leaf is-pp" data-w="with" style="--x: 70.45; --y: 62.6; --k: 5" aria-hidden="true">with</span>
-        <span class="leaf is-pp" data-w="binoculars" style="--x: 88.25; --y: 62.6; --k: 6" aria-hidden="true">binoculars</span>
-        <span class="leaf is-stop" data-w="stop" style="--x: 97; --y: 62.6; --k: 7" aria-hidden="true">.</span>
+        {%- comment -%} What is in the sentence and is not a head. {%- endcomment -%}
+        <span class="word is-said" data-w="the1" data-rides="detective" style="--k: 0" aria-hidden="true">The</span>
+        <span class="word is-said" data-w="saw" data-to="see" style="--k: 2" aria-hidden="true">saw</span>
+        <span class="word is-said" data-w="the2" data-rides="man" style="--k: 3" aria-hidden="true">the</span>
+        <span class="word is-said" data-w="stop" data-rides="binoculars" style="--k: 7" aria-hidden="true">.</span>
+
+        {%- comment -%} Which workspace of the derivation is on show, in the parser's own numbering. {%- endcomment -%}
+        <span class="ws" data-ws data-first="Initial WS" aria-hidden="true">Final WS</span>
       </div>
 
       {%- comment -%}
         The sentence as it is first shown. It is never seen itself: it only sets where each word starts, and the
-        script moves the leaves above onto it. It may break only between the three groups.
+        script moves the words above onto it. It may break only between the three groups.
       {%- endcomment -%}
       <p class="sentence" aria-hidden="true" data-sentence>
         <span class="nb"><span data-g="the1">The</span> <span data-g="detective">detective</span></span>
@@ -101,8 +95,9 @@
     </div>
   </div>
   <figcaption class="fig-cap">
-    Redrawn from Fig. 11 of
+    Built by the SMT parser of
     <a href="{{ '/publications/' | relative_url }}#alersvalentin2026processing">Processing Structural Ambiguity in Minimalist Grammar</a>
-    (2026).
+    (2026), one Merge at a time.
   </figcaption>
+  <script type="application/json" data-derivation>{{ site.data.derivation.readings | jsonify }}</script>
 </figure>

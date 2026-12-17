@@ -20,12 +20,22 @@ small [Jekyll](https://jekyllrb.com) site with its own layouts and one styleshee
 | Colours, type, layout                       | `assets/css/site.css` (colours and fonts are the variables at the top)  |
 | The repositories on the home page           | `_data/repos.yml`                                                       |
 | The experiment on the home page             | `_includes/figure-ambiguity.html`, `_includes/scene.html` (the two pictures), `assets/js/site.js` |
+| The derivations the experiment plays        | `_data/derivation.json`, written by `_src/derivation/run.sh` (see below)  |
 | Icons                                       | `_includes/icon.html`                                                   |
 | The site mark                               | `_includes/mark.html`                                                   |
 | The word at the foot of every page          | `nickname` in `_config.yml` (drawn by `assets/js/site.js`)              |
 
 Photos and logos: put the original in `_src/img/`, add a line to `bin/build-images.sh` and run it. It writes the
 web-sized copies to `assets/img/`. The share card (`assets/img/og.png`) is made by the same script from `_src/og.html`.
+
+The two derivations on the home page are not drawn by hand. `_src/derivation/run.sh` runs the SMT parser on the
+sentence and writes `_data/derivation.json` from its report; what the parser printed is kept in
+`_src/derivation/record.log`. The parser is not part of this repository, so the script takes the folder that holds
+it, and it needs Docker and Python 3:
+
+```bash
+_src/derivation/run.sh "/path/to/english parser"
+```
 
 ## Build and preview
 
@@ -51,6 +61,8 @@ enable it again under Actions.
 
 ## Credits
 
+The derivations in `_data/derivation.json` are the output of the
+[SMT parser](https://sandiway.arizona.edu/smtparser/index.html) of Sandiway Fong.
 The citation script (`bin/update_scholar_citations.py`), its workflow and `_plugins/hide-custom-bibtex.rb` come from
 [al-folio](https://github.com/alshedivat/al-folio), under the MIT license in `LICENSE`. Text is set in Schibsted
 Grotesk, with Newsreader for example sentences (italic) and for questions (upright), both served by Google Fonts. The logos and the profile icons

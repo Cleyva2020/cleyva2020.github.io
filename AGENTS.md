@@ -22,13 +22,15 @@ This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own
   inline SVG), `socials` (the row of profile buttons) and `logo` (an organisation's logo in a tile).
 - `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `repos.yml` (the repositories on the home page; `about`
   is each repository's own description on GitHub, word for word), `citations.yml` (written by a workflow; a hand
-  edit lasts until its next run).
+  edit lasts until its next run), `derivation.json` (the two derivations the experiment plays, written by
+  `_src/derivation/run.sh` from the parser's report; not edited by hand).
 - `_bibliography/papers.bib`: all publications and presentations.
 - `_news/`: one Markdown file per news item (`date`, optional `embed`, then the text).
 - `assets/css/site.css`: every style. Colours, fonts and widths are custom properties at the top.
 - `assets/js/site.js`: the experiment on the home page, the Rule 30 signature at the foot of every page, and the
   talk video, which loads only when asked for. No libraries.
-- `_src/`: originals of images and the share card. Not published. `bin/build-images.sh` makes the copies in `assets/img/`.
+- `_src/`: originals of images and the share card, and `derivation/`, which runs the parser and keeps its record.
+  Not published. `bin/build-images.sh` makes the copies in `assets/img/`.
 
 ## Build and check
 
@@ -42,30 +44,50 @@ builds into `_site/` in a Docker image with the gems, without network access. Wi
 Before handing work back, look at the pages you touched at a phone width and a desktop width. Look once with motion
 allowed and once with reduced motion: the entrance animation and the growth of the tree are skipped under reduced
 motion, so a screenshot taken that way cannot show a fault in them. On the home page, choose a picture, then the
-other one. The site has no test suite; the check is the build output and the rendered pages.
+other one, then the same one again, and change your mind while an object is being built. The site has no test
+suite; the check is the build output and the rendered pages.
 
 ## The experiment on the home page
 
-One sentence, two pictures, two structures: *the detective saw the man with binoculars*. A visitor reads the
-sentence, picks the picture that matches what they read, and the tree for that reading grows from the words. The
-other picture then moves one joint of the same tree. It redraws Fig. 11 of "Processing Structural Ambiguity in
-Minimalist Grammar". Nothing plays by itself: the tree is shown only after a choice.
+One sentence, two pictures, two derivations: *the detective saw the man with binoculars*. A visitor reads the
+sentence and picks the picture that matches what they read. The words then come down as heads into a row, the
+workspace, and the object for that reading is built from them one Merge at a time, in the order the SMT parser
+built it. The other picture folds the object back into the workspace, changes the one head that differs (the
+entry of *with*) and builds the other object. Nothing plays by itself: an object is shown only after a choice.
 
-- `_includes/figure-ambiguity.html` holds analysis (a) as static SVG lines and HTML labels, so the figure is complete
-  without JavaScript (the question and the pictures are hidden then). `assets/js/site.js` has the same coordinates
-  (`NODES`) and moves one joint to reach (b): the point where the object NP and the PP meet leaves VP and becomes
-  an NP of its own. Nothing else moves.
+- The derivations are data, not drawings. `_data/derivation.json` has, for each reading, the heads the parser
+  starts from and the set that Merge forms at each step, as the parser reported them. Do not edit it by hand.
+  `_src/derivation/run.sh "<folder that holds the parser>"` runs the parser in Docker, writes the file again and
+  leaves what the parser printed in `_src/derivation/record.log`. The parser is Sandiway Fong's and is not in this
+  repository. *detective* and *binoculars* are not in its lexicon; the run adds them with the parser's own
+  `addNoun/1`, and changes nothing else.
+- The page hands the derivations to the script as a JSON block inside the figure. `assets/js/site.js` reads the
+  sets, checks that each step makes one new set out of things that are already there, and lays the object out
+  itself. If the data cannot be read, or do not fit the markup, the figure stays as the finished object for (a).
+- The drawing follows the figures of "Processing Structural Ambiguity in Minimalist Grammar": binary, no labels
+  on the sets, the two members of a set one level below it. A head keeps its column from the workspace to the
+  finished object; a step only lifts what it merges, until the two stand level. Every item of the workspace
+  rests on the floor. The accent colour is on *with binoculars* and on the branch that attaches it.
+- A head is an element of the markup (`data-h`), named by what comes before the underscore in the data; what
+  comes after is its subscript. *with* has a subscript for each reading. Three heads come from the word *saw*
+  (`data-from`), and the two determiners and the full stop become no head (`.word`): *the* is the subscript of
+  its noun. If the sentence changes, the heads in the markup change with the data.
+- Everything drawn is a function of one clock: 0 is the sentence, `rowAt` is the workspace, and the steps follow.
+  Folding is the clock running down, so a choice can be changed at any moment, and choosing the same picture
+  again plays its derivation again. The timings are the constants at the top of section 1 of the script.
 - The stage has two states, set by the script on `data-state`: `ask` (the sentence and the pictures) and `tree`.
-  The words are always the leaves of the tree. While the figure is a sentence, each leaf is moved and scaled onto
-  its twin in a hidden paragraph (`.sentence`, one phrase to a line), which the stylesheet lays out; the script
-  only measures it and writes `--tx`, `--ty`, `--s` and `--d` on each leaf. To change how the sentence is set,
-  change `.sentence` in the stylesheet, not the script.
-- When a picture is chosen the words travel home (the last line first, so no word passes through another) and
-  `schedule()` says when each stem, branch and label appears. A branch grows by moving its upper end; no dashes.
-- Coordinates are in a 100 x 68 box. If the geometry changes, change `NODES` in the script, then copy the numbers it
-  produces for (a) into the include and into `_src/og.html`.
-- The script measures the labels and words, so edges stop clear of them at any size, and it sets `--px` (one screen
-  pixel in box units) on the tree. Line weights use `--px`.
+  While the figure is a sentence each word sits on its twin in a hidden paragraph (`.sentence`, one phrase to a
+  line), which the stylesheet lays out and the script only measures. To change how the sentence is set, change
+  `.sentence` in the stylesheet, not the script. The words leave a line at a time, the last line first, so no
+  word passes through another.
+- The heads are set at `3.85cqw`, the size at which the wider of the two workspaces fits in one row. The script
+  measures the row and sets `--fit` on the tree if it does not fit (with another typeface, say).
+- The small label at the top right of the figure is the parser's own name for the workspace on show: "Initial
+  WS", "WS 1" to "WS 6", "Final WS".
+- Without JavaScript the figure is the finished object for (a), from coordinates in the markup, in a 100 x 68
+  box. They are read off a rendered page: choose "The detective", wait for the object, run
+  `_src/derivation/static-coordinates.js` in the console, and put what it prints into the include and into
+  `_src/og.html`. Then make the share card again (the last step of `bin/build-images.sh`).
 - `_includes/scene.html` is one drawing used twice (`reading="a"` or `"b"`): the two pictures differ only in the
   binoculars, the arm that holds them and where the line of sight starts.
 

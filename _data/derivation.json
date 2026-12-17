@@ -1,0 +1,99 @@
+{
+  "sentence": "the detective saw the man with binoculars",
+  "parser": "SMT parser, Sandiway Fong, https://sandiway.arizona.edu/smtparser/index.html",
+  "tally": {
+    "workspaces": 6,
+    "derivations": 351,
+    "found": 2,
+    "blocked": 76,
+    "errors": 6
+  },
+  "readings": {
+    "a": {
+      "initial": [
+        "binoculars",
+        "with_θ:v",
+        "man_the",
+        "see_θ",
+        "v_see:θ:pst",
+        "INFL_v",
+        "detective_the"
+      ],
+      "steps": [
+        {
+          "ws": "WS 1",
+          "merge": "{see_θ, man_the}"
+        },
+        {
+          "ws": "WS 2",
+          "merge": "{v_see:θ:pst, {see_θ, man_the}}"
+        },
+        {
+          "ws": "WS 3",
+          "merge": "{detective_the, {v_see:θ:pst, {see_θ, man_the}}}"
+        },
+        {
+          "ws": "WS 4",
+          "merge": "{with_θ:v, binoculars}"
+        },
+        {
+          "ws": "WS 5",
+          "merge": "{{detective_the, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, binoculars}}"
+        },
+        {
+          "ws": "WS 6",
+          "merge": "{INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, binoculars}}}"
+        },
+        {
+          "ws": "Final WS",
+          "merge": "{C, {INFL_v, {{detective_the, {v_see:θ:pst, {see_θ, man_the}}}, {with_θ:v, binoculars}}}}"
+        }
+      ],
+      "ext": "the detective 3sg pst see the man with binoculars",
+      "spellout": "the detective saw the man with binoculars"
+    },
+    "b": {
+      "initial": [
+        "binoculars",
+        "with_θ:θRnoun",
+        "man_the",
+        "see_θ",
+        "v_see:θ:pst",
+        "INFL_v",
+        "detective_the"
+      ],
+      "steps": [
+        {
+          "ws": "WS 1",
+          "merge": "{with_θ:θRnoun, binoculars}"
+        },
+        {
+          "ws": "WS 2",
+          "merge": "{man_the, {with_θ:θRnoun, binoculars}}"
+        },
+        {
+          "ws": "WS 3",
+          "merge": "{see_θ, {man_the, {with_θ:θRnoun, binoculars}}}"
+        },
+        {
+          "ws": "WS 4",
+          "merge": "{v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, binoculars}}}}"
+        },
+        {
+          "ws": "WS 5",
+          "merge": "{detective_the, {v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, binoculars}}}}}"
+        },
+        {
+          "ws": "WS 6",
+          "merge": "{INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, binoculars}}}}}}"
+        },
+        {
+          "ws": "Final WS",
+          "merge": "{C, {INFL_v, {detective_the, {v_see:θ:pst, {see_θ, {man_the, {with_θ:θRnoun, binoculars}}}}}}}"
+        }
+      ],
+      "ext": "the detective 3sg pst see the man with binoculars",
+      "spellout": "the detective saw the man with binoculars"
+    }
+  }
+}
