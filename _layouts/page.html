@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.lede -%}
+      <p class="page-lede">{{ page.lede }}</p>
+    {%- endif -%}
+  </header>
+  {{ content }}
+</div>

@@ -1,0 +1,20 @@
+{%- assign socials = site.data.socials -%}
+<footer class="site-footer">
+  <div class="wrap footer">
+    <p class="footer-mail">
+      <span class="footer-note">Feel free to reach out via email.</span>
+      <a href="mailto:{{ socials.email }}">{{ socials.email }}</a>
+    </p>
+    <ul class="footer-links">
+      <li><a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">LinkedIn</a></li>
+      <li><a href="https://github.com/{{ socials.github_username }}">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Google Scholar</a></li>
+      <li><a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile }}">ResearchGate</a></li>
+      <li><a href="{{ socials.cv_pdf | relative_url }}">CV</a></li>
+    </ul>
+    <p class="colophon">
+      &copy; {{ site.time | date: '%Y' }} {{ site.title }}. Built with <a href="https://jekyllrb.com/">Jekyll</a>,
+      hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
+    </p>
+  </div>
+</footer>

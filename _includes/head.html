@@ -1,0 +1,73 @@
+{%- assign is_home = false -%}
+{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- capture page_title -%}
+  {%- if is_home or page.title == nil -%}{{ site.title }}{%- else -%}{{ page.title }} · {{ site.title }}{%- endif -%}
+{%- endcapture -%}
+{%- assign page_description = page.description | default: site.description | strip_html | strip -%}
+{%- assign og_image = '/assets/img/og.png' | absolute_url -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_description | escape }}">
+<meta name="author" content="{{ site.title }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+
+{%- comment -%} Set the saved theme before the first paint so the page never flashes. {%- endcomment -%}
+<script>
+  (function () {
+    document.documentElement.classList.add("js");
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Schibsted+Grotesk:wght@400..700&display=swap"
+>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+{%- if is_home -%}
+{%- comment -%} page.role reads "Title, Organisation". {%- endcomment -%}
+{%- assign role_parts = page.role | split: ', ' -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.title | jsonify }},
+    "alternateName": {{ site.nickname | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/img/prof_pic.jpg' | absolute_url | jsonify }},
+    "jobTitle": {{ role_parts[0] | jsonify }},
+    {%- if role_parts[1] %}
+    "worksFor": { "@type": "Organization", "name": {{ role_parts[1] | jsonify }} },
+    {%- endif %}
+    "email": {{ site.data.socials.email | prepend: 'mailto:' | jsonify }},
+    "alumniOf": "University of Puerto Rico at Mayagüez",
+    "sameAs": [
+      {{ site.data.socials.linkedin_username | prepend: 'https://www.linkedin.com/in/' | jsonify }},
+      {{ site.data.socials.github_username | prepend: 'https://github.com/' | jsonify }},
+      {{ site.data.socials.scholar_userid | prepend: 'https://scholar.google.com/citations?user=' | jsonify }}
+    ]
+  }
+</script>
+{%- endif -%}

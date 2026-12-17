@@ -2,6 +2,15 @@
 layout: page
 title: News
 permalink: /news/
+description: News and announcements.
 ---
 
-{% include news.liquid %}
+{% comment %} One section per year, newest first. The entries live in _news/. {% endcomment %}
+{%- assign sorted = site.news | sort: 'date' | reverse -%}
+{%- assign years = sorted | group_by_exp: 'item', "item.date | date: '%Y'" -%}
+{%- for year in years -%}
+  <section class="section" aria-labelledby="h-{{ year.name }}">
+    <h2 class="label" id="h-{{ year.name }}">{{ year.name }}</h2>
+    {% include news-list.html items=year.items %}
+  </section>
+{%- endfor -%}

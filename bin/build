@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Builds the site into _site/ with the gems already inside the local Docker
+# image, without network access. Usage: bin/build
+set -euo pipefail
+cd "$(dirname "$0")/.."
+docker run --rm --network none -v "$PWD":/srv/jekyll -w /srv/jekyll \
+  --entrypoint bash amirpourmand/al-folio:v0.16.3 \
+  -lc 'bundle exec jekyll build --trace 2>&1 | grep -v -E "^\s*$"'

@@ -1,0 +1,37 @@
+{%- comment -%}
+  News, newest first. Pass limit=N to show only the latest N, or items=LIST to
+  show a list that is already chosen and sorted (the News page passes one year).
+{%- endcomment -%}
+{%- if include.items -%}
+  {%- assign items = include.items -%}
+{%- else -%}
+  {%- assign items = site.news | sort: 'date' | reverse -%}
+{%- endif -%}
+{%- assign max = include.limit | default: 1000 -%}
+<ul class="rows news">
+  {%- for item in items limit: max -%}
+    <li class="row">
+      <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">
+        {{- item.date_string | default: nil -}}
+        {%- unless item.date_string -%}{{ item.date | date: '%b %-d, %Y' }}{%- endunless -%}
+      </time>
+      <div class="what">
+        {{ item.content }}
+        {%- if item.embed -%}
+          <details class="video">
+            <summary>Watch the talk</summary>
+            <div class="video-frame">
+              <iframe
+                src="{{ item.embed }}"
+                title="Video of the talk"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </details>
+        {%- endif -%}
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

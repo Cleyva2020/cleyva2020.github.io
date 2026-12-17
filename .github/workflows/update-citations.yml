@@ -14,7 +14,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      # See CUSTOMIZE.md for details on how to set up PAT for triggering subsequent workflows
+      # A push made with the default token does not start the deploy workflow, so new
+      # counts appear with the next deploy. To publish them at once, check out with a
+      # personal access token instead:
       #        with:
       #          token: ${{ secrets.PAT }}
 

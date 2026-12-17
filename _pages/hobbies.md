@@ -2,42 +2,80 @@
 layout: page
 title: Hobbies
 permalink: /hobbies/
-description:
-nav: true
-nav_order: 4
+description: Football and surfing.
 ---
 
-> *Mens sana in corpore sano.*
-> <br><small>&mdash; Juvenal, *Satires* X</small>
-
-A healthy mind and a healthy body are parallel goals&mdash;similar to understanding intelligence and trying to replicate it, they are best achieved together.
-
-### Football
-
-<div class="row mt-3 mb-4">
-  <div class="col-sm-6 mt-3 mt-md-0 text-center">
-    <a href="https://www.instagram.com/p/DKazi1OsfMO/" target="_blank">
-      {% include figure.liquid loading="lazy" path="assets/img/fut-mit.jpg" class="img-fluid rounded z-depth-1" alt="Football at MIT" %}
-    </a>
-    <p class="mt-2"><em>Visiting the MIT Steinbrenner Stadium</em></p>
-  </div>
-  <div class="col-sm-6 mt-3 mt-md-0 text-center">
-    <a href="https://youtu.be/kpKN0muPgXQ" target="_blank">
-      {% include figure.liquid loading="lazy" path="assets/img/fut-tst.jpg" class="img-fluid rounded z-depth-1" alt="The Soccer Tournament" %}
-    </a>
-    <p class="mt-2"><em><a href="https://tst7v7.com/" target="_blank">The Soccer Tournament</a></em></p>
-  </div>
+<div class="motto">
+  <blockquote>
+    <p lang="la"><i>Mens sana in corpore sano.</i></p>
+    <footer>Juvenal, <cite>Satires</cite> X</footer>
+  </blockquote>
+  <p>
+    A healthy mind and a healthy body are parallel goals&mdash;similar to understanding intelligence and trying to
+    replicate it, they are best achieved together.
+  </p>
 </div>
 
-### Surfing
+<section class="section" aria-labelledby="h-football">
+  <h2 class="label" id="h-football">Football</h2>
+  <div class="photos">
+    <figure class="photo">
+      <a href="https://www.instagram.com/p/DKazi1OsfMO/">
+        <img
+          src="{{ '/assets/img/photos/fut-mit-800.webp' | relative_url }}"
+          srcset="{{ '/assets/img/photos/fut-mit-800.webp' | relative_url }} 800w, {{ '/assets/img/photos/fut-mit-1600.webp' | relative_url }} 1600w"
+          sizes="(max-width: 48rem) 100vw, 480px"
+          width="1600"
+          height="900"
+          alt="Football at MIT"
+          loading="lazy"
+        >
+      </a>
+      <figcaption>Visiting the MIT Steinbrenner Stadium</figcaption>
+    </figure>
+    <figure class="photo">
+      <a href="https://youtu.be/kpKN0muPgXQ">
+        <img
+          src="{{ '/assets/img/photos/fut-tst-800.webp' | relative_url }}"
+          srcset="{{ '/assets/img/photos/fut-tst-800.webp' | relative_url }} 800w, {{ '/assets/img/photos/fut-tst-1600.webp' | relative_url }} 1600w"
+          sizes="(max-width: 48rem) 100vw, 480px"
+          width="1600"
+          height="1067"
+          alt="The Soccer Tournament"
+          loading="lazy"
+        >
+      </a>
+      <figcaption><a href="https://tst7v7.com/">The Soccer Tournament</a></figcaption>
+    </figure>
+  </div>
+</section>
 
-<div class="row mt-3 mb-4">
-  <div class="col-sm-6 mt-3 mt-md-0 text-center">
-    {% include figure.liquid loading="lazy" path="assets/img/surf-drop.jpg" class="img-fluid rounded z-depth-1" alt="Surfing" %}
-    <p class="mt-2"><em>Learning to read the ocean</em></p>
+<section class="section" aria-labelledby="h-surfing">
+  <h2 class="label" id="h-surfing">Surfing</h2>
+  <div class="photos">
+    <figure class="photo">
+      <img
+        src="{{ '/assets/img/photos/surf-drop-800.webp' | relative_url }}"
+        srcset="{{ '/assets/img/photos/surf-drop-800.webp' | relative_url }} 800w, {{ '/assets/img/photos/surf-drop-1600.webp' | relative_url }} 1600w"
+        sizes="(max-width: 48rem) 100vw, 480px"
+        width="1600"
+        height="1067"
+        alt="Surfing"
+        loading="lazy"
+      >
+      <figcaption>Learning to read the ocean</figcaption>
+    </figure>
+    <figure class="photo">
+      <img
+        src="{{ '/assets/img/photos/surf-turn-800.webp' | relative_url }}"
+        srcset="{{ '/assets/img/photos/surf-turn-800.webp' | relative_url }} 800w, {{ '/assets/img/photos/surf-turn-1600.webp' | relative_url }} 1600w"
+        sizes="(max-width: 48rem) 100vw, 480px"
+        width="1600"
+        height="900"
+        alt="Surfing"
+        loading="lazy"
+      >
+      <figcaption>Learning to navigate it</figcaption>
+    </figure>
   </div>
-  <div class="col-sm-6 mt-3 mt-md-0 text-center">
-    {% include figure.liquid loading="lazy" path="assets/img/surf-turn.jpg" class="img-fluid rounded z-depth-1" alt="Surfing" %}
-    <p class="mt-2"><em>Learning to navigate it</em></p>
-  </div>
-</div>
+</section>

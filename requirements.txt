@@ -1,4 +1,3 @@
-nbconvert
+# For bin/update_scholar_citations.py (run by .github/workflows/update-citations.yml)
 pyyaml
-rendercv[full]
 scholarly

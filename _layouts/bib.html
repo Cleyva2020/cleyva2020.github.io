@@ -1,0 +1,76 @@
+---
+---
+{%- comment -%} One entry of _bibliography/papers.bib, rendered by jekyll-scholar. {%- endcomment -%}
+{%- assign proceedings = 'inproceedings,incollection,conference' | split: ',' -%}
+<article class="pub" id="{{ entry.key }}">
+  <p class="pub-tag">
+    {%- if entry.abbr -%}<span class="pub-venue">{{ entry.abbr }}</span>{%- endif -%}
+    <span class="pub-year">{{ entry.year }}</span>
+  </p>
+  <div class="pub-body">
+    <h3 class="pub-title">{{ entry.title }}</h3>
+
+    <p class="pub-authors">
+      {%- for author in entry.author_array -%}
+        {%- assign key = author.last | downcase | replace: 'á', 'a' | replace: 'é', 'e' | replace: 'í', 'i' | replace: 'ó', 'o' | replace: 'ú', 'u' | replace: 'ñ', 'n' -%}
+        {%- assign url = nil -%}
+        {%- for person in site.data.coauthors[key] -%}
+          {%- if person.firstname contains author.first and person.url -%}{%- assign url = person.url -%}{%- endif -%}
+        {%- endfor -%}
+        {%- unless forloop.first -%}
+          {%- if forloop.length > 2 -%},{%- endif %} {% if forloop.last -%}and {% endif -%}
+        {%- endunless -%}
+        {%- if site.scholar.last_name contains author.last -%}
+          <b class="me">{{ author.first }} {{ author.last }}</b>
+        {%- elsif url -%}
+          <a href="{{ url }}">{{ author.first }} {{ author.last }}</a>
+        {%- else -%}
+          {{ author.first }} {{ author.last }}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+
+    {%- capture where -%}
+      {%- if entry.type == 'article' -%}
+        <i>{{ entry.journal }}</i>
+      {%- elsif proceedings contains entry.type -%}
+        In <i>{{ entry.booktitle }}</i>
+      {%- endif -%}
+      {%- if entry.additional_info -%}{{ entry.additional_info }}{%- endif -%}
+    {%- endcapture -%}
+    {%- assign where = where | strip -%}
+    {%- capture when -%}{% if entry.month %}{{ entry.month | capitalize }} {% endif %}{{ entry.year }}{%- endcapture -%}
+    {%- if where != '' -%}
+      <p class="pub-where">{{ where }}, {{ when }}</p>
+    {%- endif -%}
+    {%- if entry.note -%}
+      <p class="pub-note">{{ entry.note }}</p>
+    {%- endif -%}
+
+    {%- assign cited = 0 -%}
+    {%- for paper in site.data.citations.papers -%}
+      {%- if paper[1].title == entry.title -%}{%- assign cited = paper[1].citations | plus: 0 -%}{%- endif -%}
+    {%- endfor -%}
+
+    <div class="pub-links">
+      {%- if entry.doi -%}
+        <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+      {%- endif -%}
+      {%- if entry.arxiv -%}
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+      {%- endif -%}
+      {%- if entry.video -%}
+        <a href="{{ entry.video }}">Video</a>
+      {%- endif -%}
+      {%- if cited > 0 -%}
+        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Cited by {{ cited }}</a>
+      {%- endif -%}
+      {%- if entry.bibtex_show -%}
+        <details class="bibtex">
+          <summary>BibTeX</summary>
+          <pre><code>{{ entry.bibtex | hideCustomBibtex | strip | xml_escape }}</code></pre>
+        </details>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

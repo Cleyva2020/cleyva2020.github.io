@@ -1,0 +1,80 @@
+{%- comment -%}
+  Fig. 1: the two analyses of "John observed the man with a telescope",
+  drawn from the two syntactic objects in "Processing Structural Ambiguity in
+  Minimalist Grammar" (LNAI, 2026).
+
+  How it is drawn: the eight items stay on one line. Each set {α, β} is a peak
+  over the items it contains, midway between the first and the last and as high
+  as half the distance between them, so every branch runs at 45 degrees. The
+  sets that close on the last item lie on one straight line from the root.
+
+  The markup below is analysis (a), so the figure is complete without
+  JavaScript. assets/js/site.js computes both layouts from the two sets and
+  moves between them. Units are percent of the drawing width.
+{%- endcomment -%}
+<figure class="fig" data-ambiguity>
+  <p class="fig-sentence" id="fig1-sentence">
+    <span class="fig-num" aria-hidden="true">(1)</span>
+    <i>John observed the man <span class="pp">with a telescope</span>.</i>
+  </p>
+
+  <div class="tree" role="img" aria-labelledby="fig1-sentence" aria-describedby="fig1-reading" data-tree>
+    <svg viewBox="0 0 100 53" aria-hidden="true" focusable="false">
+      <path data-e="C" style="--i: 0" pathLength="1" d="M47.4 1.5 L2.6 46.3" />
+      <path data-e="spine" style="--i: 0" pathLength="1" d="M47.4 1.5 L60.2 14.3" />
+      <path class="pp" data-e="stem" style="--i: 2" pathLength="1" d="M60.2 14.3 L92.2 46.3" />
+      <path data-e="INFL" style="--i: 1" pathLength="1" d="M53.8 7.9 L15.4 46.3" />
+      <path data-e="John" style="--i: 2" pathLength="1" d="M60.2 14.3 L28.2 46.3" />
+      <path data-e="roof" style="--i: 4" pathLength="1" d="M47.4 27.1 L66.6 46.3" />
+      <path data-e="v" style="--i: 5" pathLength="1" d="M53.8 33.5 L41 46.3" />
+      <path data-e="observe" style="--i: 6" pathLength="1" d="M60.2 39.9 L53.8 46.3" />
+      <path data-e="man" style="--i: 6" pathLength="1" d="M66.6 46.3 L66.6 46.3" />
+      <path class="pp" data-e="with" style="--i: 7" pathLength="1" d="M85.8 39.9 L79.4 46.3" />
+      <circle data-d="R" style="--i: 0" cx="47.4" cy="1.5" r="0.58" />
+      <circle data-d="A" style="--i: 1" cx="53.8" cy="7.9" r="0.58" />
+      <circle data-d="J" style="--i: 4" cx="47.4" cy="27.1" r="0.58" />
+      <circle data-d="V" style="--i: 5" cx="53.8" cy="33.5" r="0.58" />
+      <circle data-d="O" style="--i: 6" cx="60.2" cy="39.9" r="0.58" />
+      <circle class="pp" data-d="P" style="--i: 7" cx="85.8" cy="39.9" r="0.58" />
+      <circle class="pp is-merge" data-d="M" style="--i: 2" cx="60.2" cy="14.3" r="0.95" />
+    </svg>
+    <span class="leaf" style="--x: 2.6; --i: 3">C</span>
+    <span class="leaf" style="--x: 15.4; --i: 4">INFL</span>
+    <span class="leaf" style="--x: 28.2; --i: 5">John</span>
+    <span class="leaf" style="--x: 41; --i: 6">v</span>
+    <span class="leaf" style="--x: 53.8; --i: 7">observe</span>
+    <span class="leaf" style="--x: 66.6; --i: 8">man</span>
+    <span class="leaf pp" style="--x: 79.4; --i: 9">with</span>
+    <span class="leaf pp" style="--x: 92.2; --i: 10">telescope</span>
+  </div>
+
+  <div class="fig-tabs" role="group" aria-label="Choose an analysis">
+    <button class="fig-tab" type="button" data-reading="a" aria-pressed="true">
+      <span class="fig-tab-gloss"><span class="fig-tab-letter">(a)</span> [observed … with a telescope]</span>
+      <span class="fig-tab-key">PP attached to VP</span>
+    </button>
+    <button class="fig-tab" type="button" data-reading="b" aria-pressed="false">
+      <span class="fig-tab-gloss"><span class="fig-tab-letter">(b)</span> [the man with a telescope]</span>
+      <span class="fig-tab-key">PP attached to NP</span>
+    </button>
+  </div>
+
+  {% raw %}
+  <div class="fig-sets" id="fig1-reading">
+    <p data-set="a">
+      <i>S</i><sub>1</sub> = {<i>C</i>, {<i>INFL<sub>v</sub></i>, {{<i>John</i>, {<i>v<sub>observe:θ:pst</sub></i>, {<i>observe<sub>θ</sub></i>,
+      <i>man<sub>the</sub></i>}}}, <span class="pp">{<i>with<sub>θ:v</sub></i>, <i>telescope<sub>a</sub></i>}</span>}}}
+    </p>
+    <p data-set="b" hidden>
+      <i>S</i><sub>2</sub> = {<i>C</i>, {<i>INFL<sub>v</sub></i>, {<i>John</i>, {<i>v<sub>observe:θ:pst</sub></i>, {<i>observe<sub>θ</sub></i>,
+      {<i>man<sub>the</sub></i>, <span class="pp">{<i>with<sub>θ:θRnoun</sub></i>, <i>telescope<sub>a</sub></i>}</span>}}}}}}
+    </p>
+  </div>
+  {% endraw %}
+
+  <figcaption class="fig-cap">
+    <b>Fig. 1</b> The two analyses of (1), from
+    <a href="{{ '/publications/' | relative_url }}#alersvalentin2026processing"><i>Processing Structural Ambiguity in Minimalist Grammar</i></a>
+    (2026).
+  </figcaption>
+</figure>

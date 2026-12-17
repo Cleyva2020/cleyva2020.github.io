@@ -1,81 +1,50 @@
-# Agent Guidelines for al-folio
+# Notes for coding agents
 
-A simple, clean, and responsive Jekyll theme for academics.
+This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own layouts, one stylesheet and one script.
+`README.md` says which file holds which content.
 
-## Quick Links by Role
+## Rules
 
-- **Are you a coding agent?** → Read [`.github/copilot-instructions.md`](.github/copilot-instructions.md) first (tech stack, build, CI/CD, common pitfalls & solutions)
-- **Customizing the site?** → See [`.github/agents/customize.agent.md`](.github/agents/customize.agent.md)
-- **Writing documentation?** → See [`.github/agents/docs.agent.md`](.github/agents/docs.agent.md)
-- **Need setup/deployment help?** → [INSTALL.md](INSTALL.md)
-- **Troubleshooting & FAQ?** → [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- **Customization & theming?** → [CUSTOMIZE.md](CUSTOMIZE.md)
-- **Quick 5-min start?** → [QUICKSTART.md](QUICKSTART.md)
+- The words on the site are Carlos's. Do not rewrite, shorten or add copy unless he asks; move it as it is.
+- Pushing to `main` publishes the site. Do not push or merge to `main` without his go-ahead.
+- Commits go to his personal GitHub account (Cleyva2020), with no assistant attribution lines.
+- No new dependencies, trackers or third-party scripts without asking. The only outside requests the pages make are
+  to Google Fonts.
 
-## Essential Commands
+## Layout of the repository
 
-### Local Development (Docker)
+- `_pages/`: one file per page. `about.md` is the home page; its front matter feeds the hero and the Research section.
+- `_layouts/`: `default` (shell), `home`, `page`, `bib` (one publication, used by jekyll-scholar), `redirect`.
+- `_includes/`: `head`, `nav`, `footer`, `news-list`, and the two figures.
+- `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `citations.yml` (written by a workflow; do not edit by hand).
+- `_bibliography/papers.bib`: all publications and presentations.
+- `_news/`: one Markdown file per news item (`date`, optional `embed`, then the text).
+- `assets/css/site.css`: every style. Colours, fonts and widths are custom properties at the top, with a dark set.
+- `assets/js/site.js`: the theme switch, the header hairline and the movement in Fig. 1. No libraries.
+- `_src/`: originals of images and the share card. Not published. `bin/build-images.sh` makes the copies in `assets/img/`.
 
-The recommended approach is using Docker.
+## Build and check
 
 ```bash
-# Initial setup & start dev server
-docker compose pull && docker compose up
-# Site runs at http://localhost:8080
-
-# Rebuild after changing dependencies or Dockerfile
-docker compose up --build
-
-# Stop containers and free port 8080
-docker compose down
+bin/build
 ```
 
-### Pre-Commit Checklist
+builds into `_site/` in a Docker image with the gems, without network access. With a local Ruby,
+`bundle exec jekyll build` does the same. A clean build prints no warnings.
 
-Before every commit, you **must** run these steps:
+Before handing work back, look at the pages you touched at a phone width and a desktop width, in the light and the dark
+theme. The site has no test suite; the check is the build output and the rendered pages.
 
-1.  **Format Code:**
-    ```bash
-    # (First time only)
-    npm install --save-dev prettier @shopify/prettier-plugin-liquid
-    # Format all files
-    npx prettier . --write
-    ```
-2.  **Build Locally & Verify:**
+## Fig. 1 on the home page
 
-    ```bash
-    # Rebuild the site
-    docker compose up --build
+`_includes/figure-ambiguity.html` holds analysis (a) as static SVG, so the figure is complete without JavaScript.
+`assets/js/site.js` computes both analyses from the two sets in the paper (`READINGS`) and moves between them. The
+drawing rule is in the comment at the top of the include. If the geometry changes, change the constants in the script
+and copy the coordinates it produces for (a) into the include and into `_src/og.html`.
 
-    # Verify by visiting http://localhost:8080.
-    # Check navigation, pages, images, and dark mode.
-    ```
+## Conventions
 
-## Critical Configuration
-
-When modifying `_config.yml`, these **must be updated together**:
-
-- **Personal site:** `url: https://username.github.io` + `baseurl:` (empty)
-- **Project site:** `url: https://username.github.io` + `baseurl: /repo-name/`
-- **YAML errors:** Quote strings with special characters: `title: "My: Cool Site"`
-
-## Development Workflow
-
-- **Git & Commits:** For commit message format and Git practices, see [.github/GIT_WORKFLOW.md](.github/GIT_WORKFLOW.md).
-- **Code-Specific Instructions:** Consult the relevant instruction file for your code type.
-
-| File Type                                     | Instruction File                                                                                |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Markdown content (`_posts/`, `_pages/`, etc.) | [markdown-content.instructions.md](.github/instructions/markdown-content.instructions.md)       |
-| YAML config (`_config.yml`, `_data/`)         | [yaml-configuration.instructions.md](.github/instructions/yaml-configuration.instructions.md)   |
-| BibTeX (`_bibliography/`)                     | [bibtex-bibliography.instructions.md](.github/instructions/bibtex-bibliography.instructions.md) |
-| Liquid templates (`_includes/`, `_layouts/`)  | [liquid-templates.instructions.md](.github/instructions/liquid-templates.instructions.md)       |
-| JavaScript (`_scripts/`)                      | [javascript-scripts.instructions.md](.github/instructions/javascript-scripts.instructions.md)   |
-
-## Common Issues
-
-For troubleshooting, see:
-
-- [Common Pitfalls & Workarounds](.github/copilot-instructions.md#common-pitfalls--workarounds) in copilot-instructions.md
-- [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for detailed solutions
-- [GitHub Issues](https://github.com/alshedivat/al-folio/issues) to search for your specific problem.
+- Liquid reads two opening braces as the start of an output tag, so set notation in a template goes inside a raw block
+  (see `_includes/figure-ambiguity.html`). The raw tag here does not accept the whitespace-trimming dash.
+- CSS: plain CSS, mobile breakpoints at the end of the file, motion only inside `prefers-reduced-motion: no-preference`.
+- Images: WebP for photos, PNG for logos, with `width` and `height` set in the markup.

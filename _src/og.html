@@ -1,0 +1,162 @@
+<!doctype html>
+<!--
+  Source of assets/img/og.png, the card shown when a link to the site is
+  shared. It is a 1200 x 630 page that bin/build-images.sh photographs with
+  Chrome. The drawing is analysis (a) of Fig. 1 (see _includes/figure-ambiguity.html).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Share card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Schibsted+Grotesk:wght@400..700&display=block"
+    >
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #1f2126;
+        --ink-2: #52565d;
+        --ink-3: #6b7078;
+        --line: #8b8f97;
+        --rule: #e3e4e7;
+        --accent: #7b4119;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 530px 1fr;
+        align-items: center;
+        gap: 52px;
+        padding: 0 64px 0 76px;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Newsreader", Georgia, serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1 {
+        margin: 0;
+        font-size: 88px;
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.024em;
+        white-space: nowrap;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 b {
+        font-weight: inherit;
+        color: var(--accent);
+      }
+      .role {
+        margin: 36px 0 0;
+        font-family: "Schibsted Grotesk", Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .about {
+        margin: 14px 0 0;
+        font-size: 25px;
+        line-height: 1.32;
+        text-wrap: balance;
+        color: var(--ink-2);
+      }
+      .tree {
+        position: relative;
+        aspect-ratio: 100 / 53;
+        font-size: 17.5px;
+      }
+      .tree svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .tree path {
+        fill: none;
+        stroke: var(--line);
+        stroke-width: 0.3;
+        stroke-linecap: round;
+      }
+      .tree circle {
+        fill: var(--line);
+      }
+      .tree path.pp {
+        stroke: var(--accent);
+        stroke-width: 0.5;
+      }
+      .tree circle.pp {
+        fill: var(--accent);
+      }
+      .leaf {
+        position: absolute;
+        left: calc(var(--x) * 1%);
+        top: 87.36%;
+        transform: translate(-50%, 0.42em);
+        line-height: 1;
+        white-space: nowrap;
+        font-style: italic;
+      }
+      .leaf.pp {
+        color: var(--accent);
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1>
+        <span><b>C</b>arlos <b>A</b>.</span>
+        <span><b>L</b>eyva-<b>C</b>apote</span>
+      </h1>
+      <p class="role">Co-Founder &amp; CTO, Runa Labs</p>
+      <p class="about">
+        Research in computational cognitive modeling, neural-symbolic AI, and natural language processing.
+      </p>
+    </div>
+    <div class="tree">
+      <svg viewBox="0 0 100 53">
+        <path d="M47.4 1.5 L2.6 46.3" />
+        <path d="M47.4 1.5 L60.2 14.3" />
+        <path class="pp" d="M60.2 14.3 L92.2 46.3" />
+        <path d="M53.8 7.9 L15.4 46.3" />
+        <path d="M60.2 14.3 L28.2 46.3" />
+        <path d="M47.4 27.1 L66.6 46.3" />
+        <path d="M53.8 33.5 L41 46.3" />
+        <path d="M60.2 39.9 L53.8 46.3" />
+        <path class="pp" d="M85.8 39.9 L79.4 46.3" />
+        <circle cx="47.4" cy="1.5" r="0.58" />
+        <circle cx="53.8" cy="7.9" r="0.58" />
+        <circle cx="47.4" cy="27.1" r="0.58" />
+        <circle cx="53.8" cy="33.5" r="0.58" />
+        <circle cx="60.2" cy="39.9" r="0.58" />
+        <circle class="pp" cx="85.8" cy="39.9" r="0.58" />
+        <circle class="pp" cx="60.2" cy="14.3" r="0.95" />
+      </svg>
+      <span class="leaf" style="--x: 2.6">C</span>
+      <span class="leaf" style="--x: 15.4">INFL</span>
+      <span class="leaf" style="--x: 28.2">John</span>
+      <span class="leaf" style="--x: 41">v</span>
+      <span class="leaf" style="--x: 53.8">observe</span>
+      <span class="leaf" style="--x: 66.6">man</span>
+      <span class="leaf pp" style="--x: 79.4">with</span>
+      <span class="leaf pp" style="--x: 92.2">telescope</span>
+    </div>
+  </body>
+</html>
