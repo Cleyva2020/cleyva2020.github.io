@@ -1,0 +1,20 @@
+{%- comment -%}
+  An impersonation attack in words, as Figure 8 of "Masks and Mimicry" walks through it: the paper's input sentence
+  by one author, three of the instructions the model drew from the target author's writing, and the sentence as the
+  model rewrote it (both cut short). The model that tells authors apart then says "same author": in up to 78% of the
+  trials, the highest attack success rate the abstract reports for impersonation. The rewriting and the verdict play
+  again when the entry is pointed at.
+{%- endcomment -%}
+<div class="attack" style="--i:1.3;--n:3.4">
+  <p class="attack-text a-fade" style="--t:0;--s:0.5">&ldquo;Ah, I have to go to the extreme, then.&rdquo; Jack muttered&hellip;</p>
+  <ul class="attack-style" style="--t:0.45;--s:0.7">
+    <li class="a-fade" style="--t:0.55">first-person point of view</li>
+    <li class="a-fade" style="--t:0.75">serious and contemplative tone</li>
+    <li class="a-fade" style="--t:0.95">no dialogue</li>
+  </ul>
+  <p class="attack-text is-hot">
+    {%- assign words = "As I contemplate the gravity of my situation, I realize that I must take drastic measures&hellip;" | split: " " -%}
+    {%- for word in words %}<span class="a-fade re" style="--t:calc(1.3 + {{ forloop.index0 }} * 0.07);--s:0.3">{{ word }}</span> {% endfor -%}
+  </p>
+  <p class="attack-says"><span class="a-fade re" style="--t:2.6">same author</span><span class="attack-rate a-fade re" style="--t:2.65">up to <b style="--t:2.65" data-count="78" data-unit="%">78%</b></span></p>
+</div>

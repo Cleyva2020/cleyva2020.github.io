@@ -19,20 +19,24 @@ This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own
 - `_pages/`: one file per page. `about.md` is the home page; its front matter feeds the hero and the Research section.
 - `_layouts/`: `default` (shell), `home`, `page`, `bib` (one publication, used by jekyll-scholar), `redirect`.
 - `_includes/`: `head`, `nav`, `footer`, `news-list`, the two figures (`figure-ambiguity`, `figure-lineage`),
-  `repo-figure` (the small chart beside a repository) and four small parts: `mark` (the site mark), `icon` (every
-  icon, as inline SVG), `socials` (the row of profile buttons) and `logo` (an organisation's logo in a tile).
+  `repo-figure` (the small chart beside a repository), `pub-visual` (the picture beside a paper, one of the drawings
+  in `visuals/`) and four small parts: `mark` (the site mark), `icon` (every icon, as inline SVG), `socials` (the
+  row of profile buttons) and `logo` (an organisation's logo in a tile).
 - `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `repos.yml` (the repositories on the home page: `about`
   is each repository's own description on GitHub, word for word; `asks` and `found` are sentences of its README, and
-  every number in `figure` is in the README's abstract), `citations.yml` (written by a workflow; a hand
+  every number in `figure` is in the README's abstract), `visuals.yml` (which paper has which picture, and what the
+  picture shows, in words), `citations.yml` (written by a workflow; a hand
   edit lasts until its next run), `derivation.json` (the two derivations the experiment plays, written by
   `_src/derivation/run.sh` from the parser's report; not edited by hand).
 - `_bibliography/papers.bib`: all publications and presentations.
 - `_news/`: one Markdown file per news item (`date`, optional `embed`, then the text).
 - `assets/css/site.css`: every style. Colours, fonts and widths are custom properties at the top.
 - `assets/js/site.js`: the experiment on the home page and the two people who act it out, the Rule 30 signature at
-  the foot of every page, and the talk video, which loads only when asked for. No libraries.
-- `_src/`: originals of images and the share card, and `derivation/`, which runs the parser and keeps its record.
-  Not published. `bin/build-images.sh` makes the copies in `assets/img/`.
+  the foot of every page, the talk video, which loads only when asked for, and the pictures beside the papers. No
+  libraries.
+- `_src/`: originals of images and the share card, `derivation/`, which runs the parser and keeps its record, and
+  `visuals/`, which writes two of the pictures beside the papers. Not published. `bin/build-images.sh` makes the
+  copies in `assets/img/`.
 
 ## Build and check
 
@@ -47,7 +51,8 @@ Before handing work back, look at the pages you touched at a phone width and a d
 allowed and once with reduced motion: the typing, the two people's walking and the growth of the tree are skipped
 under reduced motion, so a screenshot taken that way cannot show a fault in them. On the home page, point at each of
 the two people and let the pointer go again, choose one, then the other, then the same one again, and change your
-mind while an object is being built. The site has no test
+mind while an object is being built. Where the papers are listed (the home page and Publications), watch each
+picture being drawn, then point at its entry and watch it play again. The site has no test
 suite; the check is the build output and the rendered pages.
 
 ## The experiment on the home page
@@ -118,6 +123,35 @@ is only a button with a name, which the script keeps under its figure.
   nobody walks: a figure pointed at has the binoculars where he stands.
 - Each of them minds the visitor's pointer when it comes near: the head follows it, and turns away after a while.
 
+## The pictures beside the papers
+
+Three papers have a picture at the edge of the column: `_data/visuals.yml` says which, and
+`_includes/pub-visual.html` puts it there. A picture is part of the page, not an image laid on it: ink on the page
+with nothing round it, and it moves. The presentations have none yet.
+
+- A drawing is an include in `_includes/visuals/`: an SVG 160 units wide (`trees`, `ranker`) or words set like the
+  language on the rest of the site (`attack`). Each part carries its moment in seconds (`--t`, and `--s` for how
+  long it takes) and a class that says how it arrives: `a-draw` (along its length; the path needs
+  `pathLength="1"`), `a-pop`, `a-fade`. `re` marks the parts that play again. On the drawing itself `--i`
+  is the moment a second showing starts from and `--n` the moment the picture is done.
+- `initPictures` in `assets/js/site.js` only sets the state, and the stylesheet does the drawing (under Motion). A
+  picture is out of sight until half of it is in view (`is-wait`), is drawn once (`is-play`), and when its entry is
+  pointed at, reached with the keyboard or touched, the parts marked `re` go and come again (`is-again`). Pictures
+  that come into view together start in turn, from the top. A number with `data-count` counts up while it arrives.
+  Under reduced motion and without JavaScript a picture is simply there, finished.
+- What each shows comes from its paper. `trees` is the two objects of the home page, the branches drawn in the
+  order of `_data/derivation.json`. `ranker` is a sketch of the ICAART paper's model, not a result: two derivations
+  that differ in where the middle word goes, a network, and the one that is chosen. `attack` is an impersonation
+  attack as Figure 8 of "Masks and Mimicry" walks through it: the paper's input sentence, three of its nine
+  instructions and the model's reply, cut short, with the highest attack success rate the abstract reports for
+  impersonation. Its words are the paper's.
+- `trees` and `ranker` are written by `python3 _src/visuals/make.py`. `object-a.txt` and `object-b.txt` beside it
+  are what `_src/derivation/static-coordinates.js` prints with each of the two chosen; if the sentence or the
+  parser's output changes, read them off again and run the script, which stops if an object and its Merge steps
+  do not agree. `attack` is written by hand.
+- `alt` in `_data/visuals.yml` says what a picture shows to someone who cannot see it. Change it with the picture.
+- On a phone an entry is one column, and the picture stands after what the paper is and before its links.
+
 ## Rule 30
 
 The site mark is the first four rows of the Rule 30 cellular automaton (`_includes/mark.html`; the same cells are in
@@ -144,7 +178,8 @@ beside it in the footer.
 - Type: Schibsted Grotesk for everything. Baskervville is kept for language and for questions: italic for language
   under study (the bracketed fragments, the Latin motto), upright for the example sentence, the question the
   research turns on and the question each repository asks. The accent colour marks a structure that is being
-  pointed at, nothing else.
+  pointed at, nothing else. In a picture beside a paper that is the one thing the paper is about: the phrase that
+  attaches in two places, the derivation that is chosen, the sentence as it was rewritten.
 - Wrapping: headings are balanced, names and dates carry `.nb` so they never break, and the large lines (the name, a
   page title, the address in the footer) are sized from the viewport so they fit a narrow phone.
 - Images: WebP for photos, PNG for logos, with `width` and `height` set in the markup. In `_data/experience.yml`,

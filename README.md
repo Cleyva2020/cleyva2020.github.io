@@ -10,6 +10,7 @@ small [Jekyll](https://jekyllrb.com) site with its own layouts and one styleshee
 | Bio, role, degrees, research text, fun fact | `_pages/about.md`                                                       |
 | The talk on the home page                   | `talk:` in `_pages/about.md`, and the news item that has `embed`        |
 | Publications and presentations              | `_bibliography/papers.bib` (`selected = {true}` shows one on the home page) |
+| The picture beside a paper                  | `_data/visuals.yml`, and the drawing in `_includes/visuals/` (see below) |
 | Experience and its logos                    | `_data/experience.yml`                                                  |
 | News                                        | one file per item in `_news/`                                           |
 | Hobbies                                     | `_pages/hobbies.md`                                                     |
@@ -36,6 +37,15 @@ it, and it needs Docker and Python 3:
 ```bash
 _src/derivation/run.sh "/path/to/english parser"
 ```
+
+Three papers have a picture beside them, drawn when it comes into view. Two of the drawings are written by a
+script, from the two finished objects of the home page and the order of the parser's Merge steps:
+
+```bash
+python3 _src/visuals/make.py
+```
+
+The third (`_includes/visuals/attack.html`) is an example in words from the paper itself and is edited by hand.
 
 ## Build and preview
 

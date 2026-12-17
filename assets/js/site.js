@@ -4695,10 +4695,113 @@
     });
   }
 
+  /* ---------- 4. The pictures beside the papers ---------- */
+
+  /* A picture is drawn when it comes into view, and what it is about plays again when its entry is pointed at,
+     reached with the keyboard, or when the picture itself is touched. The moments are written on the parts of
+     each drawing (--t, in seconds) and the stylesheet does the drawing; this only says when, and counts a number up
+     while it arrives. Under reduced motion a picture is simply there. */
+  function initPictures(figs) {
+    if (reduce.matches || !("IntersectionObserver" in window)) {
+      // The stylesheet keeps a picture out of sight until it has a state; this one says it stays as it is.
+      figs.forEach(function (fig) {
+        fig.classList.add("is-still");
+      });
+      return;
+    }
+    var LEAD = 0.25; // seconds a second showing takes to clear what it draws again (the stylesheet has the same)
+    var COUNT = 0.7; // seconds a number takes to count up
+    var TURN = 380; // pictures that come into view together start this many milliseconds apart, from the top
+    var next = 0;
+
+    var shows = figs.map(function (fig) {
+      var art = fig.firstElementChild;
+      var entry = fig.closest(".pub") || fig;
+      var idea = (art && parseFloat(art.style.getPropertyValue("--i"))) || 0;
+      var end = (art && parseFloat(art.style.getPropertyValue("--n"))) || 2;
+      var counts = [].slice.call(fig.querySelectorAll("[data-count]")).map(function (el) {
+        return {
+          el: el,
+          to: Number(el.getAttribute("data-count")),
+          unit: el.getAttribute("data-unit") || "",
+          at: parseFloat(el.style.getPropertyValue("--t")) || 0
+        };
+      });
+      var busy = Infinity; // until when the picture is playing; nothing starts it again before that
+      var run = 0;
+
+      // The numbers follow the same clock as the drawing: `from` is where on it this showing starts.
+      function count(from) {
+        var mine = ++run;
+        var began = performance.now();
+        (function tick(now) {
+          if (mine !== run) return;
+          var clock = from + (now - began) / 1000;
+          var live = false;
+          counts.forEach(function (c) {
+            var p = Math.min(1, (clock - c.at) / COUNT);
+            if (p < 1) live = true;
+            if (p < 0) return; // not its moment yet: it is out of sight, or on its way out with the old figure
+            c.el.textContent = Math.round(c.to * (1 - Math.pow(1 - p, 3))) + c.unit;
+          });
+          if (live) requestAnimationFrame(tick);
+        })(began);
+      }
+
+      function show(again) {
+        var from = again ? idea - LEAD : 0;
+        fig.classList.remove("is-wait", "is-play", "is-again");
+        void fig.offsetWidth; // the drawing starts over only once the browser has seen the state gone
+        fig.classList.add(again ? "is-again" : "is-play");
+        busy = performance.now() + (end - from) * 1000;
+        if (counts.length) count(from);
+      }
+
+      function again() {
+        if (performance.now() > busy) show(true);
+      }
+
+      fig.classList.add("is-wait");
+      entry.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "touch") again();
+      });
+      entry.addEventListener("focusin", function (event) {
+        if (!entry.contains(event.relatedTarget)) again();
+      });
+      fig.addEventListener("click", again);
+      return show;
+    });
+
+    // One observer for all of them: a browser reports several observers in no order one can count on.
+    var seen = new IntersectionObserver(
+      function (entries) {
+        entries
+          .filter(function (e) {
+            return e.isIntersecting;
+          })
+          .sort(function (a, b) {
+            return a.boundingClientRect.top - b.boundingClientRect.top;
+          })
+          .forEach(function (e) {
+            seen.unobserve(e.target);
+            var now = performance.now();
+            var wait = Math.max(0, next - now);
+            next = now + wait + TURN;
+            setTimeout(shows[figs.indexOf(e.target)], wait, false);
+          });
+      },
+      { threshold: 0.5 }
+    );
+    figs.forEach(function (fig) {
+      seen.observe(fig);
+    });
+  }
+
   function init() {
     document.querySelectorAll("[data-ambiguity]").forEach(initAmbiguity);
     document.querySelectorAll("[data-signature]").forEach(initSignature);
     document.querySelectorAll("a[data-video]").forEach(initVideo);
+    initPictures([].slice.call(document.querySelectorAll(".pub-fig")));
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

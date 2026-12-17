@@ -1,27 +1,23 @@
-# The picture beside an entry of the publications list, by the entry's key in _bibliography/papers.bib.
-#   draw: an include in _includes/visuals/ (a drawing made for the site, in its own ink).
-#   img:  a file in assets/img/pubs/ (a figure taken from the paper, the slides or the poster).
+# The picture beside a paper in the publications list, by the paper's key in _bibliography/papers.bib.
+#   draw: an include in _includes/visuals/ (a drawing made for the site, in its own ink, which the page plays).
 #   alt:  what the picture shows, for someone who cannot see it.
 
 alersvalentin2026processing:
   draw: trees
   alt: >-
-    Two syntax trees for the same sentence. In one the phrase with binoculars attaches high, to the verb phrase;
-    in the other it attaches low, to the noun phrase.
-
-alperin2025masks:
-  draw: rates
-  alt: >-
-    Two bars. The highest attack success rate reported is 92% for obfuscation attacks and 78% for impersonation
-    attacks.
+    Two syntax trees for the same sentence, built one Merge at a time. In one the phrase with binoculars is merged
+    last and high, with the verb phrase; in the other it is merged first and low, with the noun.
 
 icaart26:
   draw: ranker
   alt: >-
-    Two candidate syntax trees for one sentence go into a ranker, which scores them, and one tree comes out chosen.
+    Two candidate syntax trees for one sentence go into a small neural network, which scores them, and one tree
+    comes out chosen.
 
-leyva2026icaart_pres:
-  draw: adverb
+alperin2025masks:
+  draw: attack
   alt: >-
-    The sentence "The man who fixed the car carefully packed his tools", a bar for each word. The adverb carefully
-    is joined by one arc to fixed, the verb before it, and by another to packed, the verb after it.
+    An impersonation attack from the paper. A sentence by one author, "Ah, I have to go to the extreme, then," Jack
+    muttered, is rewritten with the style drawn from the target author's writing (first-person point of view, serious
+    and contemplative tone, no dialogue) and becomes: As I contemplate the gravity of my situation, I realize that I
+    must take drastic measures. The model that tells authors apart then says same author, in up to 78% of the trials.

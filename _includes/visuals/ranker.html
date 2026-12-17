@@ -1,23 +1,48 @@
 {%- comment -%}
   The model of "A Cognitively Plausible Neural-Symbolic Model for Syntactic Disambiguation in Minimalist Grammar":
-  the derivations the parser finds for a sentence go to a ranker, which scores them, and one is chosen.
+  the parser hands over the derivations of a sentence (here two, which differ in where the middle word goes), a
+  network scores them, and one is chosen. A sketch of the model, not a result. The choice (the wires of the network,
+  the arrow and the chosen object) plays again when the entry is pointed at. Written by _src/visuals/make.py.
 {%- endcomment -%}
-<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-  <path d="M30 16 22 27M30 16 38 27M22 27 16 38M22 27 28 38" />
-  <circle cx="38" cy="27" r="1.5" />
-  <circle cx="16" cy="38" r="1.5" />
-  <circle cx="28" cy="38" r="1.5" />
-  <path d="M30 62 22 73M30 62 38 73M38 73 32 84M38 73 44 84" />
-  <circle cx="22" cy="73" r="1.5" />
-  <circle cx="32" cy="84" r="1.5" />
-  <circle cx="44" cy="84" r="1.5" />
-  <path d="M48 28C60 28 60 46 71 46M48 73C60 73 60 54 71 54" />
-  <rect x="71" y="38" width="22" height="24" rx="4" />
-  <path class="is-pp" d="M77 46H87" />
-  <path d="M77 54H82" />
-  <path d="M96 50H110M106.5 46.5 110 50 106.5 53.5" />
-  <path class="is-pp" d="M134 37 125 50M134 37 143 50M125 50 118 63M125 50 132 63" />
-  <circle class="is-pp" cx="143" cy="50" r="1.5" />
-  <circle class="is-pp" cx="118" cy="63" r="1.5" />
-  <circle class="is-pp" cx="132" cy="63" r="1.5" />
+<svg viewBox="0 0 160 62.5" style="--i:1;--n:2.87" aria-hidden="true" focusable="false">
+  <path class="a-draw" style="--t:0.2;--s:0.36" pathLength="1" d="M2 23L7.5 13" />
+  <path class="a-draw" style="--t:0.2;--s:0.36" pathLength="1" d="M13 23L7.5 13" />
+  <path class="a-draw" style="--t:0.38;--s:0.36" pathLength="1" d="M7.5 13L15.8 3" />
+  <path class="a-draw" style="--t:0.38;--s:0.36" pathLength="1" d="M24 13L15.8 3" />
+  <path class="a-draw" style="--t:0.3;--s:0.36" pathLength="1" d="M13 59L18.5 49" />
+  <path class="a-draw" style="--t:0.3;--s:0.36" pathLength="1" d="M24 59L18.5 49" />
+  <path class="a-draw" style="--t:0.48;--s:0.36" pathLength="1" d="M2 49L10.2 39" />
+  <path class="a-draw" style="--t:0.48;--s:0.36" pathLength="1" d="M18.5 49L10.2 39" />
+  <path class="is-quiet a-draw" style="--t:0.72;--s:0.3" pathLength="1" d="M30 13L47.4 13" />
+  <path class="is-quiet a-draw" style="--t:0.72;--s:0.3" pathLength="1" d="M30 49L47.4 49" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 13L66 11" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 13L66 31" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 13L66 51" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 49L66 11" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 49L66 31" />
+  <path class="is-quiet a-draw re" style="--t:1;--s:0.32" pathLength="1" d="M50 49L66 51" />
+  <path class="is-quiet a-draw re" style="--t:1.32;--s:0.32" pathLength="1" d="M66 11L82 31" />
+  <path class="is-quiet a-draw re" style="--t:1.32;--s:0.32" pathLength="1" d="M66 31L82 31" />
+  <path class="is-quiet a-draw re" style="--t:1.32;--s:0.32" pathLength="1" d="M66 51L82 31" />
+  <path class="a-draw re" style="--t:1.72;--s:0.26" pathLength="1" d="M87 31H104" />
+  <path class="a-draw re" style="--t:1.9;--s:0.18" pathLength="1" d="M100.4 27.6 104 31 100.4 34.4" />
+  <path class="a-draw re is-hot" style="--t:2.2;--s:0.36" pathLength="1" d="M114 51L125 31" />
+  <path class="a-draw re is-hot" style="--t:2.2;--s:0.36" pathLength="1" d="M136 51L125 31" />
+  <path class="a-draw re is-hot" style="--t:2.41;--s:0.36" pathLength="1" d="M125 31L141.5 11" />
+  <path class="a-draw re is-hot" style="--t:2.41;--s:0.36" pathLength="1" d="M158 31L141.5 11" />
+  <circle class="dot a-pop" style="--t:0;--s:0.3" cx="2" cy="23" r="1.6" />
+  <circle class="dot a-pop" style="--t:0.05;--s:0.3" cx="13" cy="23" r="1.6" />
+  <circle class="dot a-pop" style="--t:0.1;--s:0.3" cx="24" cy="13" r="1.6" />
+  <circle class="dot a-pop" style="--t:0.1;--s:0.3" cx="2" cy="49" r="1.6" />
+  <circle class="dot a-pop" style="--t:0.15;--s:0.3" cx="13" cy="59" r="1.6" />
+  <circle class="dot a-pop" style="--t:0.2;--s:0.3" cx="24" cy="59" r="1.6" />
+  <circle class="cell a-pop" style="--t:0.92;--s:0.3" cx="50" cy="13" r="2" />
+  <circle class="cell a-pop" style="--t:0.92;--s:0.3" cx="50" cy="49" r="2" />
+  <circle class="cell a-pop" style="--t:0.98;--s:0.3" cx="66" cy="11" r="2" />
+  <circle class="cell a-pop" style="--t:1.02;--s:0.3" cx="66" cy="31" r="2" />
+  <circle class="cell a-pop" style="--t:1.06;--s:0.3" cx="66" cy="51" r="2" />
+  <circle class="dot a-pop re" style="--t:1.6;--s:0.3" cx="82" cy="31" r="2.2" />
+  <circle class="dot a-pop re is-hot" style="--t:2.05;--s:0.3" cx="114" cy="51" r="2" />
+  <circle class="dot a-pop re is-hot" style="--t:2.1;--s:0.3" cx="136" cy="51" r="2" />
+  <circle class="dot a-pop re is-hot" style="--t:2.15;--s:0.3" cx="158" cy="31" r="2" />
 </svg>

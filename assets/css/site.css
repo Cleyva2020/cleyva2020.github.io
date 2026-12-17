@@ -1691,7 +1691,7 @@ html:not(.js) .cast,
 
 .pub {
   display: grid;
-  grid-template-columns: 6.25rem minmax(0, 1fr) var(--pub-fig, 13rem);
+  grid-template-columns: 6.25rem minmax(0, 1fr);
   gap: 0.35rem 1.25rem;
   padding-block: 1.6rem;
   border-top: 1px solid var(--line);
@@ -1765,72 +1765,149 @@ html:not(.js) .cast,
   margin-top: 0.9rem;
 }
 
-/* The picture beside an entry: a drawing in the site's own ink, or a figure from the work itself. All of them sit
-   in the same white tile, so the list keeps one rhythm. */
+/* The picture beside a paper is part of the page: a drawing in the page's own ink with nothing round it, at the
+   edge of the column. Branches are lines, heads are dots, wires are paler, and the accent is on the one thing the
+   paper is about. A drawing is 160 units wide (_includes/visuals/); the script plays it (see Motion). */
+.pub.has-fig {
+  grid-template-columns: 6.25rem minmax(0, 1fr) var(--pub-fig, 13rem);
+}
+
 .pub-fig {
+  --wire: #a39f96; /* a wire: the colour of a branch on the home page */
   grid-column: 3;
   grid-row: 1;
   align-self: start;
-  display: grid;
-  place-items: center;
-  margin: 0;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.875rem;
-  background: var(--white);
+  margin: 0.4rem 0 0;
 }
 
-.pub-fig img,
 .pub-fig svg {
   display: block;
   width: 100%;
-  height: 100%;
-}
-
-.pub-fig img {
-  object-fit: cover;
-}
-
-.pub-fig.is-contain img {
-  object-fit: contain;
-  padding: 0.5rem;
-}
-
-.pub-fig svg {
+  height: auto;
+  overflow: visible;
   fill: none;
   stroke: var(--ink-3);
-  stroke-width: 1;
+  stroke-width: 0.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.pub-fig svg line,
-.pub-fig svg path,
-.pub-fig svg rect,
-.pub-fig svg circle {
-  vector-effect: non-scaling-stroke;
-}
-
-.pub-fig svg circle {
+.pub-fig .dot {
   fill: var(--ink);
   stroke: none;
 }
 
-.pub-fig svg .is-pp {
-  stroke: var(--hot-ink);
+.pub-fig .cell {
+  fill: var(--paper);
 }
 
-.pub-fig svg circle.is-pp {
-  fill: var(--hot-ink);
-  stroke: none;
+.pub-fig .is-quiet {
+  stroke: var(--wire);
 }
-.pub-fig svg .is-solid { fill: var(--ink); stroke: none; }
-.pub-fig svg .is-solid.is-pp { fill: var(--hot-ink); }
-.pub-fig svg .is-quiet { fill: var(--line-2); stroke: none; }
-.pub-fig svg .is-soft { fill: var(--wash); stroke: none; }
-.pub-fig svg text { fill: var(--ink); stroke: none; font-family: var(--sans); font-weight: 600; }
-.pub-fig svg text.is-note { fill: var(--ink-3); font-weight: 500; }
+
+.pub-fig path.is-hot {
+  stroke: var(--hot-ink);
+  stroke-width: 1.35;
+}
+
+.pub-fig .dot.is-hot {
+  fill: var(--hot-ink);
+}
+
+/* A part that is drawn along its length has a length of one (pathLength in the markup). */
+.pub-fig .a-draw {
+  stroke-dasharray: 1;
+}
+
+.pub-fig .a-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* "Masks and Mimicry" has an attack in words: a sentence, the style it is rewritten in, and the sentence afterwards
+   in the accent, set like the language on the rest of the site. */
+.attack {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.attack p,
+.attack ul {
+  margin: 0;
+}
+
+.attack-text {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.attack-text.is-hot {
+  color: var(--hot-ink);
+}
+
+/* The style, on a line that runs from the one sentence down to the other. */
+.attack-style {
+  position: relative;
+  margin-left: 0.2rem;
+  padding: 0.05rem 0 0.3rem 0.85rem;
+  list-style: none;
+}
+
+.attack-style::before,
+.attack-style::after {
+  content: "";
+  position: absolute;
+}
+
+.attack-style::before {
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--wire);
+  transform-origin: 50% 0;
+}
+
+.attack-style::after {
+  bottom: 0.05rem;
+  left: -0.1875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: solid var(--wire);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.attack-says {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.attack-rate {
+  color: var(--ink-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.attack-rate b {
+  margin-left: 0.2rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
 
 .bibtex summary {
   list-style: none;
@@ -2357,6 +2434,125 @@ html:not(.js) .rule-key {
   }
 }
 
+/* The pictures beside the papers. Each part of a drawing carries its moment in seconds (--t) and how it arrives:
+   drawn along its length, popped, or faded in. The script sets the state: a picture waits until it comes into
+   view (.is-wait), then it is drawn (.is-play); when its entry is pointed at, the parts marked .re go and come
+   again (.is-again), starting from the moment written on the drawing (--i). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Until the script has said what a picture is to do, it is out of sight (the head of the page marks that
+     scripts run). If the script never comes, the pictures show themselves after four seconds. */
+  .js .pub-fig:not(.is-play, .is-again, .is-still) > * {
+    visibility: hidden;
+  }
+
+  .js .pub-fig:not(.is-wait, .is-play, .is-again, .is-still) > * {
+    animation: pub-show 0s linear 4s forwards;
+  }
+
+  .pub-fig :is(.a-draw, .a-pop, .a-fade),
+  .pub-fig .attack-style {
+    --at: calc((var(--t, 0) - var(--since, 0)) * 1s);
+    --for: calc(var(--s, 0.4) * 1s);
+  }
+
+  .pub-fig.is-play .a-draw {
+    animation: pub-draw var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .a-pop {
+    animation: pub-pop var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .a-fade {
+    animation: pub-fade var(--for) ease var(--at) both;
+  }
+
+  .pub-fig.is-play .attack-style::before {
+    animation: pub-fall var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .attack-style::after {
+    animation: pub-fade 0.2s ease calc(var(--at) + var(--for) - 0.1s) both;
+  }
+
+  /* A second showing: what plays again first goes (a quarter of a second), then comes as it did. */
+  .pub-fig.is-again > * {
+    --since: calc(var(--i, 0) - 0.25);
+  }
+
+  .pub-fig.is-again .re.a-draw {
+    animation: pub-out 0.2s ease forwards, pub-draw var(--for) var(--ease) var(--at) forwards;
+  }
+
+  .pub-fig.is-again .re.a-pop {
+    animation: pub-out 0.2s ease forwards, pub-pop var(--for) var(--ease) var(--at) forwards;
+  }
+
+  .pub-fig.is-again .re.a-fade {
+    animation: pub-out 0.2s ease forwards, pub-fade var(--for) ease var(--at) forwards;
+  }
+}
+
+@keyframes pub-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes pub-pop {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pub-fall {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pub-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pub-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pub-show {
+  to {
+    visibility: visible;
+  }
+}
+
 @keyframes lit {
   from {
     color: var(--line-2);
@@ -2417,26 +2613,34 @@ html:not(.js) .rule-key {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* On a phone the picture is a small tile beside the title. */
-  .pub {
-    grid-template-columns: minmax(0, 1fr) 6.75rem;
+  /* On a phone an entry is one column, and its picture comes after what the paper is and before its links, as
+     wide as on a desk. The parts of the body are laid out with the picture, so it can stand between them. */
+  .pub,
+  .pub.has-fig {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .pub-body {
+    display: contents;
   }
 
   .pub-tag {
-    grid-column: 1 / -1;
     flex-direction: row;
     gap: 0.5rem;
-    margin: 0;
+    margin: 0 0 0.35rem;
   }
 
   .pub-fig {
-    grid-column: 2;
-    grid-row: 2;
-    border-radius: 0.625rem;
+    order: 1;
+    grid-column: 1;
+    grid-row: auto;
+    width: min(100%, 14rem);
+    margin: 1rem 0 0.15rem;
   }
 
-  .pub:not(:has(.pub-fig)) .pub-body {
-    grid-column: 1 / -1;
+  .pub-links {
+    order: 2;
   }
 
   .job-media {
@@ -2490,6 +2694,10 @@ html:not(.js) .rule-key {
 /* ---------- Print ---------- */
 
 @media print {
+  .pub-fig > * {
+    visibility: visible !important;
+  }
+
   .site-header nav,
   .cast,
   .sig,

@@ -1,14 +1,11 @@
 {%- comment -%}
-  The picture beside one entry of the publications list (`include.key`), if _data/visuals.yml has one.
+  The picture beside one paper of the publications list (`include.key`), if _data/visuals.yml has one: a drawing from
+  _includes/visuals/, and what it shows in words for someone who cannot see it.
 {%- endcomment -%}
 {%- assign v = site.data.visuals[include.key] -%}
 {%- if v -%}
-  <figure class="pub-fig{% if v.draw %} is-drawn{% endif %}{% if v.fit %} is-{{ v.fit }}{% endif %}" role="img" aria-label="{{ v.alt | strip | escape }}">
-    {%- if v.draw -%}
-      {%- assign file = 'visuals/' | append: v.draw | append: '.html' -%}
-      {% include {{ file }} %}
-    {%- else -%}
-      <img src="{{ '/assets/img/pubs/' | append: v.img | relative_url }}" alt="" width="{{ v.width | default: 640 }}" height="{{ v.height | default: 400 }}" loading="lazy" decoding="async">
-    {%- endif -%}
+  <figure class="pub-fig" role="img" aria-label="{{ v.alt | strip | escape }}">
+    {%- assign file = 'visuals/' | append: v.draw | append: '.html' -%}
+    {% include {{ file }} %}
   </figure>
 {%- endif -%}
