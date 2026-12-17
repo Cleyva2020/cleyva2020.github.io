@@ -9,8 +9,12 @@ description: News and announcements.
 {%- assign sorted = site.news | sort: 'date' | reverse -%}
 {%- assign years = sorted | group_by_exp: 'item', "item.date | date: '%Y'" -%}
 {%- for year in years -%}
-  <section class="section" aria-labelledby="h-{{ year.name }}">
-    <h2 class="label" id="h-{{ year.name }}">{{ year.name }}</h2>
-    {% include news-list.html items=year.items %}
+  <section class="section split" aria-labelledby="h-{{ year.name }}">
+    <div class="aside">
+      <h2 class="h" id="h-{{ year.name }}">{{ year.name }}</h2>
+    </div>
+    <div class="main">
+      {% include news-list.html items=year.items %}
+    </div>
   </section>
 {%- endfor -%}

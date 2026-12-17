@@ -2,42 +2,43 @@
 layout: default
 ---
 {%- assign socials = site.data.socials -%}
+{%- comment -%} The name is set on two lines: everything before the family name, then the family name. {%- endcomment -%}
+{%- assign name_parts = site.title | split: ' ' -%}
+{%- assign family = name_parts | last -%}
+{%- assign given = site.title | remove: family | strip -%}
 <div class="wrap">
-  <section class="hero" aria-labelledby="name">
-    <div class="hero-text">
-      <h1 class="name" id="name" aria-label="{{ site.title }}">
-        <span aria-hidden="true"><b>C</b>arlos <b>A</b>.</span>
-        <span aria-hidden="true"><b>L</b>eyva-<b>C</b>apote</span>
-      </h1>
+  <section class="hero split" aria-labelledby="name">
+    <div class="intro aside">
+      <h1 class="name" id="name" style="--i: 0"><span>{{ given }}</span> <span>{{ family }}</span></h1>
 
-      <div class="byline">
-        <img
-          class="portrait"
-          src="{{ '/assets/img/portrait-320.webp' | relative_url }}"
-          srcset="
-            {{ '/assets/img/portrait-320.webp' | relative_url }} 320w,
-            {{ '/assets/img/portrait-640.webp' | relative_url }} 640w
-          "
-          sizes="6.5rem"
-          width="1086"
-          height="1245"
-          alt="Portrait of {{ site.title }}"
-          fetchpriority="high"
-        >
+      <div class="byline" style="--i: 1">
+        {%- comment -%} The frame is as tall as the lines beside it; the photo fills it. {%- endcomment -%}
+        <span class="portrait">
+          <img
+            src="{{ '/assets/img/portrait-320.webp' | relative_url }}"
+            srcset="
+              {{ '/assets/img/portrait-320.webp' | relative_url }} 320w,
+              {{ '/assets/img/portrait-640.webp' | relative_url }} 640w
+            "
+            sizes="6.5rem"
+            width="1086"
+            height="1245"
+            alt="Portrait of {{ site.title }}"
+            fetchpriority="high"
+          >
+        </span>
         <div class="byline-text">
           {%- comment -%} The role may break only after a comma. {%- endcomment -%}
           <p class="role">
             {%- assign role_parts = page.role | split: ', ' -%}
             {%- for part in role_parts -%}
-              <span>{{ part }}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}
+              <span class="nb">{{ part }}{% unless forloop.last %},{% endunless %}</span>{% unless forloop.last %}{{ ' ' }}{% endunless %}
             {%- endfor -%}
           </p>
-          <p class="degrees">
+          <p class="edu">
             {%- for degree in page.degrees -%}
               <span>{{ degree }}</span>
             {%- endfor -%}
-          </p>
-          <p class="place">
             {%- for part in page.place -%}
               <span>{{ part }}</span>
             {%- endfor -%}
@@ -45,65 +46,133 @@ layout: default
         </div>
       </div>
 
-      <div class="lede">{{ content }}</div>
+      <div class="bio" style="--i: 2">{{ content }}</div>
 
-      <ul class="contact" aria-label="Contact and profiles">
-        <li><a href="mailto:{{ socials.email }}">{{ socials.email }}</a></li>
-        <li><a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">LinkedIn</a></li>
-        <li><a href="https://github.com/{{ socials.github_username }}">GitHub</a></li>
-        <li><a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Google Scholar</a></li>
-        <li><a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile }}">ResearchGate</a></li>
-        <li><a href="{{ socials.cv_pdf | relative_url }}">CV</a></li>
-      </ul>
+      <div class="actions" style="--i: 3">
+        <a class="btn" href="mailto:{{ socials.email }}">{% include icon.html name="mail" %}<span>{{ socials.email }}</span></a>
+        {% include socials.html %}
+      </div>
     </div>
 
     {% include figure-ambiguity.html %}
   </section>
 
-  <section class="section" aria-labelledby="h-research">
-    <h2 class="label" id="h-research">Research</h2>
-    <div class="prose">
+  <section class="section split" aria-labelledby="h-research">
+    <div class="aside">
+      <h2 class="h" id="h-research">Research</h2>
+    </div>
+    <div class="main statement">
       <p>{{ page.research.interests }}</p>
       <p class="question">{{ page.research.question }}</p>
       <p>{{ page.research.approach }}</p>
     </div>
+
+    {%- comment -%}
+      The talk: the news item that carries a video, shown with its own words. The picture is the video's own
+      still, and the player loads only when it is asked for (see site.js).
+    {%- endcomment -%}
+    {%- assign talks = site.news | where_exp: 'item', 'item.embed' | sort: 'date' -%}
+    {%- assign talk = talks | last -%}
+    {%- if talk -%}
+      {%- assign video_id = talk.embed | split: '/embed/' | last | split: '?' | first -%}
+      {%- assign video_start = 0 -%}
+      {%- if talk.embed contains 'start=' -%}
+        {%- assign video_start = talk.embed | split: 'start=' | last | split: '&' | first -%}
+      {%- endif -%}
+      <div class="aside is-next">
+        <p class="talk-kicker">
+          <time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: '%b %-d, %Y' }}</time>
+        </p>
+        {%- if page.talk.title -%}
+          <h3 class="talk-title">{{ page.talk.title }}</h3>
+        {%- endif -%}
+        <div class="talk-text">{{ talk.content }}</div>
+        <p class="talk-links">
+          {%- if page.talk.slides -%}
+            <a class="chip" href="{{ page.talk.slides }}">{% include icon.html name="doc" %}Slides</a>
+          {%- endif -%}
+          {%- if page.talk.paper -%}
+            <a class="chip" href="{{ '/publications/' | relative_url }}#{{ page.talk.paper }}">Paper</a>
+          {%- endif -%}
+        </p>
+      </div>
+      <div class="main is-next">
+        <a
+          class="video"
+          href="https://www.youtube.com/watch?v={{ video_id }}{% if video_start != 0 %}&amp;t={{ video_start }}s{% endif %}"
+          data-video="{{ talk.embed }}"
+          data-title="{{ page.talk.title | default: 'Video of the talk' | escape }}"
+        >
+          <img
+            src="https://i.ytimg.com/vi/{{ video_id }}/maxresdefault.jpg"
+            alt="{{ site.title }} presenting at ICAART 2026"
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
+          <span class="video-play">{% include icon.html name="play" %}Watch the talk</span>
+        </a>
+      </div>
+    {%- endif -%}
   </section>
 
-  <section class="section" aria-labelledby="h-pubs">
-    <h2 class="label" id="h-pubs">Selected publications</h2>
-    <div>
+  <section class="section split" aria-labelledby="h-pubs">
+    <div class="aside">
+      <h2 class="h" id="h-pubs">Selected publications</h2>
+      <p class="more">
+        <a href="{{ '/publications/' | relative_url }}">All publications and presentations{% include icon.html name="arrow" %}</a>
+      </p>
+    </div>
+    <div class="main">
       {% bibliography --query @*[selected=true]* %}
-      <p class="more"><a href="{{ '/publications/' | relative_url }}">All publications and presentations</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-exp">
-    <h2 class="label" id="h-exp">Experience</h2>
-    <div>
-      <ul class="rows">
+  <section class="section split" aria-labelledby="h-exp">
+    <div class="aside">
+      <h2 class="h" id="h-exp">Experience</h2>
+      <p class="more">
+        <a href="{{ '/experiences/' | relative_url }}">Experience in detail{% include icon.html name="arrow" %}</a>
+      </p>
+    </div>
+    <div class="main">
+      <ul class="xp">
         {%- for job in site.data.experience -%}
-          <li class="row">
-            <span class="when">{{ job.start }} – {{ job.end }}</span>
-            <span class="what"><b>{{ job.org }}</b><span class="what-role">{{ job.role }}</span></span>
+          <li class="xp-row">
+            {% include logo.html job=job %}
+            <div>
+              <p class="xp-org">{{ job.org }}</p>
+              <p class="xp-role">{{ job.role }}</p>
+            </div>
+            <span class="xp-when">{{ job.start }} – {{ job.end }}</span>
           </li>
         {%- endfor -%}
       </ul>
-      <p class="more"><a href="{{ '/experiences/' | relative_url }}">Experience in detail</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="h-news">
-    <h2 class="label" id="h-news">News</h2>
-    <div>
-      {% include news-list.html limit=6 %}
-      <p class="more"><a href="{{ '/news/' | relative_url }}">All news</a></p>
+  <section class="section split" aria-labelledby="h-news">
+    <div class="aside">
+      <h2 class="h" id="h-news">News</h2>
+      <p class="more">
+        <a href="{{ '/news/' | relative_url }}">All news{% include icon.html name="arrow" %}</a>
+      </p>
+    </div>
+    <div class="main">
+      {% include news-list.html limit=6 embeds=false %}
     </div>
   </section>
 
   {%- if page.fun_fact -%}
-    <section class="section" aria-labelledby="h-fact">
-      <h2 class="label" id="h-fact">Fun fact</h2>
-      {% include figure-lineage.html %}
+    <section class="section split" aria-labelledby="h-fact">
+      <div class="aside">
+        <h2 class="h" id="h-fact">Fun fact</h2>
+      </div>
+      <div class="main">
+        {% include figure-lineage.html %}
+        <p class="fact">{{ page.fun_fact }}</p>
+      </div>
     </section>
   {%- endif -%}
 </div>

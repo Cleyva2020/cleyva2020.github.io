@@ -55,11 +55,14 @@ logo "$SRC/logos/pixel.svg" pixel 288x -density 600
 # nsf.svg uses gradients that ImageMagick draws wrongly; assets/img/logos/nsf.png
 # was rendered once in a browser at 144 px and is kept as is.
 
-# Touch icon: the mark of the favicon on a full square (phones round the corners).
-# Drawn at four times the size, then reduced, with the favicon's proportions.
-magick -size 720x720 xc:'#1f2126' -fill none -stroke '#e3ad84' -strokewidth 58.5 \
-  -draw 'stroke-linecap round stroke-linejoin round polyline 168.75,528.75 360,191.25 551.25,528.75' \
-  -resize 180x180 -strip "$OUT/apple-touch-icon.png"
+# Touch icon: the mark of the favicon (the first four rows of Rule 30) on a full square; phones round the
+# corners. Each cell is 22 px, so the 7 x 4 mark is 154 x 88 px, centred in 180 x 180.
+magick -size 180x180 xc:'#0c0c0e' -fill white \
+  -draw 'rectangle 79,46 100,67' \
+  -draw 'rectangle 57,68 122,89' \
+  -draw 'rectangle 35,90 78,111' -draw 'rectangle 123,90 144,111' \
+  -draw 'rectangle 13,112 56,133' -draw 'rectangle 79,112 166,133' \
+  -strip "$OUT/apple-touch-icon.png"
 
 # Share card: _src/og.html is a 1200 x 630 page; Chrome takes its picture.
 CHROME=${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}

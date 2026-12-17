@@ -76,6 +76,8 @@ filtered_bibtex_keywords:
   - bibtex_show
   - html
   - pdf
+  - pdf_label
   - selected
   - slides
+  - video
   - video

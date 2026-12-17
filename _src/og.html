@@ -2,7 +2,8 @@
 <!--
   Source of assets/img/og.png, the card shown when a link to the site is
   shared. It is a 1200 x 630 page that bin/build-images.sh photographs with
-  Chrome. The drawing is analysis (a) of Fig. 1 (see _includes/figure-ambiguity.html).
+  Chrome. The drawing is analysis (a) of the figure on the home page, with the
+  same coordinates as _includes/figure-ambiguity.html; the mark is _includes/mark.html.
 -->
 <html lang="en">
   <head>
@@ -12,17 +13,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Schibsted+Grotesk:wght@400..700&display=block"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400..500&family=Schibsted+Grotesk:wght@400..800&display=block"
     >
     <style>
       :root {
         --paper: #ffffff;
-        --ink: #1f2126;
-        --ink-2: #52565d;
-        --ink-3: #6b7078;
-        --line: #8b8f97;
-        --rule: #e3e4e7;
-        --accent: #7b4119;
+        --ink: #0c0c0e;
+        --ink-2: #3f4249;
+        --night: #0c0d10;
+        --night-ink: #f5f4ef;
+        --night-dim: rgb(245 244 239 / 0.64);
+        --night-line: rgb(245 244 239 / 0.3);
+        --hot: #ff5a2a;
       }
       * {
         box-sizing: border-box;
@@ -36,50 +38,60 @@
         height: 630px;
         overflow: hidden;
         display: grid;
-        grid-template-columns: 530px 1fr;
-        align-items: center;
-        gap: 52px;
-        padding: 0 64px 0 76px;
+        grid-template-columns: 472px 1fr;
+        gap: 44px;
+        padding: 60px;
         background: var(--paper);
         color: var(--ink);
-        font-family: "Newsreader", Georgia, serif;
+        font-family: "Schibsted Grotesk", Helvetica, Arial, sans-serif;
         -webkit-font-smoothing: antialiased;
       }
+      .text {
+        display: flex;
+        flex-direction: column;
+      }
+      .mark {
+        width: 70px;
+        height: 40px;
+      }
       h1 {
-        margin: 0;
-        font-size: 88px;
-        font-weight: 400;
-        line-height: 0.98;
-        letter-spacing: -0.024em;
+        margin: auto 0 0;
+        font-size: 74px;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.045em;
         white-space: nowrap;
       }
       h1 span {
         display: block;
       }
-      h1 b {
-        font-weight: inherit;
-        color: var(--accent);
-      }
       .role {
-        margin: 36px 0 0;
-        font-family: "Schibsted Grotesk", Helvetica, Arial, sans-serif;
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
+        margin: 26px 0 0;
+        font-size: 25px;
+        font-weight: 650;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
       }
       .about {
-        margin: 14px 0 0;
-        font-size: 25px;
-        line-height: 1.32;
+        margin: 10px 0 0;
+        font-size: 21px;
+        line-height: 1.38;
         text-wrap: balance;
         color: var(--ink-2);
       }
+      .stage {
+        display: flex;
+        align-items: center;
+        padding: 0 38px;
+        border-radius: 36px;
+        background: var(--night);
+        color: var(--night-ink);
+      }
       .tree {
         position: relative;
-        aspect-ratio: 100 / 53;
-        font-size: 17.5px;
+        width: 100%;
+        aspect-ratio: 100 / 68;
+        container-type: inline-size;
       }
       .tree svg {
         position: absolute;
@@ -88,75 +100,104 @@
         height: 100%;
         overflow: visible;
       }
-      .tree path {
-        fill: none;
-        stroke: var(--line);
-        stroke-width: 0.3;
+      .tree line {
+        stroke: var(--night-line);
+        stroke-width: 1.5px;
         stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
       }
-      .tree circle {
-        fill: var(--line);
+      .tree line.is-pp {
+        stroke: var(--hot);
+        stroke-width: 2.5px;
       }
-      .tree path.pp {
-        stroke: var(--accent);
-        stroke-width: 0.5;
+      .tree line.is-mark {
+        stroke: var(--hot);
+        stroke-width: 2px;
       }
-      .tree circle.pp {
-        fill: var(--accent);
-      }
+      .node,
       .leaf {
         position: absolute;
         left: calc(var(--x) * 1%);
-        top: 87.36%;
-        transform: translate(-50%, 0.42em);
+        top: calc(var(--y) / 68 * 100%);
+        transform: translate(-50%, -50%);
         line-height: 1;
         white-space: nowrap;
-        font-style: italic;
       }
-      .leaf.pp {
-        color: var(--accent);
+      .node {
+        font-size: 2.6cqw;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+      }
+      .node.is-pre {
+        color: var(--night-dim);
         font-weight: 500;
+      }
+      .node.is-pp,
+      .leaf.is-pp {
+        color: var(--hot);
+      }
+      .leaf {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 4.3cqw;
       }
     </style>
   </head>
   <body>
-    <div>
-      <h1>
-        <span><b>C</b>arlos <b>A</b>.</span>
-        <span><b>L</b>eyva-<b>C</b>apote</span>
-      </h1>
+    <div class="text">
+      <svg class="mark" viewBox="0 0 7 4" fill="#0c0c0e" shape-rendering="crispEdges">
+        <path d="M3 0h1v1H3zM2 1h3v1H2zM1 2h2v1H1zM5 2h1v1H5zM0 3h2v1H0zM3 3h4v1H3z" />
+      </svg>
+      <h1><span>Carlos A.</span> <span>Leyva-Capote</span></h1>
       <p class="role">Co-Founder &amp; CTO, Runa Labs</p>
       <p class="about">
         Research in computational cognitive modeling, neural-symbolic AI, and natural language processing.
       </p>
     </div>
-    <div class="tree">
-      <svg viewBox="0 0 100 53">
-        <path d="M47.4 1.5 L2.6 46.3" />
-        <path d="M47.4 1.5 L60.2 14.3" />
-        <path class="pp" d="M60.2 14.3 L92.2 46.3" />
-        <path d="M53.8 7.9 L15.4 46.3" />
-        <path d="M60.2 14.3 L28.2 46.3" />
-        <path d="M47.4 27.1 L66.6 46.3" />
-        <path d="M53.8 33.5 L41 46.3" />
-        <path d="M60.2 39.9 L53.8 46.3" />
-        <path class="pp" d="M85.8 39.9 L79.4 46.3" />
-        <circle cx="47.4" cy="1.5" r="0.58" />
-        <circle cx="53.8" cy="7.9" r="0.58" />
-        <circle cx="47.4" cy="27.1" r="0.58" />
-        <circle cx="53.8" cy="33.5" r="0.58" />
-        <circle cx="60.2" cy="39.9" r="0.58" />
-        <circle class="pp" cx="85.8" cy="39.9" r="0.58" />
-        <circle class="pp" cx="60.2" cy="14.3" r="0.95" />
-      </svg>
-      <span class="leaf" style="--x: 2.6">C</span>
-      <span class="leaf" style="--x: 15.4">INFL</span>
-      <span class="leaf" style="--x: 28.2">John</span>
-      <span class="leaf" style="--x: 41">v</span>
-      <span class="leaf" style="--x: 53.8">observe</span>
-      <span class="leaf" style="--x: 66.6">man</span>
-      <span class="leaf pp" style="--x: 79.4">with</span>
-      <span class="leaf pp" style="--x: 92.2">telescope</span>
+    <div class="stage">
+      <div class="tree">
+        <svg viewBox="0 0 100 68" preserveAspectRatio="none">
+          <line x1="32.35" y1="5.35" x2="12.62" y2="13.65" />
+          <line x1="32.35" y1="5.35" x2="52.05" y2="13.65" />
+          <line x1="12.62" y1="17.35" x2="5.2" y2="25.65" />
+          <line x1="12.62" y1="17.35" x2="20.05" y2="25.65" />
+          <line x1="52.05" y1="17.35" x2="35.65" y2="25.65" />
+          <line x1="52.05" y1="17.35" x2="52.05" y2="37.65" />
+          <line class="is-pp" x1="52.05" y1="17.35" x2="79.35" y2="37.65" />
+          <line x1="52.05" y1="41.35" x2="46.35" y2="49.65" />
+          <line x1="52.05" y1="41.35" x2="57.75" y2="49.65" />
+          <line x1="79.35" y1="41.35" x2="70.45" y2="49.65" />
+          <line x1="79.35" y1="41.35" x2="88.25" y2="49.65" />
+          <line x1="5.2" y1="29.35" x2="5.2" y2="60.15" />
+          <line x1="20.05" y1="29.35" x2="20.05" y2="60.15" />
+          <line x1="35.65" y1="29.35" x2="35.65" y2="60.15" />
+          <line x1="46.35" y1="53.35" x2="46.35" y2="60.15" />
+          <line x1="57.75" y1="53.35" x2="57.75" y2="60.15" />
+          <line x1="70.45" y1="53.35" x2="70.45" y2="60.15" />
+          <line x1="88.25" y1="53.35" x2="88.25" y2="60.15" />
+          <line class="is-mark" x1="66.45" y1="65.6" x2="97.5" y2="65.6" />
+          <line class="is-mark" x1="32.25" y1="65.6" x2="39.05" y2="65.6" />
+        </svg>
+        <span class="node" style="--x: 32.35; --y: 3.5">S</span>
+        <span class="node" style="--x: 12.62; --y: 15.5">NP</span>
+        <span class="node" style="--x: 52.05; --y: 15.5">VP</span>
+        <span class="node is-pre" style="--x: 5.2; --y: 27.5">Det</span>
+        <span class="node is-pre" style="--x: 20.05; --y: 27.5">N</span>
+        <span class="node is-pre" style="--x: 35.65; --y: 27.5">V</span>
+        <span class="node" style="--x: 52.05; --y: 39.5">NP</span>
+        <span class="node is-pp" style="--x: 79.35; --y: 39.5">PP</span>
+        <span class="node is-pre" style="--x: 46.35; --y: 51.5">Det</span>
+        <span class="node is-pre" style="--x: 57.75; --y: 51.5">N</span>
+        <span class="node is-pre" style="--x: 70.45; --y: 51.5">P</span>
+        <span class="node is-pre" style="--x: 88.25; --y: 51.5">NP</span>
+        <span class="leaf" style="--x: 5.2; --y: 62.6">the</span>
+        <span class="leaf" style="--x: 20.05; --y: 62.6">detective</span>
+        <span class="leaf" style="--x: 35.65; --y: 62.6">saw</span>
+        <span class="leaf" style="--x: 46.35; --y: 62.6">the</span>
+        <span class="leaf" style="--x: 57.75; --y: 62.6">man</span>
+        <span class="leaf is-pp" style="--x: 70.45; --y: 62.6">with</span>
+        <span class="leaf is-pp" style="--x: 88.25; --y: 62.6">binoculars</span>
+      </div>
     </div>
   </body>
 </html>

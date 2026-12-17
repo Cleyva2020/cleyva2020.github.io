@@ -1,11 +1,13 @@
 # Research and industry experience, in the order shown on the site.
 # `body` and `notes` are Markdown. `logo` is a file in assets/img/logos/.
 # `wide: true` marks a wordmark (wider than tall) so it is sized to fit.
-# `inset: true` gives a round seal a little room inside its tile.
+# `inset: true` marks a round seal, drawn a little larger inside its tile.
+# `fill: true` marks a logo that is itself a full square and fills the tile.
 
 - org: Runa Labs
   url: https://www.joinruna.com
   logo: runa.png
+  fill: true
   role: Co-Founder & CTO
   start: Dec 2025
   end: Present
@@ -39,7 +41,7 @@
       Published at **ICAART 2026**:
       ["A Cognitively Plausible Neural-Symbolic Model for Syntactic Disambiguation in Minimalist Grammar."](https://doi.org/10.5220/0014481700004052)
     - >-
-      To appear in Springer **Lecture Notes in Artificial Intelligence** (Dec 2026): "Processing Structural
+      To appear in Springer **Lecture Notes in Artificial Intelligence**: "Processing Structural
       Ambiguity in Minimalist Grammar," with Hilton Alers-Valentín and Sandiway Fong.
     - >-
       Presentations:
@@ -93,6 +95,7 @@
 
 - org: MIT Lincoln Laboratory
   logo: mitll.png
+  fill: true
   role: Research Co-op
   team: AI Technology and Systems Group
   start: May 2022

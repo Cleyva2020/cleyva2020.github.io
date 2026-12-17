@@ -20,12 +20,13 @@
         {%- unless forloop.first -%}
           {%- if forloop.length > 2 -%},{%- endif %} {% if forloop.last -%}and {% endif -%}
         {%- endunless -%}
+        {%- comment -%} A name never breaks across two lines. {%- endcomment -%}
         {%- if site.scholar.last_name contains author.last -%}
-          <b class="me">{{ author.first }} {{ author.last }}</b>
+          <b class="me nb">{{ author.first }} {{ author.last }}</b>
         {%- elsif url -%}
-          <a href="{{ url }}">{{ author.first }} {{ author.last }}</a>
+          <a class="nb" href="{{ url }}">{{ author.first }} {{ author.last }}</a>
         {%- else -%}
-          {{ author.first }} {{ author.last }}
+          <span class="nb">{{ author.first }} {{ author.last }}</span>
         {%- endif -%}
       {%- endfor -%}
     </p>
@@ -53,21 +54,24 @@
     {%- endfor -%}
 
     <div class="pub-links">
+      {%- if entry.pdf -%}
+        <a class="chip" href="{{ '/assets/pdf/' | append: entry.pdf | relative_url }}">{% include icon.html name="doc" %}{{ entry.pdf_label | default: 'PDF' }}</a>
+      {%- endif -%}
       {%- if entry.doi -%}
-        <a href="https://doi.org/{{ entry.doi }}">DOI</a>
+        <a class="chip" href="https://doi.org/{{ entry.doi }}">DOI</a>
       {%- endif -%}
       {%- if entry.arxiv -%}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
+        <a class="chip" href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>
       {%- endif -%}
       {%- if entry.video -%}
-        <a href="{{ entry.video }}">Video</a>
+        <a class="chip" href="{{ entry.video }}">{% include icon.html name="play" %}Video</a>
       {%- endif -%}
       {%- if cited > 0 -%}
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Cited by {{ cited }}</a>
+        <a class="chip" href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}">Cited by {{ cited }}</a>
       {%- endif -%}
       {%- if entry.bibtex_show -%}
         <details class="bibtex">
-          <summary>BibTeX</summary>
+          <summary class="chip">BibTeX</summary>
           <pre><code>{{ entry.bibtex | hideCustomBibtex | strip | xml_escape }}</code></pre>
         </details>
       {%- endif -%}

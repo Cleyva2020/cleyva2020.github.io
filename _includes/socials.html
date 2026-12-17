@@ -1,0 +1,30 @@
+{%- comment -%} Profile links as round icon buttons. The addresses come from _data/socials.yml. {%- endcomment -%}
+{%- assign socials = site.data.socials -%}
+<ul class="icons" aria-label="Profiles">
+  <li>
+    <a class="icon-btn" href="https://www.linkedin.com/in/{{ socials.linkedin_username }}" aria-label="LinkedIn" title="LinkedIn">
+      {%- include icon.html name="linkedin" -%}
+    </a>
+  </li>
+  <li>
+    <a class="icon-btn" href="https://github.com/{{ socials.github_username }}" aria-label="GitHub" title="GitHub">
+      {%- include icon.html name="github" -%}
+    </a>
+  </li>
+  <li>
+    <a class="icon-btn" href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}" aria-label="Google Scholar" title="Google Scholar">
+      {%- include icon.html name="scholar" -%}
+    </a>
+  </li>
+  <li>
+    <a class="icon-btn" href="https://www.researchgate.net/profile/{{ socials.research_gate_profile }}" aria-label="ResearchGate" title="ResearchGate">
+      {%- include icon.html name="researchgate" -%}
+    </a>
+  </li>
+  <li>
+    <a class="icon-btn has-text" href="{{ socials.cv_pdf | relative_url }}" target="_blank" rel="noopener" title="CV (PDF)">
+      CV<span class="sr-only"> (PDF, opens in a new tab)</span>
+      {%- include icon.html name="out" -%}
+    </a>
+  </li>
+</ul>

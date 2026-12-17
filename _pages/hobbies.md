@@ -5,20 +5,26 @@ permalink: /hobbies/
 description: Football and surfing.
 ---
 
-<div class="motto">
-  <blockquote>
-    <p lang="la"><i>Mens sana in corpore sano.</i></p>
-    <footer>Juvenal, <cite>Satires</cite> X</footer>
-  </blockquote>
-  <p>
-    A healthy mind and a healthy body are parallel goals&mdash;similar to understanding intelligence and trying to
-    replicate it, they are best achieved together.
-  </p>
-</div>
+<section class="section split motto" aria-label="Motto">
+  <div class="aside">
+    <blockquote>
+      <p lang="la"><i>Mens sana in corpore sano.</i></p>
+      <footer>Juvenal, <cite>Satires</cite> X</footer>
+    </blockquote>
+  </div>
+  <div class="main">
+    <p>
+      A healthy mind and a healthy body are parallel goals&mdash;similar to understanding intelligence and trying to
+      replicate it, they are best achieved together.
+    </p>
+  </div>
+</section>
 
-<section class="section" aria-labelledby="h-football">
-  <h2 class="label" id="h-football">Football</h2>
-  <div class="photos">
+<section class="section split" aria-labelledby="h-football">
+  <div class="aside">
+    <h2 class="h" id="h-football">Football</h2>
+  </div>
+  <div class="main photos">
     <figure class="photo">
       <a href="https://www.instagram.com/p/DKazi1OsfMO/">
         <img
@@ -50,9 +56,11 @@ description: Football and surfing.
   </div>
 </section>
 
-<section class="section" aria-labelledby="h-surfing">
-  <h2 class="label" id="h-surfing">Surfing</h2>
-  <div class="photos">
+<section class="section split" aria-labelledby="h-surfing">
+  <div class="aside">
+    <h2 class="h" id="h-surfing">Surfing</h2>
+  </div>
+  <div class="main photos">
     <figure class="photo">
       <img
         src="{{ '/assets/img/photos/surf-drop-800.webp' | relative_url }}"

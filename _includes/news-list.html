@@ -1,6 +1,7 @@
 {%- comment -%}
-  News, newest first. Pass limit=N to show only the latest N, or items=LIST to
-  show a list that is already chosen and sorted (the News page passes one year).
+  News, newest first. Pass limit=N to show only the latest N, or items=LIST to show a list that is already chosen
+  and sorted (the News page passes one year). Pass embeds=false to leave out the video player of an item that has
+  one (the home page shows that video in its own block).
 {%- endcomment -%}
 {%- if include.items -%}
   {%- assign items = include.items -%}
@@ -11,15 +12,12 @@
 <ul class="rows news">
   {%- for item in items limit: max -%}
     <li class="row">
-      <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">
-        {{- item.date_string | default: nil -}}
-        {%- unless item.date_string -%}{{ item.date | date: '%b %-d, %Y' }}{%- endunless -%}
-      </time>
+      <time class="when" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %-d, %Y' }}</time>
       <div class="what">
         {{ item.content }}
-        {%- if item.embed -%}
-          <details class="video">
-            <summary>Watch the talk</summary>
+        {%- if item.embed and include.embeds != false -%}
+          <details>
+            <summary class="chip">{% include icon.html name="play" %}Watch the talk</summary>
             <div class="video-frame">
               <iframe
                 src="{{ item.embed }}"

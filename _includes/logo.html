@@ -1,0 +1,13 @@
+{%- comment -%}
+  An organisation's logo in a small tile. Pass job=ENTRY from _data/experience.yml and, for the larger tile, size="lg".
+{%- endcomment -%}
+{%- assign j = include.job -%}
+<span class="logo{% if j.wide %} is-wide{% endif %}{% if j.inset %} is-seal{% endif %}{% if j.fill %} is-full{% endif %}{% if include.size == 'lg' %} is-lg{% endif %}">
+  <img
+    src="{{ '/assets/img/logos/' | append: j.logo | relative_url }}"
+    alt=""
+    width="{% if j.wide %}288{% else %}144{% endif %}"
+    height="{% if j.wide %}98{% else %}144{% endif %}"
+    loading="lazy"
+  >
+</span>

@@ -1,18 +1,19 @@
-{%- comment -%} Fig. 2: the advising lineage behind the fun fact. Advisors sit above their students. {%- endcomment -%}
-<figure class="fig lineage">
-  <div class="tree" role="img" aria-label="Advising lineage: Noam Chomsky advised John McCarthy and Barbara Partee, who advised Hilton Alers, who advised Carlos Leyva.">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <line x1="50" y1="9" x2="22" y2="37" />
-      <line x1="50" y1="9" x2="78" y2="37" />
-      <line x1="22" y1="37" x2="50" y2="65" />
-      <line x1="78" y1="37" x2="50" y2="65" />
-      <line class="pp" x1="50" y1="65" x2="50" y2="91" />
-    </svg>
-    <span class="node" style="--x: 50; --y: 9">N. Chomsky</span>
-    <span class="node" style="--x: 22; --y: 37">J. McCarthy</span>
-    <span class="node" style="--x: 78; --y: 37">Barbara Partee</span>
-    <span class="node" style="--x: 50; --y: 65">H. Alers</span>
-    <span class="node pp" style="--x: 50; --y: 91">C. Leyva</span>
-  </div>
-  <figcaption class="fig-cap"><b>Fig. 2</b> {{ page.fun_fact }}</figcaption>
-</figure>
+{%- comment -%} The advising lineage behind the fun fact. Advisors sit above their students. {%- endcomment -%}
+<div
+  class="lineage"
+  role="img"
+  aria-label="Advising lineage: Noam Chomsky advised John McCarthy and Barbara Partee, who advised Hilton Alers, who advised Carlos Leyva."
+>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <line x1="50" y1="9" x2="21" y2="37" />
+    <line x1="50" y1="9" x2="79" y2="37" />
+    <line x1="21" y1="37" x2="50" y2="65" />
+    <line x1="79" y1="37" x2="50" y2="65" />
+    <line x1="50" y1="65" x2="50" y2="91" />
+  </svg>
+  <span class="who" style="--x: 50; --y: 9" aria-hidden="true">N. Chomsky</span>
+  <span class="who" style="--x: 21; --y: 37" aria-hidden="true">J. McCarthy</span>
+  <span class="who" style="--x: 79; --y: 37" aria-hidden="true">Barbara Partee</span>
+  <span class="who" style="--x: 50; --y: 65" aria-hidden="true">H. Alers</span>
+  <span class="who is-me" style="--x: 50; --y: 91" aria-hidden="true">C. Leyva</span>
+</div>
