@@ -2,7 +2,8 @@
   The picture beside one paper of the publications list (`include.key`), if _data/visuals.yml has one: a drawing from
   _includes/visuals/, and what it shows in words for someone who cannot see it.
 {%- endcomment -%}
-{%- assign v = site.data.visuals[include.key] -%}
+{%- assign v = nil -%}
+{%- if site.pub_pictures -%}{%- assign v = site.data.visuals[include.key] -%}{%- endif -%}
 {%- if v -%}
   <figure class="pub-fig" role="img" aria-label="{{ v.alt | strip | escape }}">
     {%- assign file = 'visuals/' | append: v.draw | append: '.html' -%}

@@ -8,6 +8,9 @@ url: https://cleyva2020.github.io
 baseurl: ""
 lang: en
 
+# The pictures beside the papers (_data/visuals.yml). Off while they are being worked on.
+pub_pictures: false
+
 # Navigation, in order. `external: true` opens a file instead of a page.
 nav:
   - title: Publications

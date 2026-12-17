@@ -127,7 +127,8 @@ is only a button with a name, which the script keeps under its figure.
 
 Three papers have a picture at the edge of the column: `_data/visuals.yml` says which, and
 `_includes/pub-visual.html` puts it there. A picture is part of the page, not an image laid on it: ink on the page
-with nothing round it, and it moves. The presentations have none yet.
+with nothing round it, and it moves. The presentations have none yet. They are switched off for now:
+`pub_pictures` in `_config.yml` turns them on.
 
 - A drawing is an include in `_includes/visuals/`: an SVG 160 units wide (`trees`, `ranker`) or words set like the
   language on the rest of the site (`attack`). Each part carries its moment in seconds (`--t`, and `--s` for how

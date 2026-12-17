@@ -2,7 +2,8 @@
 ---
 {%- comment -%} One entry of _bibliography/papers.bib, rendered by jekyll-scholar. {%- endcomment -%}
 {%- assign proceedings = 'inproceedings,incollection,conference' | split: ',' -%}
-{%- assign visual = site.data.visuals[entry.key] -%}
+{%- assign visual = nil -%}
+{%- if site.pub_pictures -%}{%- assign visual = site.data.visuals[entry.key] -%}{%- endif -%}
 <article class="pub{% if visual %} has-fig{% endif %}" id="{{ entry.key }}">
   <p class="pub-tag">
     {%- if entry.abbr -%}<span class="pub-venue">{{ entry.abbr }}</span>{%- endif -%}
