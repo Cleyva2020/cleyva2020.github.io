@@ -1,0 +1,27 @@
+# The picture beside an entry of the publications list, by the entry's key in _bibliography/papers.bib.
+#   draw: an include in _includes/visuals/ (a drawing made for the site, in its own ink).
+#   img:  a file in assets/img/pubs/ (a figure taken from the paper, the slides or the poster).
+#   alt:  what the picture shows, for someone who cannot see it.
+
+alersvalentin2026processing:
+  draw: trees
+  alt: >-
+    Two syntax trees for the same sentence. In one the phrase with binoculars attaches high, to the verb phrase;
+    in the other it attaches low, to the noun phrase.
+
+alperin2025masks:
+  draw: rates
+  alt: >-
+    Two bars. The highest attack success rate reported is 92% for obfuscation attacks and 78% for impersonation
+    attacks.
+
+icaart26:
+  draw: ranker
+  alt: >-
+    Two candidate syntax trees for one sentence go into a ranker, which scores them, and one tree comes out chosen.
+
+leyva2026icaart_pres:
+  draw: adverb
+  alt: >-
+    The sentence "The man who fixed the car carefully packed his tools", a bar for each word. The adverb carefully
+    is joined by one arc to fixed, the verb before it, and by another to packed, the verb after it.

@@ -1691,7 +1691,7 @@ html:not(.js) .cast,
 
 .pub {
   display: grid;
-  grid-template-columns: 6.25rem minmax(0, 1fr);
+  grid-template-columns: 6.25rem minmax(0, 1fr) var(--pub-fig, 13rem);
   gap: 0.35rem 1.25rem;
   padding-block: 1.6rem;
   border-top: 1px solid var(--line);
@@ -1764,6 +1764,73 @@ html:not(.js) .cast,
   gap: 0.4rem;
   margin-top: 0.9rem;
 }
+
+/* The picture beside an entry: a drawing in the site's own ink, or a figure from the work itself. All of them sit
+   in the same white tile, so the list keeps one rhythm. */
+.pub-fig {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--white);
+}
+
+.pub-fig img,
+.pub-fig svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pub-fig img {
+  object-fit: cover;
+}
+
+.pub-fig.is-contain img {
+  object-fit: contain;
+  padding: 0.5rem;
+}
+
+.pub-fig svg {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pub-fig svg line,
+.pub-fig svg path,
+.pub-fig svg rect,
+.pub-fig svg circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.pub-fig svg circle {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.pub-fig svg .is-pp {
+  stroke: var(--hot-ink);
+}
+
+.pub-fig svg circle.is-pp {
+  fill: var(--hot-ink);
+  stroke: none;
+}
+.pub-fig svg .is-solid { fill: var(--ink); stroke: none; }
+.pub-fig svg .is-solid.is-pp { fill: var(--hot-ink); }
+.pub-fig svg .is-quiet { fill: var(--line-2); stroke: none; }
+.pub-fig svg .is-soft { fill: var(--wash); stroke: none; }
+.pub-fig svg text { fill: var(--ink); stroke: none; font-family: var(--sans); font-weight: 600; }
+.pub-fig svg text.is-note { fill: var(--ink-3); font-weight: 500; }
 
 .bibtex summary {
   list-style: none;
@@ -2350,14 +2417,26 @@ html:not(.js) .rule-key {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* On a phone the picture is a small tile beside the title. */
   .pub {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 6.75rem;
   }
 
   .pub-tag {
+    grid-column: 1 / -1;
     flex-direction: row;
     gap: 0.5rem;
     margin: 0;
+  }
+
+  .pub-fig {
+    grid-column: 2;
+    grid-row: 2;
+    border-radius: 0.625rem;
+  }
+
+  .pub:not(:has(.pub-fig)) .pub-body {
+    grid-column: 1 / -1;
   }
 
   .job-media {
