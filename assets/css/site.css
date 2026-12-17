@@ -1011,23 +1011,38 @@ html:not(.js) .cast,
   background: var(--wash);
 }
 
+/* The introduction starts level with the head of the portrait, and where he studied ends level with its foot. */
+.about .main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+}
+
 .edu {
-  margin-top: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem clamp(2rem, 6vw, 5rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
   color: var(--ink-3);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
+.edu p {
+  margin: 0;
+}
+
 .edu span {
   display: block;
-  text-wrap: balance;
 }
 
 .bio {
-  max-width: 46rem;
   font-size: clamp(1.25rem, 1.02rem + 1vw, 1.75rem);
   line-height: 1.36;
   letter-spacing: -0.022em;
+  text-wrap: pretty;
 }
 
 .bio p {
@@ -1379,18 +1394,153 @@ html:not(.js) .cast,
 
 .repo-about {
   display: block;
+  max-width: 46rem;
   font-family: var(--serif);
-  font-size: clamp(1.4375rem, 1.15rem + 1.2vw, 2.125rem);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
   font-weight: 450;
-  line-height: 1.18;
+  line-height: 1.2;
   letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* Under the question: what was found, and beside it the numbers that say so. */
+.repo-body {
+  display: grid;
+  gap: 1.25rem var(--gap);
+  margin-top: 1.1rem;
+}
+
+.repo-found {
+  display: block;
+  max-width: 30rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (min-width: 52rem) {
+  .repo-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* A small chart: a caption, then rows of a name, a mark and its number. One ink: a mark is told from its
+   neighbour by the name on its row, not by a colour. */
+.fig {
+  display: block;
+  margin: 0.15rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+
+.fig figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.7rem;
+  color: var(--ink-3);
+}
+
+.fig-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fig-key .fig-dot {
+  position: static;
+  margin: 0;
+}
+
+.fig-rows {
+  display: grid;
+  grid-template-columns: max-content minmax(3rem, 11rem) max-content;
+  justify-content: start;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+}
+
+.fig-val {
+  color: var(--ink);
+}
+
+.fig-track {
+  position: relative;
+  display: block;
+  height: 0.5rem;
+}
+
+/* A line from nothing to the most there could be, for the dots to sit on. */
+.fig-track.is-line {
+  margin-inline: 0.3rem;
+  background: linear-gradient(var(--line), var(--line)) 0 50% / 100% 1px no-repeat;
+}
+
+.fig-bar,
+.fig-link,
+.fig-zero,
+.fig-dot {
+  position: absolute;
+  display: block;
+}
+
+.fig-bar {
+  inset-block: 0;
+  left: var(--from, 0%);
+  width: var(--w);
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+}
+
+.fig-bar.is-neg {
+  border-radius: 3px 0 0 3px;
+}
+
+.fig-zero {
+  inset-block: -0.3rem;
+  left: var(--at);
+  width: 1px;
+  background: var(--line-2);
+}
+
+.fig-link {
+  top: 50%;
+  left: var(--from);
+  width: var(--w);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--ink);
+}
+
+.fig-dot {
+  top: 50%;
+  left: var(--at);
+  box-sizing: border-box;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin: -0.3125rem 0 0 -0.3125rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+
+.fig-dot.is-open {
+  background: var(--paper);
+}
+
+.fig-key .fig-dot {
+  box-shadow: none;
 }
 
 .repo-meta {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.2rem;
   color: var(--ink-3);
   font-size: 0.875rem;
   line-height: 1.3;
@@ -1615,6 +1765,150 @@ html:not(.js) .cast,
   margin-top: 0.9rem;
 }
 
+/* The picture beside a paper is part of the page: a drawing in the page's own ink with nothing round it, at the
+   edge of the column. Branches are lines, heads are dots, wires are paler, and the accent is on the one thing the
+   paper is about. A drawing is 160 units wide (_includes/visuals/); the script plays it (see Motion). */
+.pub.has-fig {
+  grid-template-columns: 6.25rem minmax(0, 1fr) var(--pub-fig, 13rem);
+}
+
+.pub-fig {
+  --wire: #a39f96; /* a wire: the colour of a branch on the home page */
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  margin: 0.4rem 0 0;
+}
+
+.pub-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pub-fig .dot {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.pub-fig .cell {
+  fill: var(--paper);
+}
+
+.pub-fig .is-quiet {
+  stroke: var(--wire);
+}
+
+.pub-fig path.is-hot {
+  stroke: var(--hot-ink);
+  stroke-width: 1.35;
+}
+
+.pub-fig .dot.is-hot {
+  fill: var(--hot-ink);
+}
+
+/* A part that is drawn along its length has a length of one (pathLength in the markup). */
+.pub-fig .a-draw {
+  stroke-dasharray: 1;
+}
+
+.pub-fig .a-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* "Masks and Mimicry" has an attack in words: a sentence, the style it is rewritten in, and the sentence afterwards
+   in the accent, set like the language on the rest of the site. */
+.attack {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--ink-3);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.attack p,
+.attack ul {
+  margin: 0;
+}
+
+.attack-text {
+  color: var(--ink-2);
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.attack-text.is-hot {
+  color: var(--hot-ink);
+}
+
+/* The style, on a line that runs from the one sentence down to the other. */
+.attack-style {
+  position: relative;
+  margin-left: 0.2rem;
+  padding: 0.05rem 0 0.3rem 0.85rem;
+  list-style: none;
+}
+
+.attack-style::before,
+.attack-style::after {
+  content: "";
+  position: absolute;
+}
+
+.attack-style::before {
+  inset-block: 0;
+  left: 0;
+  width: 1px;
+  background: var(--wire);
+  transform-origin: 50% 0;
+}
+
+.attack-style::after {
+  bottom: 0.05rem;
+  left: -0.1875rem;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border: solid var(--wire);
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.attack-says {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.attack-rate {
+  color: var(--ink-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.attack-rate b {
+  margin-left: 0.2rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
 .bibtex summary {
   list-style: none;
 }
@@ -1813,7 +2107,8 @@ html:not(.js) .cast,
   border-radius: 0.875rem;
 }
 
-/* Hobbies */
+/* Hobbies: the title and the motto, then the photographs, two to a pastime. On a wide screen the page is one
+   screen: the words on the left and the photographs on the right, as tall as the window leaves room for. */
 .motto blockquote {
   margin: 0;
 }
@@ -1832,12 +2127,61 @@ html:not(.js) .cast,
   font-size: 0.9375rem;
 }
 
-.motto .main p {
-  margin: 0;
+.motto > p {
+  margin: 1.5rem 0 0;
   max-width: 36rem;
   color: var(--ink-2);
   font-size: 1.125rem;
   line-height: 1.55;
+}
+
+.pastimes {
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.pastime + .pastime {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+.pastime > .h {
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 68rem) {
+  .wrap:has(> .hobbies) {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: var(--gap);
+  }
+
+  .wrap:has(> .hobbies) > .page-head {
+    grid-area: 1 / 1 / auto / span 4;
+    padding-block: 3rem 2rem;
+  }
+
+  .hobbies {
+    display: contents;
+  }
+
+  .motto {
+    grid-area: 2 / 1 / auto / span 4;
+    padding-right: clamp(1rem, 3.2vw, 3.5rem);
+  }
+
+  .pastimes {
+    grid-area: 1 / 5 / span 2 / -1;
+    margin-top: 0;
+    padding-block: 3rem 2rem;
+  }
+
+  /* Two rows of photographs, their names and their captions, under the header: what is left of the window's
+     height is shared between the two rows. */
+  .pastimes .photo img {
+    height: clamp(8rem, (100svh - 21.5rem) / 2, 19rem);
+    aspect-ratio: auto;
+  }
 }
 
 .photos {
@@ -2090,6 +2434,125 @@ html:not(.js) .rule-key {
   }
 }
 
+/* The pictures beside the papers. Each part of a drawing carries its moment in seconds (--t) and how it arrives:
+   drawn along its length, popped, or faded in. The script sets the state: a picture waits until it comes into
+   view (.is-wait), then it is drawn (.is-play); when its entry is pointed at, the parts marked .re go and come
+   again (.is-again), starting from the moment written on the drawing (--i). */
+@media (prefers-reduced-motion: no-preference) {
+  /* Until the script has said what a picture is to do, it is out of sight (the head of the page marks that
+     scripts run). If the script never comes, the pictures show themselves after four seconds. */
+  .js .pub-fig:not(.is-play, .is-again, .is-still) > * {
+    visibility: hidden;
+  }
+
+  .js .pub-fig:not(.is-wait, .is-play, .is-again, .is-still) > * {
+    animation: pub-show 0s linear 4s forwards;
+  }
+
+  .pub-fig :is(.a-draw, .a-pop, .a-fade),
+  .pub-fig .attack-style {
+    --at: calc((var(--t, 0) - var(--since, 0)) * 1s);
+    --for: calc(var(--s, 0.4) * 1s);
+  }
+
+  .pub-fig.is-play .a-draw {
+    animation: pub-draw var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .a-pop {
+    animation: pub-pop var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .a-fade {
+    animation: pub-fade var(--for) ease var(--at) both;
+  }
+
+  .pub-fig.is-play .attack-style::before {
+    animation: pub-fall var(--for) var(--ease) var(--at) both;
+  }
+
+  .pub-fig.is-play .attack-style::after {
+    animation: pub-fade 0.2s ease calc(var(--at) + var(--for) - 0.1s) both;
+  }
+
+  /* A second showing: what plays again first goes (a quarter of a second), then comes as it did. */
+  .pub-fig.is-again > * {
+    --since: calc(var(--i, 0) - 0.25);
+  }
+
+  .pub-fig.is-again .re.a-draw {
+    animation: pub-out 0.2s ease forwards, pub-draw var(--for) var(--ease) var(--at) forwards;
+  }
+
+  .pub-fig.is-again .re.a-pop {
+    animation: pub-out 0.2s ease forwards, pub-pop var(--for) var(--ease) var(--at) forwards;
+  }
+
+  .pub-fig.is-again .re.a-fade {
+    animation: pub-out 0.2s ease forwards, pub-fade var(--for) ease var(--at) forwards;
+  }
+}
+
+@keyframes pub-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes pub-pop {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pub-fall {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pub-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pub-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pub-show {
+  to {
+    visibility: visible;
+  }
+}
+
 @keyframes lit {
   from {
     color: var(--line-2);
@@ -2150,14 +2613,34 @@ html:not(.js) .rule-key {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pub {
+  /* On a phone an entry is one column, and its picture comes after what the paper is and before its links, as
+     wide as on a desk. The parts of the body are laid out with the picture, so it can stand between them. */
+  .pub,
+  .pub.has-fig {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .pub-body {
+    display: contents;
   }
 
   .pub-tag {
     flex-direction: row;
     gap: 0.5rem;
-    margin: 0;
+    margin: 0 0 0.35rem;
+  }
+
+  .pub-fig {
+    order: 1;
+    grid-column: 1;
+    grid-row: auto;
+    width: min(100%, 14rem);
+    margin: 1rem 0 0.15rem;
+  }
+
+  .pub-links {
+    order: 2;
   }
 
   .job-media {
@@ -2211,6 +2694,10 @@ html:not(.js) .rule-key {
 /* ---------- Print ---------- */
 
 @media print {
+  .pub-fig > * {
+    visibility: visible !important;
+  }
+
   .site-header nav,
   .cast,
   .sig,
