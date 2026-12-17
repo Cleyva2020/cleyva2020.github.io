@@ -10,7 +10,7 @@ layout: default
 <section class="hero" aria-labelledby="name">
   <div class="wrap">
     <div class="masthead">
-      <div class="who" style="--i: 0">
+      <div class="who">
         <h1 class="name" id="name"><span>{{ given }}</span> <span>{{ family }}</span></h1>
         {%- comment -%} The role may break only after a comma. {%- endcomment -%}
         <p class="role">
@@ -20,8 +20,9 @@ layout: default
           {%- endfor -%}
         </p>
       </div>
-      <div class="actions" style="--i: 1">
-        <a class="btn" href="mailto:{{ socials.email }}">{% include icon.html name="mail" %}<span>{{ socials.email }}</span></a>
+      <div class="actions">
+        {%- comment -%} The address is in the button all along; it comes into view when the button is pointed at. {%- endcomment -%}
+        <a class="btn btn-mail" href="mailto:{{ socials.email }}">{% include icon.html name="mail" %}<span class="btn-more">{{ socials.email }}</span></a>
         {% include socials.html %}
       </div>
     </div>
@@ -212,17 +213,3 @@ layout: default
     </div>
   </div>
 </section>
-
-{%- if page.fun_fact -%}
-  <section class="ch" aria-labelledby="h-fact">
-    <div class="wrap split">
-      <div class="aside">
-        <h2 class="h" id="h-fact">Fun fact</h2>
-      </div>
-      <div class="main">
-        {% include figure-lineage.html %}
-        <p class="fact">{{ page.fun_fact }}</p>
-      </div>
-    </div>
-  </section>
-{%- endif -%}

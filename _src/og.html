@@ -3,8 +3,9 @@
   Source of assets/img/og.png, the card shown when a link to the site is
   shared. It is a 1200 x 630 page that bin/build-images.sh photographs with
   Chrome. The drawing is the finished object for (a) of the figure on the home
-  page: the same lines, heads and type as _includes/figure-ambiguity.html, so
-  the two are changed together. The mark is _includes/mark.html.
+  page, between its two brackets: the same lines, heads and type as
+  _includes/figure-ambiguity.html, so the two are changed together. The mark is
+  _includes/mark.html.
 -->
 <html lang="en">
   <head>
@@ -21,11 +22,9 @@
         --paper: #ffffff;
         --ink: #0c0c0e;
         --ink-2: #3f4249;
-        --night: #0c0d10;
-        --night-ink: #f5f4ef;
-        --night-dim: rgb(245 244 239 / 0.64);
-        --night-line: rgb(245 244 239 / 0.3);
-        --hot: #ff5a2a;
+        --ink-3: #6a6e77;
+        --branch: #8c909a; /* a little darker than on the page: the card is seen small */
+        --hot: #d63d0f;
       }
       * {
         box-sizing: border-box;
@@ -81,13 +80,22 @@
         color: var(--ink-2);
       }
       .stage {
+        position: relative;
         display: flex;
         align-items: center;
-        /* The row of heads is already inset by a twentieth of the drawing on each side. */
-        padding: 0 14px;
-        border-radius: 36px;
-        background: var(--night);
-        color: var(--night-ink);
+        padding: 0 34px;
+      }
+      /* The two brackets, as on the page. */
+      .stage::before {
+        content: "";
+        position: absolute;
+        inset: 26px 0;
+        border-inline: 2.5px solid var(--ink);
+        background:
+          linear-gradient(var(--ink), var(--ink)) left top / 18px 2.5px no-repeat,
+          linear-gradient(var(--ink), var(--ink)) left bottom / 18px 2.5px no-repeat,
+          linear-gradient(var(--ink), var(--ink)) right top / 18px 2.5px no-repeat,
+          linear-gradient(var(--ink), var(--ink)) right bottom / 18px 2.5px no-repeat;
       }
       .tree {
         position: relative;
@@ -103,14 +111,14 @@
         overflow: visible;
       }
       .tree line {
-        stroke: var(--night-line);
-        stroke-width: 1.5px;
+        stroke: var(--branch);
+        stroke-width: 1.75px;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke;
       }
       .tree line.is-pp {
         stroke: var(--hot);
-        stroke-width: 2.5px;
+        stroke-width: 3px;
       }
       /* A head, put by its left edge and its middle, set as on the page. */
       .head {
@@ -131,16 +139,14 @@
         position: relative;
         top: 0.3em;
         margin-left: 0.04em;
-        color: var(--night-dim);
+        color: var(--ink-3);
         font-size: 0.68em;
         line-height: 0;
         vertical-align: baseline;
       }
-      .head.is-pp {
-        color: var(--hot);
-      }
+      .head.is-pp,
       .head.is-pp sub {
-        color: color-mix(in srgb, var(--hot) 84%, transparent);
+        color: var(--hot);
       }
     </style>
   </head>

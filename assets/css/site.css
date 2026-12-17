@@ -1,14 +1,17 @@
 /* ==========================================================================
    Carlos A. Leyva-Capote: site styles.
 
-   One light theme. A white page set in one grotesque, with three things kept
-   apart on purpose:
-     - Newsreader is the voice of language and of questions: in italic for the
-       sentence under study and its fragments, as linguists set it, and upright
-       for the question the research turns on and the line each repository asks.
+   One light theme: black ink on a warm off-white page, white for what lies on
+   the page (a band, a logo's tile, a block of code), and one colour besides.
+   The page is set in one grotesque, with three things kept apart on purpose:
+     - Baskervville is the voice of language and of questions: upright for the
+       sentence under study, for the question the research turns on and for
+       the line each repository asks, and in italic for a fragment of the
+       sentence quoted in running text.
      - The warm accent appears only where a structure is being pointed at.
-     - There is one dark surface, the stage of the experiment on the home page
-       (the talk video is dark because it is a film).
+     - The experiment on the home page is set like a figure in a paper: ink on
+       the page with nothing round it. The only dark surface is the talk
+       video, because it is a film.
 
    Order: tokens, base, layout, header, buttons, home (masthead, experiment,
    chapters), sections, research and talk, shared lists, publications, inner
@@ -20,25 +23,22 @@
 :root {
   color-scheme: light;
 
-  --paper: #ffffff;
-  --ink: #0c0c0e;
-  --ink-2: #3f4249; /* running text beside headings */
-  --ink-3: #6a6e77; /* dates, captions */
-  --line: #e3e4e8; /* hairlines and outlines */
-  --line-2: #c4c7ce; /* drawn lines on white */
-  --wash: #f4f4f6;
+  --paper: #f6f4ef; /* the page: a warm off-white */
+  --white: #ffffff; /* what lies on the page */
+  --ink: #15130f;
+  --ink-2: #45423b; /* running text beside headings */
+  --ink-3: #68655e; /* dates, captions */
+  --line: #e3e0d9; /* hairlines and outlines */
+  --line-2: #c6c2b9; /* drawn lines */
+  --wash: #ebe8e1; /* behind a picture that has not arrived */
 
-  --night: #0c0d10; /* the dark surface */
-  --night-ink: #f5f4ef;
-  --night-dim: rgb(245 244 239 / 0.64);
-  --night-line: rgb(245 244 239 / 0.3);
-  --night-rule: rgb(245 244 239 / 0.14);
+  --night: #100f0d; /* behind a film */
+  --night-ink: #f6f4ef;
 
-  --hot: #ff5a2a; /* accent on the dark surface */
-  --hot-ink: #d63d0f; /* the same accent, dark enough for text on white */
+  --hot-ink: #c9380d; /* the accent, dark enough for text and thin lines on the page and on white */
 
   --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Baskervville", Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   --wrap: clamp(76rem, 70vw + 13rem, 88rem); /* the column: 76rem up to a 1440px window, wider on a larger one */
@@ -270,8 +270,7 @@ strong {
 }
 
 .nav .nav-file {
-  gap: 0.3rem;
-  padding: 0 0.7rem 0 1rem;
+  padding: 0 1rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--ink);
@@ -286,11 +285,6 @@ strong {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
-}
-
-.nav .nav-file .icon {
-  width: 1rem;
-  height: 1rem;
 }
 
 /* ---------- Buttons ---------- */
@@ -324,6 +318,35 @@ strong {
   transform: scale(0.98);
 }
 
+/* The button that writes to me: only the envelope, as round as the profile buttons beside it. The address is
+   inside it all along and comes into view when the button is pointed at or in focus; the button grows to the
+   left, so nothing beside it moves. */
+.btn-mail {
+  gap: 0;
+  padding: 0;
+}
+
+.btn-mail .icon {
+  margin-inline: 0.75rem;
+}
+
+.btn-mail .btn-more {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.5s var(--ease),
+    padding 0.5s var(--ease),
+    opacity 0.3s;
+}
+
+.btn-mail:hover .btn-more,
+.btn-mail:focus-visible .btn-more {
+  max-width: 16em;
+  padding-right: 1.15rem;
+  opacity: 1;
+}
+
 .icons {
   display: flex;
   flex-wrap: wrap;
@@ -355,7 +378,7 @@ strong {
 
 .icon-btn.has-text {
   width: auto;
-  padding: 0 0.8rem 0 1.05rem;
+  padding: 0 1rem;
 }
 
 .icon-btn:hover {
@@ -435,8 +458,11 @@ strong {
 
 /* ---------- Home: masthead ---------- */
 
+/* The two people of the experiment walk on from beyond the edges of the window, which is where they are cut
+   off. */
 .hero {
   padding-block: clamp(0.5rem, 1.6vw, 1.25rem) clamp(3.5rem, 8vw, 6.5rem);
+  overflow-x: clip;
 }
 
 .masthead {
@@ -493,24 +519,29 @@ strong {
 
 /* ---------- Home: the experiment ----------
 
-   One dark stage. On the left the sentence, whose words come down as heads and are merged, two at a time, into
-   the object of the chosen reading; on the right the question and the two pictures that answer it. The stage
-   has two states, set by the script on [data-state]: "ask" (the sentence and the pictures) and "tree" (the
-   derivation of the chosen reading). */
+   A figure, set as in a paper: ink on the page and nothing round it. In the middle the sentence, which is typed
+   in, and then the object built from it. The man and the detective come on from either side and stay there,
+   each with his name under him. Under the figure are the question and what the object on show says. The stage
+   has two states, set by the script on [data-state]: "ask" (the sentence) and "tree" (the derivation of the
+   chosen reading).
+
+   Up to 72rem the two people have a strip of their own under the figure. From there on they stand beside it,
+   on the floor the workspace rests on: the scene lies over the stage, and the script sets how far down. */
 
 .fig {
   margin: 0;
 }
 
 .stage {
-  --card: #17191e;
+  --fig-ink: var(--ink);
+  --fig-dim: var(--ink-3);
+  --fig-line: #a39f96; /* a branch */
+  --field: 44.5rem; /* how wide the figure may be */
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2rem);
-  padding: clamp(1.25rem, 3.2vw, 2.75rem);
-  border-radius: clamp(1.25rem, 2.4vw, 1.75rem);
-  background: var(--night);
-  color: var(--night-ink);
+  justify-items: center;
+  color: var(--fig-ink);
 }
 
 /* Nothing is shown until the script has put the words where the sentence is. */
@@ -520,8 +551,8 @@ strong {
 
 .field {
   position: relative;
-  display: grid;
-  align-content: center;
+  width: 100%;
+  max-width: var(--field);
   min-width: 0;
   container-type: inline-size;
 }
@@ -529,7 +560,6 @@ strong {
 .tree {
   position: relative;
   width: 100%;
-  margin-inline: auto;
   aspect-ratio: 100 / 68;
   container-type: inline-size;
 }
@@ -544,7 +574,7 @@ strong {
 
 .tree line {
   fill: none;
-  stroke: var(--night-line);
+  stroke: var(--fig-line);
   stroke-width: 1.25px;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -552,7 +582,7 @@ strong {
 
 /* The accent marks the phrase the two readings disagree about: its two branches and the one that attaches it. */
 .tree line.is-pp {
-  stroke: var(--hot);
+  stroke: var(--hot-ink);
   stroke-width: 2px;
 }
 
@@ -576,23 +606,28 @@ strong {
   transform: none;
 }
 
-/* The same cut of the typeface is used at both sizes (no optical sizing), so a word keeps its proportions
-   when it shrinks from the sentence to a head. */
+/* The sentence is set upright, as a numbered example is in a paper. One weight serves both sizes, so a word
+   keeps its proportions when it shrinks from the sentence to a head. */
 .head,
 .word,
 .sentence {
   font-family: var(--serif);
-  font-style: italic;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 40;
+  font-weight: 470;
   letter-spacing: -0.012em;
+  font-kerning: normal;
+  font-variant-ligatures: none;
 }
 
 .head,
 .word {
   /* Follows the drawing all the way down. At this size the seven heads of the wider workspace fit in one
      row; if they do not (another typeface), the script sets --fit. */
-  font-size: calc(min(3.85cqw, 2rem) * var(--fit, 1));
+  font-size: calc(min(3.3cqw, 1.75rem) * var(--fit, 1));
+}
+
+/* One letter of a word, taken out of it to be moved by itself: one the detective leans on. */
+.lt {
+  display: inline-block;
 }
 
 /* What a head selects or carries. */
@@ -600,19 +635,16 @@ strong {
   position: relative;
   top: 0.3em;
   margin-left: 0.04em;
-  color: var(--night-dim);
+  color: var(--fig-dim);
   font-size: 0.68em;
+  font-style: italic;
   line-height: 0;
   vertical-align: baseline;
 }
 
-.head.is-pp {
-  color: var(--hot);
-}
-
+.head.is-pp,
 .head.is-pp sub {
-  color: var(--hot);
-  color: color-mix(in srgb, var(--hot) 84%, transparent);
+  color: var(--hot-ink);
 }
 
 /* The words of the sentence that are not heads are only there while it is a sentence. */
@@ -620,17 +652,19 @@ strong {
   display: none;
 }
 
-/* Which workspace of the derivation is on show. */
-.ws {
+/* The caret that types: a thin line as tall as a line of what it types. The script moves it. */
+.caret {
   position: absolute;
   top: 0;
-  right: 0;
-  color: var(--night-dim);
-  font-size: clamp(0.6875rem, 1.75cqw, 0.8125rem);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
+  left: 0;
+  width: 0.09375rem;
+  background: var(--fig-ink);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tree:not(.is-live) .caret {
+  display: none;
 }
 
 /* The sentence as first shown. Hidden: it only tells the script where each word begins. */
@@ -640,177 +674,179 @@ strong {
   left: 0;
   right: 0;
   margin: 0;
-  /* The longest line, "with binoculars.", is 6.04 em wide. */
-  font-size: clamp(1.75rem, 15.6cqw, 7rem);
-  line-height: 1.02;
+  /* The longest line, "with binoculars.", is 6.9 em wide. */
+  font-size: clamp(1.75rem, 13.2cqw, 6rem);
+  line-height: 1.06;
   translate: 0 -50%;
   visibility: hidden;
   pointer-events: none;
 }
 
-/* One phrase to a line. */
+/* One phrase to a line, each in the middle. */
 .sentence > span {
   display: block;
   width: max-content;
+  margin-inline: auto;
 }
 
 /* While it is a sentence it is all one colour. */
 .stage[data-state="ask"] .head {
-  color: var(--night-ink);
+  color: var(--fig-ink);
 }
 
-/* The question and its two pictures. */
-.panel {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.9rem, 2.2vw, 1.25rem);
-  min-width: 0;
+/* Whoever is under the pointer shows what the binoculars would group: the phrase, and the words it would go
+   with. */
+.stage[data-state="ask"][data-hint] :is([data-h="with"], [data-h="binoculars"]),
+.stage[data-state="ask"][data-hint="a"] [data-w="saw"],
+.stage[data-state="ask"][data-hint="b"] :is([data-w="the2"], [data-h="man"]) {
+  color: var(--hot-ink);
 }
 
-.ask-q {
-  margin: 0;
-  font-size: clamp(1.125rem, 0.95rem + 0.85vw, 1.5rem);
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+/* The two people. The script draws them in the picture and keeps each one's button on his figure. */
+.cast {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(0.25rem, 1.5vw, 0.75rem);
+  padding-bottom: 2.125rem; /* the names */
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  /* Where the pictures sit under the sentence, they stop growing with the screen. */
-  max-width: 30rem;
-}
-
-.card {
-  appearance: none;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 1rem;
-  background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--night-rule);
-  color: var(--night-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background 0.25s,
-    box-shadow 0.25s,
-    opacity 0.4s,
-    transform 0.4s var(--ease);
-}
-
-.card:hover {
-  --card: #1d2026;
-  box-shadow: inset 0 0 0 1px var(--night-line);
-  transform: translateY(-2px);
-}
-
-.card:active {
-  transform: translateY(0) scale(0.985);
-}
-
-.card:focus-visible {
-  outline-color: var(--hot);
-  border-radius: 1rem;
-}
-
-.card[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 1.5px var(--hot);
-}
-
-.cards[data-on] .card[aria-pressed="false"]:not(:hover) {
-  opacity: 0.6;
-}
-
+/* As wide as its place and a fixed height: the script gives a wider one more ground. The two walk on from
+   beyond it, so nothing is cut off here. */
 .scene {
   width: 100%;
-  height: auto;
-  padding: 0.5rem 0.25rem 0;
+  height: clamp(7.25rem, 5.4rem + 7.9vw, 12rem);
+  overflow: visible;
+  pointer-events: none;
 }
 
 .scene-ink {
   fill: currentColor;
 }
 
-.scene-limb {
+.scene-hot {
+  fill: var(--hot-ink);
+}
+
+/* The legs of the bird. */
+.scene-leg {
   fill: none;
   stroke: currentColor;
-  stroke-width: 4.2;
+  stroke-width: 0.7;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-/* A line cut out of a figure: the belt, the strap. */
-.scene-cut {
-  fill: none;
-  stroke: var(--card);
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  transition: stroke 0.25s;
-}
-
-.scene-hot {
-  fill: var(--hot);
-}
-
-.scene-ground {
-  stroke: var(--night-rule);
-  stroke-width: 1px;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Dots, counted in screen pixels at any size. */
-.scene-sight {
-  stroke: var(--night-dim);
-  stroke-width: 1.5px;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 4.4;
-  vector-effect: non-scaling-stroke;
-}
-
-.card-label {
+/* A person is a button with no box: as tall as the scene, with the name at its foot. */
+.actor {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.9rem 0.85rem;
-  color: var(--night-dim);
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 4.75rem;
+  margin: 0;
+  padding: 0 0.375rem;
+  border: 0;
+  background: none;
+  color: var(--fig-dim);
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Not there until the one it names has come on; the keyboard can reach it before. */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.actor.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The detective leans over the end of the sentence, farther than his button is wide: the script says how
+   far, and the button reaches that far too. */
+.actor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: var(--reach, 0);
+}
+
+/* A name is set the way a link is: underlined faintly, darker when pointed at. The one that was chosen keeps
+   the accent under it. */
+.actor-label {
+  padding: 0.3rem 0.125rem;
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.2;
-  transition: color 0.25s;
-}
-
-.card-label::before {
-  content: "";
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1.5px var(--night-line);
+  white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
   transition:
-    background 0.25s,
-    box-shadow 0.25s;
+    color 0.25s,
+    text-decoration-color 0.25s;
 }
 
-.card:hover .card-label,
-.card[aria-pressed="true"] .card-label {
-  color: var(--night-ink);
+.actor:hover .actor-label,
+.actor:focus-visible .actor-label {
+  color: var(--fig-ink);
+  text-decoration-color: currentColor;
 }
 
-.card[aria-pressed="true"] .card-label::before {
-  background: var(--hot);
-  box-shadow: none;
+.actor[aria-pressed="true"] .actor-label {
+  color: var(--fig-ink);
+  text-decoration-color: var(--hot-ink);
+  text-decoration-thickness: 1.5px;
+}
+
+/* The ring goes round the name, not round the whole figure. */
+.actor:focus-visible {
+  outline: none;
+}
+
+.actor:focus-visible .actor-label {
+  outline: 2px solid var(--hot-ink);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* The question, typed in once the man is there, and under it what the object on show says. */
+.ask {
+  width: 100%;
+  text-align: center;
+}
+
+.ask-q {
+  position: relative;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.3125rem, 1.05rem + 1.1vw, 1.75rem);
+  font-weight: 470;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+/* Its own box, so that the script can show as much of it as has been typed. */
+.ask-q [data-ask] {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ask-q .caret {
+  top: 50%;
+  height: 1.1em;
+  margin-top: -0.55em;
 }
 
 .ask-a {
-  margin: 0;
+  margin: 0.45rem 0 0;
   min-height: 2.8em;
-  color: var(--night-dim);
+  color: var(--fig-dim);
   font-size: 0.875rem;
   line-height: 1.4;
 }
@@ -820,6 +856,7 @@ strong {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: center;
   gap: 0.1rem 0.5em;
 }
 
@@ -831,19 +868,20 @@ strong {
 .ask-a i {
   font-family: var(--serif);
   font-size: 1.14em;
-  color: var(--night-ink);
+  color: var(--fig-ink);
 }
 
 .ask-a b {
-  color: var(--hot);
+  color: var(--hot-ink);
   font-weight: 600;
 }
 
 .fig-cap {
-  margin-top: 0.85rem;
+  margin-top: 0.35rem;
   color: var(--ink-3);
   font-size: 0.8125rem;
   line-height: 1.45;
+  text-align: center;
 }
 
 /* What the tree says, and where it comes from, wait until there is a tree. */
@@ -853,61 +891,57 @@ strong {
 }
 
 .js .stage:not(.is-ready) .head,
-.js .stage:not(.is-ready) .word,
-.js .stage:not(.is-ready) .panel {
+.js .stage:not(.is-ready) .word {
   opacity: 0;
 }
 
-/* Without JavaScript, or without the derivations, the figure is the finished object for (a), with no pictures
-   to choose from. */
+/* Without JavaScript, or without the derivations, the figure is the finished object for (a), with nobody to
+   choose between. */
 html:not(.js) .ask-q,
-html:not(.js) .cards,
+html:not(.js) .cast,
 .stage.is-still .ask-q,
-.stage.is-still .cards {
+.stage.is-still .cast {
   display: none;
 }
 
-@media (min-width: 62rem) {
+@media (min-width: 72rem) {
+  /* On a short window the figure gives way, so the whole stage stays on the first screen. */
   .stage {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 0;
+    --field: min(44.5rem, max(22rem, (100svh - 26rem) * 1.6667));
   }
 
-  .field {
-    padding-right: clamp(1.5rem, 2.8vw, 2.75rem);
+  /* Beside the two people the figure is lower, and the sentence stands where they stand: its last line on the
+     floor the workspace rests on (the script puts the floor 0.65 of a head's size above the foot of the
+     figure, and seats the line on it to the pixel). */
+  .js .tree {
+    aspect-ratio: 100 / 60;
   }
 
-  /* On a short window the tree gives way, so the whole stage stays on the first screen. */
-  .tree {
-    max-width: max(22rem, (100svh - 22.5rem) * 1.4706);
+  .sentence {
+    top: auto;
+    bottom: calc(0.65 * min(3.3cqw, 1.75rem) * var(--fit, 1) - 0.187em);
+    translate: none;
   }
 
-  .panel {
-    align-self: stretch;
-    justify-content: center;
-    padding-left: clamp(1.5rem, 2.8vw, 2.75rem);
-    border-left: 1px solid var(--night-rule);
+  /* The scene lies over the stage, from one side of the column to the other; the script sets `top`. Only the
+     two people in it can be pointed at. */
+  .cast {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    margin: 0;
+    padding-bottom: 4.5rem;
+    pointer-events: none;
   }
 
-  /* Without JavaScript there is nothing to choose, so the tree takes the stage and its caption sits under it. */
-  html:not(.js) .stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
+  /* The two are nearly half as tall as the figure. */
+  .scene {
+    height: calc(var(--field) * 0.32);
   }
 
-  html:not(.js) .field {
-    padding-right: 0;
-  }
-
-  html:not(.js) .tree {
-    max-width: 44rem;
-  }
-
-  html:not(.js) .panel {
-    align-items: center;
-    padding-left: 0;
-    border-left: 0;
+  .ask {
+    margin-top: 2.125rem;
   }
 }
 
@@ -944,11 +978,11 @@ html:not(.js) .cards,
   margin: 0;
 }
 
-/* A chapter on a grey band from edge to edge. Hairlines are a shade darker there. */
+/* A chapter on a white band from edge to edge. */
 .band {
-  --line: #dddee3;
+  --line: #e8e5de;
   padding-top: clamp(3rem, 7.5vw, 6rem);
-  background: var(--wash);
+  background: var(--white);
 }
 
 .band > .wrap:first-child,
@@ -1054,9 +1088,9 @@ html:not(.js) .cards,
   color: var(--ink);
   font-family: var(--serif);
   font-size: clamp(1.75rem, 1rem + 3.1vw, 3.75rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.026em;
+  font-weight: 450;
+  line-height: 1.1;
+  letter-spacing: -0.016em;
   text-wrap: balance;
 }
 
@@ -1346,9 +1380,10 @@ html:not(.js) .cards,
 .repo-about {
   display: block;
   font-family: var(--serif);
-  font-size: clamp(1.375rem, 1.1rem + 1.15vw, 2rem);
-  line-height: 1.16;
-  letter-spacing: -0.018em;
+  font-size: clamp(1.4375rem, 1.15rem + 1.2vw, 2.125rem);
+  font-weight: 450;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
 }
 
 .repo-meta {
@@ -1396,7 +1431,7 @@ html:not(.js) .cards,
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--white);
 }
 
 .logo img {
@@ -1430,11 +1465,34 @@ html:not(.js) .cards,
   border-radius: 0.9375rem;
 }
 
-/* ---------- Home: fun fact ---------- */
+/* ---------- Home: fun fact ----------
+
+   In the footer of the home page, beside the address: the fact in one line, and under it who advised whom. */
+
+.fact {
+  margin: 0;
+}
+
+.fact figcaption {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.fact-text {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.fact .lineage {
+  max-width: 16rem;
+  margin-top: 1.4rem;
+}
 
 .lineage {
   position: relative;
-  max-width: 27rem;
   aspect-ratio: 100 / 64;
   container-type: inline-size;
 }
@@ -1457,11 +1515,11 @@ html:not(.js) .cards,
   left: calc(var(--x) * 1%);
   top: calc(var(--y) * 1%);
   transform: translate(-50%, -50%);
-  padding: 0.5em 0.9em;
+  padding: 0.45em 0.8em;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--paper);
-  font-size: clamp(0.75rem, 3.5cqw, 0.9375rem);
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -1471,12 +1529,6 @@ html:not(.js) .cards,
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
-}
-
-.fact {
-  margin: 1.5rem 0 0;
-  max-width: 34rem;
-  color: var(--ink-2);
 }
 
 /* ---------- Publications ---------- */
@@ -1587,7 +1639,7 @@ html:not(.js) .cards,
   padding: 1rem 1.1rem;
   overflow-x: auto;
   border-radius: 0.875rem;
-  background: var(--wash);
+  background: var(--white);
   color: var(--ink-2);
   font-family: var(--mono);
   font-size: 0.78125rem;
@@ -1849,7 +1901,10 @@ html:not(.js) .cards,
   color: var(--ink-2);
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer ----------
+
+   Two things side by side under a rule, each under its own quiet line: the address to write to, and (on the
+   home page) the fun fact. Then one last line: the pages, whose site it is, and the key to the signature. */
 
 .site-footer {
   margin-top: clamp(1rem, 3vw, 2.5rem);
@@ -1857,8 +1912,8 @@ html:not(.js) .cards,
 
 .closing {
   display: grid;
-  gap: 2.5rem var(--gap);
-  padding-block: clamp(3rem, 7.5vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
+  gap: 3rem var(--gap);
+  padding-block: clamp(3rem, 7.5vw, 6rem) clamp(2.75rem, 6vw, 4.5rem);
   border-top: 1px solid var(--line);
 }
 
@@ -1893,17 +1948,19 @@ html:not(.js) .cards,
   margin-top: 1.75rem;
 }
 
-.closing-links {
+.foot {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.5rem;
+  gap: 0.35rem 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1917,6 +1974,13 @@ html:not(.js) .cards,
 
 .footer-nav a:hover {
   color: var(--ink);
+}
+
+.foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
 }
 
 .colophon {
@@ -1970,14 +2034,14 @@ html:not(.js) .rule-key {
 @media (min-width: 68rem) {
   .closing {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
+    align-items: start;
   }
 
   .closing-mail {
-    grid-column: 1 / span 7;
+    grid-column: 1 / span 8;
   }
 
-  .closing-links {
+  .fact {
     grid-column: 9 / -1;
   }
 }
@@ -1989,37 +2053,14 @@ html:not(.js) .rule-key {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The home page arrives once: the name, then the stage, then the sentence a word at a time, as it would be
-     shown to someone reading it in a study, then the question and its pictures. */
-  .js .masthead > * {
-    animation: rise 0.7s var(--ease) both;
-    animation-delay: calc(var(--i, 0) * 80ms);
+  /* The home page does not arrive: it is there. The one thing that moves by itself is the experiment, which
+     the script runs: the sentence is typed, and then the two people come on. */
+  .stage[data-state="ask"] .head,
+  .stage[data-state="ask"] .word {
+    transition: color 0.22s ease;
   }
 
-  .js .stage {
-    animation: appear 0.7s ease-out both;
-  }
-
-  .stage.is-ready[data-state="ask"] .is-said {
-    animation: word 0.55s var(--ease) both;
-    animation-delay: calc(350ms + var(--k) * 190ms);
-  }
-
-  .stage.is-ready[data-state="ask"] .ask-q {
-    animation: appear 0.6s ease-out both;
-    animation-delay: 2000ms;
-  }
-
-  .stage.is-ready[data-state="ask"] .card {
-    animation: rise 0.7s var(--ease) both;
-    animation-delay: 2200ms;
-  }
-
-  .stage.is-ready[data-state="ask"] .card + .card {
-    animation-delay: 2340ms;
-  }
-
-  /* A picture is chosen: the script brings the words down as heads, and the phrase the readings disagree
+  /* One of the two is chosen: the script brings the words down as heads, and the phrase the readings disagree
      about takes the accent once it has landed. */
   .stage[data-state="tree"] .head {
     transition: color 0.5s ease 0.6s;
@@ -2030,16 +2071,9 @@ html:not(.js) .rule-key {
     transition: opacity 0.7s ease-out;
   }
 
-  /* The line of sight: it drifts in both pictures while the question is open, and runs in the picture under
-     the pointer and in the chosen one. */
-  .stage[data-state="ask"] .scene-sight {
-    animation: look 2.8s linear infinite;
-  }
-
-  .card:hover .scene-sight,
-  .card:focus-visible .scene-sight,
-  .card[aria-pressed="true"] .scene-sight {
-    animation: look 1.1s linear infinite;
+  /* A name comes up once there is room for it under the one who walks on. */
+  .actor {
+    transition: opacity 0.4s ease;
   }
 
   /* The question lights up word by word as it is scrolled into the middle of the window. */
@@ -2053,32 +2087,6 @@ html:not(.js) .rule-key {
       animation-timeline: --question;
       animation-range: cover calc(10% + var(--w) / var(--n) * 28%) cover calc(19% + var(--w) / var(--n) * 28%);
     }
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 0.75rem;
-  }
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes word {
-  from {
-    opacity: 0;
-    translate: 0 0.4em;
-  }
-}
-
-@keyframes look {
-  to {
-    stroke-dashoffset: -9px;
   }
 }
 
@@ -2138,17 +2146,6 @@ html:not(.js) .rule-key {
     padding: 0 0.75rem;
   }
 
-  .nav .nav-file .icon {
-    display: none;
-  }
-
-  /* The stage runs from edge to edge, so the sentence is as large as the screen allows. */
-  .stage {
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 1.25rem var(--gutter) 1.5rem;
-    border-radius: 0;
-  }
-
   .row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2192,22 +2189,16 @@ html:not(.js) .rule-key {
   }
 
   .icon-btn.has-text {
-    padding: 0 0.6rem 0 0.85rem;
+    padding: 0 0.8rem;
   }
 
-  .cards {
-    gap: 0.5rem;
-  }
-
-  .card-label {
-    padding-inline: 0.7rem;
+  .actor-label {
     font-size: 0.8125rem;
   }
 }
 
 @media (max-width: 19rem) {
   .btn {
-    padding: 0 0.95rem 0 0.8rem;
     font-size: 0.875rem;
   }
 
@@ -2215,45 +2206,16 @@ html:not(.js) .rule-key {
     padding: 0 0.75rem;
   }
 
-  .icon-btn.has-text .icon {
-    display: none;
-  }
-
-  .card-label {
-    gap: 0.35rem;
-    padding-inline: 0.55rem;
-    white-space: nowrap;
-  }
 }
 
 /* ---------- Print ---------- */
 
 @media print {
   .site-header nav,
-  .cards,
+  .cast,
   .sig,
   .skip {
     display: none;
-  }
-
-  .stage {
-    border: 1px solid #999;
-    background: none;
-    color: #000;
-  }
-
-  /* The figure on paper: dark on white, the accent kept. */
-  .stage[data-state="ask"] .head {
-    color: #000;
-  }
-
-  .tree line:not(.is-pp) {
-    stroke: #777;
-  }
-
-  .head:not(.is-pp) sub,
-  .ws {
-    color: #555;
   }
 
   a {

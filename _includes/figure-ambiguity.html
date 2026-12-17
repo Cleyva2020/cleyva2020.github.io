@@ -1,11 +1,15 @@
 {%- comment -%}
-  The experiment on the home page: one sentence, two pictures, two derivations.
+  The experiment on the home page: one sentence, two people, two derivations.
 
-  A visitor reads the sentence, picks the picture that matches what they read, and the parser's derivation of
-  that reading is played: the words become heads in a workspace, and Merge puts them together two at a time, in
-  the order the parser did. The other picture plays the other derivation. The steps are in
-  _data/derivation.json, which _src/derivation/run.sh writes from the parser's own report; the script reads
-  them from the JSON block at the end of this figure.
+  The sentence is typed in. Then the man walks on from one side and the detective steals on from the other,
+  and the question is typed under the sentence: who has the binoculars? A visitor picks one of the two, and
+  the parser's derivation of that reading is played: the words become heads in a workspace, and Merge puts
+  them together two at a time, in the order the parser did. The other one plays the other derivation. The
+  steps are in _data/derivation.json, which _src/derivation/run.sh writes from the parser's own report; the
+  script reads them from the JSON block at the end of this figure.
+
+  The two people are drawn and moved by the script (assets/js/site.js, "The figures"). Here each is only a
+  button with a name, which the script keeps under its figure.
 
   The markup below is the finished object for (a), so the figure is complete without JavaScript.
   assets/js/site.js lays the same object out from the data, puts the words back into a sentence to begin with,
@@ -61,8 +65,8 @@
         <span class="word is-said" data-w="the2" data-rides="man" style="--k: 3" aria-hidden="true">the</span>
         <span class="word is-said" data-w="stop" data-rides="binoculars" style="--k: 7" aria-hidden="true">.</span>
 
-        {%- comment -%} Which workspace of the derivation is on show, in the parser's own numbering. {%- endcomment -%}
-        <span class="ws" data-ws data-first="Initial WS" aria-hidden="true">Final WS</span>
+        {%- comment -%} The caret that types the sentence in. {%- endcomment -%}
+        <span class="caret" data-caret aria-hidden="true"></span>
       </div>
 
       {%- comment -%}
@@ -76,18 +80,14 @@
       </p>
     </div>
 
-    <div class="panel">
-      <p class="ask-q" id="ask-q">Who has the binoculars?</p>
-      <div class="cards" role="group" aria-labelledby="ask-q" data-seg>
-        <button type="button" class="card" data-reading="a" aria-pressed="false">
-          {%- include scene.html reading="a" -%}
-          <span class="card-label">The detective</span>
-        </button>
-        <button type="button" class="card" data-reading="b" aria-pressed="false">
-          {%- include scene.html reading="b" -%}
-          <span class="card-label">The man</span>
-        </button>
-      </div>
+    <div class="cast" role="group" aria-labelledby="ask-q" data-seg>
+      <svg class="scene" viewBox="0 -110 600 114" aria-hidden="true" focusable="false"></svg>
+      <button type="button" class="actor" data-reading="b" aria-pressed="false"><span class="actor-label">The man</span></button>
+      <button type="button" class="actor" data-reading="a" aria-pressed="false"><span class="actor-label">The detective</span></button>
+    </div>
+
+    <div class="ask">
+      <p class="ask-q" id="ask-q"><span data-ask>Who has the binoculars?</span><span class="caret" data-ask-caret aria-hidden="true"></span></p>
       <p class="ask-a" aria-live="polite">
         <span data-set="a">(a) <i>[saw &hellip; with binoculars]</i><b>PP attaches to VP</b></span>
         <span data-set="b" hidden>(b) <i>[the man with binoculars]</i><b>PP attaches to NP</b></span>
@@ -97,7 +97,7 @@
   <figcaption class="fig-cap">
     Built by the SMT parser of
     <a href="{{ '/publications/' | relative_url }}#alersvalentin2026processing">Processing Structural Ambiguity in Minimalist Grammar</a>
-    (2026), one Merge at a time.
+    (2026).
   </figcaption>
   <script type="application/json" data-derivation>{{ site.data.derivation.readings | jsonify }}</script>
 </figure>

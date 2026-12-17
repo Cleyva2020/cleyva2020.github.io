@@ -23,8 +23,8 @@
   </li>
   <li>
     <a class="icon-btn has-text" href="{{ socials.cv_pdf | relative_url }}" target="_blank" rel="noopener" title="CV (PDF)">
+      {%- comment -%} No space after the hidden words: it would count as a second thing in the button. {%- endcomment -%}
       CV<span class="sr-only"> (PDF, opens in a new tab)</span>
-      {%- include icon.html name="out" -%}
-    </a>
+    {%- comment -%}{%- endcomment -%}</a>
   </li>
 </ul>

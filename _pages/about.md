@@ -30,8 +30,8 @@ talk:
   slides: https://doi.org/10.5281/zenodo.19342701
   paper: icaart26
 
-# The no-break spaces keep each name whole and each arrow on the line of the name before it.
-fun_fact: "Noam Chomsky is my great-grand advisor twice (C.&nbsp;Leyva&nbsp;&rarr; H.&nbsp;Alers&nbsp;&rarr; J.&nbsp;McCarthy / Barbara&nbsp;Partee&nbsp;&rarr; N.&nbsp;Chomsky)."
+# The figure beside it (_includes/figure-lineage.html) shows who advised whom.
+fun_fact: "Noam Chomsky is my great-grand advisor twice."
 ---
 
 I am currently the Co-Founder and CTO of [Runa Labs](https://www.joinruna.com/), where I work on building AI systems that help organizations capture, structure, and leverage their collective knowledge. Previously, I worked at Google, Johns Hopkins Applied Physics Laboratory, and MIT&nbsp;Lincoln Laboratory. I have also conducted research on computational models of language and cognition through the [HASPNeL project](https://www.uprm.edu/cps-iot/nlp/), working with [Hilton Alers-Valent&iacute;n](https://www.uprm.edu/p/linguistica/hilton) and [Sandiway Fong](https://sandiway.arizona.edu/).
