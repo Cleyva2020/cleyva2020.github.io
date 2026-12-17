@@ -1,0 +1,2269 @@
+/* ==========================================================================
+   Carlos A. Leyva-Capote: site styles.
+
+   One light theme. A white page set in one grotesque, with three things kept
+   apart on purpose:
+     - Newsreader is the voice of language and of questions: in italic for the
+       sentence under study and its fragments, as linguists set it, and upright
+       for the question the research turns on and the line each repository asks.
+     - The warm accent appears only where a structure is being pointed at.
+     - There is one dark surface, the stage of the experiment on the home page
+       (the talk video is dark because it is a film).
+
+   Order: tokens, base, layout, header, buttons, home (masthead, experiment,
+   chapters), sections, research and talk, shared lists, publications, inner
+   pages, footer, motion, small screens, print.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light;
+
+  --paper: #ffffff;
+  --ink: #0c0c0e;
+  --ink-2: #3f4249; /* running text beside headings */
+  --ink-3: #6a6e77; /* dates, captions */
+  --line: #e3e4e8; /* hairlines and outlines */
+  --line-2: #c4c7ce; /* drawn lines on white */
+  --wash: #f4f4f6;
+
+  --night: #0c0d10; /* the dark surface */
+  --night-ink: #f5f4ef;
+  --night-dim: rgb(245 244 239 / 0.64);
+  --night-line: rgb(245 244 239 / 0.3);
+  --night-rule: rgb(245 244 239 / 0.14);
+
+  --hot: #ff5a2a; /* accent on the dark surface */
+  --hot-ink: #d63d0f; /* the same accent, dark enough for text on white */
+
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --wrap: clamp(76rem, 70vw + 13rem, 88rem); /* the column: 76rem up to a 1440px window, wider on a larger one */
+  --gutter: clamp(1.25rem, 4.2vw, 3rem);
+  --gap: 1.5rem;
+  --radius: 1.25rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li,
+figcaption,
+blockquote {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  transition: text-decoration-color 0.18s;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hot-ink);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+b,
+strong {
+  font-weight: 650;
+}
+
+.icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* Words that must stay on one line (a name, a date, an address). */
+.nb {
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+/* Two columns on a twelve-column grid: four for the label side, eight for what it
+   introduces. Every wide page shares this one vertical axis. */
+.split {
+  display: grid;
+  gap: 1.5rem var(--gap);
+}
+
+.split > * {
+  min-width: 0;
+}
+
+@media (min-width: 68rem) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  /* The label stays in view while what it introduces scrolls past. */
+  .split > .aside {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    padding-right: clamp(1rem, 3.2vw, 3.5rem);
+  }
+
+  .split > .main {
+    grid-column: 5 / -1;
+  }
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  padding-block: 1.25rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 2.75rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mark {
+  flex: none;
+  width: 2.1875rem;
+  height: 1.25rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(0.9rem, 2.4vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav a[aria-current="page"] {
+  font-weight: 650;
+}
+
+.nav .nav-file {
+  gap: 0.3rem;
+  padding: 0 0.7rem 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-weight: 500;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.nav .nav-file:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.nav .nav-file .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.75rem;
+  padding: 0 1.2rem 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.25s var(--ease);
+}
+
+.btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s,
+    transform 0.25s var(--ease);
+}
+
+.icon-btn.has-text {
+  width: auto;
+  padding: 0 0.8rem 0 1.05rem;
+}
+
+.icon-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+
+.icon-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* A small outlined link: PDF, DOI, BibTeX and the like. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.875rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+.chip:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.chip .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* A text link that leads on, with an arrow that moves on hover. */
+.more {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.more a:hover {
+  color: var(--ink);
+}
+
+.more .icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.3s var(--ease);
+}
+
+.more a:hover .icon {
+  transform: translateX(3px);
+}
+
+/* ---------- Home: masthead ---------- */
+
+.hero {
+  padding-block: clamp(0.5rem, 1.6vw, 1.25rem) clamp(3.5rem, 8vw, 6.5rem);
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.name {
+  margin: 0;
+  /* The second term keeps the family name (about 6.5 em) inside a narrow screen. */
+  font-size: min(clamp(2.125rem, 1.35rem + 3vw, 3.75rem), (100vw - 2 * var(--gutter)) / 6.6);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.name span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.role {
+  margin: clamp(0.6rem, 1.2vw, 0.9rem) 0 0;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The header already offers the CV, except on the narrowest phones (see Small screens). */
+@media (min-width: 24.01rem) {
+  .masthead .icons li:has(.has-text) {
+    display: none;
+  }
+}
+
+@media (min-width: 76rem) {
+  .masthead {
+    flex-wrap: nowrap;
+  }
+}
+
+/* ---------- Home: the experiment ----------
+
+   One dark stage. On the left the sentence, which becomes the foot of its own tree; on the right the question
+   and the two pictures that answer it. The stage has two states, set by the script on [data-state]:
+   "ask" (the sentence and the pictures) and "tree" (the structure of the chosen reading). */
+
+.fig {
+  margin: 0;
+}
+
+.stage {
+  --card: #17191e;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3.2vw, 2.75rem);
+  border-radius: clamp(1.25rem, 2.4vw, 1.75rem);
+  background: var(--night);
+  color: var(--night-ink);
+}
+
+/* Nothing is shown until the script has put the words where the sentence is. */
+.js .stage:not([data-state]) {
+  visibility: hidden;
+}
+
+.field {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.tree {
+  position: relative;
+  width: 100%;
+  margin-inline: auto;
+  aspect-ratio: 100 / 68;
+  container-type: inline-size;
+}
+
+.tree svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tree line {
+  fill: none;
+  stroke: var(--night-line);
+  stroke-width: 1.25px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.tree line.is-pp {
+  stroke: var(--hot);
+  stroke-width: 2px;
+}
+
+.tree line.is-mark {
+  stroke: var(--hot);
+  stroke-width: 1.5px;
+}
+
+/* Once the script has measured the drawing it gives the size of one screen pixel in box units (--px), and the
+   lines take their weight from that. */
+.tree.is-live line {
+  vector-effect: none;
+  stroke-width: calc(1.25px * var(--px));
+}
+
+.tree.is-live line.is-pp {
+  stroke-width: calc(2px * var(--px));
+}
+
+.tree.is-live line.is-mark {
+  stroke-width: calc(1.5px * var(--px));
+}
+
+.node,
+.leaf {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) / 68 * 100%);
+  transform: translate(-50%, -50%);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.node {
+  font-size: clamp(0.625rem, 2.5cqw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.node.is-pre {
+  color: var(--night-dim);
+  font-weight: 500;
+}
+
+.node.is-pp {
+  color: var(--hot);
+}
+
+/* The words. The same cut of the typeface is used at both sizes (no optical sizing), so a word keeps its
+   proportions when it shrinks from the sentence to a leaf. */
+.leaf,
+.sentence {
+  font-family: var(--serif);
+  font-style: italic;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 40;
+  letter-spacing: -0.012em;
+}
+
+.leaf {
+  /* Follows the drawing all the way down, so the words never run into each other. */
+  font-size: min(4.3cqw, 2rem);
+}
+
+.leaf.is-pp {
+  color: var(--hot);
+}
+
+/* "The" as a sentence opens, "the" as a leaf: both are there, one on top of the other. */
+.leaf.is-first {
+  display: grid;
+}
+
+.leaf.is-first > span {
+  grid-area: 1 / 1;
+  justify-self: center;
+}
+
+.leaf.is-first .cap,
+.leaf.is-stop {
+  opacity: 0;
+}
+
+/* The sentence as first shown. Hidden: it only tells the script where each word begins. */
+.sentence {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  /* The longest line, "with binoculars.", is 6.04 em wide. */
+  font-size: clamp(1.75rem, 15.6cqw, 7rem);
+  line-height: 1.02;
+  translate: 0 -50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* One phrase to a line. */
+.sentence > span {
+  display: block;
+  width: max-content;
+}
+
+.stage[data-state="ask"] .leaf {
+  transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--s, 1));
+  color: var(--night-ink);
+}
+
+.stage[data-state="ask"] .leaf.is-first .cap,
+.stage[data-state="ask"] .leaf.is-stop {
+  opacity: 1;
+}
+
+.stage[data-state="ask"] .leaf.is-first .low {
+  opacity: 0;
+}
+
+.stage[data-state="ask"] .tree svg,
+.stage[data-state="ask"] .node {
+  opacity: 0 !important;
+}
+
+/* The question and its two pictures. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2.2vw, 1.25rem);
+  min-width: 0;
+}
+
+.ask-q {
+  margin: 0;
+  font-size: clamp(1.125rem, 0.95rem + 0.85vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  /* Where the pictures sit under the sentence, they stop growing with the screen. */
+  max-width: 30rem;
+}
+
+.card {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--night-rule);
+  color: var(--night-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s,
+    opacity 0.4s,
+    transform 0.4s var(--ease);
+}
+
+.card:hover {
+  --card: #1d2026;
+  box-shadow: inset 0 0 0 1px var(--night-line);
+  transform: translateY(-2px);
+}
+
+.card:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.card:focus-visible {
+  outline-color: var(--hot);
+  border-radius: 1rem;
+}
+
+.card[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--hot);
+}
+
+.cards[data-on] .card[aria-pressed="false"]:not(:hover) {
+  opacity: 0.6;
+}
+
+.scene {
+  width: 100%;
+  height: auto;
+  padding: 0.5rem 0.25rem 0;
+}
+
+.scene-ink {
+  fill: currentColor;
+}
+
+.scene-limb {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A line cut out of a figure: the belt, the strap. */
+.scene-cut {
+  fill: none;
+  stroke: var(--card);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  transition: stroke 0.25s;
+}
+
+.scene-hot {
+  fill: var(--hot);
+}
+
+.scene-ground {
+  stroke: var(--night-rule);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Dots, counted in screen pixels at any size. */
+.scene-sight {
+  stroke: var(--night-dim);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 4.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem 0.85rem;
+  color: var(--night-dim);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color 0.25s;
+}
+
+.card-label::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--night-line);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+.card:hover .card-label,
+.card[aria-pressed="true"] .card-label {
+  color: var(--night-ink);
+}
+
+.card[aria-pressed="true"] .card-label::before {
+  background: var(--hot);
+  box-shadow: none;
+}
+
+.ask-a {
+  margin: 0;
+  min-height: 2.8em;
+  color: var(--night-dim);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Each part stays whole; on a narrow screen the parts stack instead of breaking. */
+.ask-a > span:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5em;
+}
+
+.ask-a i,
+.ask-a b {
+  white-space: nowrap;
+}
+
+.ask-a i {
+  font-family: var(--serif);
+  font-size: 1.14em;
+  color: var(--night-ink);
+}
+
+.ask-a b {
+  color: var(--hot);
+  font-weight: 600;
+}
+
+.fig-cap {
+  margin-top: 0.85rem;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+/* What the tree says, and where it comes from, wait until there is a tree. */
+.js .stage:not(.is-told) .ask-a,
+.js .stage:not(.is-told) + .fig-cap {
+  opacity: 0;
+}
+
+.js .stage:not(.is-ready) .leaf,
+.js .stage:not(.is-ready) .panel {
+  opacity: 0;
+}
+
+/* Without JavaScript the figure is the tree for (a), with no pictures to choose from. */
+html:not(.js) .ask-q,
+html:not(.js) .cards {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .field {
+    padding-right: clamp(1.5rem, 2.8vw, 2.75rem);
+  }
+
+  /* On a short window the tree gives way, so the whole stage stays on the first screen. */
+  .tree {
+    max-width: max(22rem, (100svh - 22.5rem) * 1.4706);
+  }
+
+  .panel {
+    align-self: stretch;
+    justify-content: center;
+    padding-left: clamp(1.5rem, 2.8vw, 2.75rem);
+    border-left: 1px solid var(--night-rule);
+  }
+
+  /* Without JavaScript there is nothing to choose, so the tree takes the stage and its caption sits under it. */
+  html:not(.js) .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  html:not(.js) .field {
+    padding-right: 0;
+  }
+
+  html:not(.js) .tree {
+    max-width: 44rem;
+  }
+
+  html:not(.js) .panel {
+    align-items: center;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+/* ---------- Home: chapters ----------
+
+   Each part of the home page is a chapter: a rule across the column, a heading, then one thing to look at. */
+
+.ch > .wrap:first-child {
+  padding-top: clamp(3rem, 7.5vw, 6rem);
+  border-top: 1px solid var(--line);
+}
+
+.ch {
+  padding-bottom: clamp(3rem, 7.5vw, 6rem);
+}
+
+.ch .split > .aside > :first-child,
+.ch .split > .main > :first-child {
+  margin-top: 0;
+}
+
+
+/* A heading with a link at the far end, above a chapter that uses the full width. */
+.ch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.ch-head .more {
+  margin: 0;
+}
+
+/* A chapter on a grey band from edge to edge. Hairlines are a shade darker there. */
+.band {
+  --line: #dddee3;
+  padding-top: clamp(3rem, 7.5vw, 6rem);
+  background: var(--wash);
+}
+
+.band > .wrap:first-child,
+.band + .ch > .wrap:first-child,
+.about > .wrap:first-child {
+  border-top: 0;
+}
+
+.band > .wrap:first-child,
+.about > .wrap:first-child {
+  padding-top: 0;
+}
+
+/* About: the portrait, and the introduction set large. */
+.portrait {
+  margin: 0;
+}
+
+.portrait img {
+  width: 100%;
+  max-width: 23rem;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: var(--radius);
+  background: var(--wash);
+}
+
+.edu {
+  margin-top: 1.1rem;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.edu span {
+  display: block;
+  text-wrap: balance;
+}
+
+.bio {
+  max-width: 46rem;
+  font-size: clamp(1.25rem, 1.02rem + 1vw, 1.75rem);
+  line-height: 1.36;
+  letter-spacing: -0.022em;
+}
+
+.bio p {
+  margin: 0;
+}
+
+.bio a {
+  white-space: nowrap;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(2.75rem, 7vw, 5rem);
+  border-top: 1px solid var(--line);
+}
+
+.section > .aside > :first-child,
+.section > .main > :first-child {
+  margin-top: 0;
+}
+
+/* The heading of a part of a page is a quiet label: what it introduces is the large thing. */
+.h {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.012em;
+}
+
+.aside .more {
+  margin-top: 0.35rem;
+}
+
+/* A second row inside a section. */
+.section > .is-next {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* ---------- Home: research and talk ---------- */
+
+.statement p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.statement p + p {
+  margin-top: clamp(1.5rem, 3.2vw, 2.5rem);
+}
+
+/* The question is the one line of the page set in the serif, and set large. */
+.statement .question {
+  max-width: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1rem + 3.1vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+/* The talk: its words on the left, the film wide on the right. */
+.talk {
+  display: grid;
+  gap: 1.5rem var(--gap);
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.talk > * {
+  min-width: 0;
+}
+
+@media (min-width: 68rem) {
+  .talk {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .talk-info {
+    grid-column: 1 / span 4;
+    padding-right: clamp(1rem, 2vw, 2rem);
+  }
+
+  .talk .video {
+    grid-column: 5 / -1;
+  }
+}
+
+.talk-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+.talk-title {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+
+.talk-text {
+  margin-top: 0.75rem;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.talk-text p {
+  margin: 0;
+}
+
+.talk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.1rem;
+}
+
+.video {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--night);
+  color: var(--night-ink);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.video::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to top, rgb(12 13 16 / 0.6), rgb(12 13 16 / 0));
+  pointer-events: none;
+}
+
+.video:hover img {
+  transform: scale(1.025);
+}
+
+.video-play {
+  position: absolute;
+  left: clamp(0.85rem, 2.5vw, 1.25rem);
+  bottom: clamp(0.85rem, 2.5vw, 1.25rem);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 2.75rem;
+  padding: 0 1.15rem 0 0.9rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform 0.3s var(--ease);
+}
+
+.video:hover .video-play {
+  transform: scale(1.04);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video.is-playing::after {
+  content: none;
+}
+
+/* ---------- Shared lists ---------- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
+  padding-block: 1.05rem;
+  border-top: 1px solid var(--line);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.when {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.what > p {
+  margin: 0;
+}
+
+.what details {
+  margin-top: 0.75rem;
+}
+
+.what summary {
+  width: fit-content;
+  list-style: none;
+}
+
+.what summary::-webkit-details-marker {
+  display: none;
+}
+
+.video-frame {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.75rem;
+  aspect-ratio: 16 / 9;
+  border-radius: 1rem;
+  background: var(--night);
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Experience, as shown on the home page: rows on a phone, a grid of organisations on a wider screen. */
+.orgs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.org {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.org-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.org-role,
+.org-when {
+  margin: 0.15rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.org-role {
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 44rem) {
+  .orgs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .org {
+    display: block;
+    padding-block: 1.5rem 1.9rem;
+  }
+
+  .org .logo {
+    margin-bottom: 1.15rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .orgs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Repositories: one to a line, each line the question the repository asks, set in the serif like the question
+   of the research above it. A line leads to GitHub. */
+.repos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repos > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.repo {
+  display: block;
+  padding-block: clamp(1.4rem, 2.6vw, 2rem);
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.repos > li:first-child .repo {
+  padding-top: 0;
+}
+
+.repos > li:last-child .repo {
+  padding-bottom: 0;
+}
+
+/* The line under the pointer stays; the others step back. */
+.repos:has(.repo:hover) .repo:not(:hover) {
+  opacity: 0.4;
+}
+
+.repo-about {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1.1rem + 1.15vw, 2rem);
+  line-height: 1.16;
+  letter-spacing: -0.018em;
+}
+
+.repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.repo-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.repo-name .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ink);
+}
+
+.repo-meta > .icon {
+  margin-left: auto;
+  color: var(--ink);
+  transition: transform 0.3s var(--ease);
+}
+
+.repo:hover .repo-meta > .icon {
+  transform: translateX(4px);
+}
+
+/* An organisation's mark in a small white tile. */
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.logo img {
+  width: 64%;
+  height: 64%;
+  object-fit: contain;
+}
+
+.logo.is-wide img {
+  width: 78%;
+  height: auto;
+}
+
+.logo.is-seal img {
+  width: 78%;
+  height: 78%;
+}
+
+.logo.is-full {
+  border: 0;
+}
+
+.logo.is-full img {
+  width: 100%;
+  height: 100%;
+}
+
+.logo.is-lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.9375rem;
+}
+
+/* ---------- Home: fun fact ---------- */
+
+.lineage {
+  position: relative;
+  max-width: 27rem;
+  aspect-ratio: 100 / 64;
+  container-type: inline-size;
+}
+
+.lineage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.lineage line {
+  stroke: var(--line-2);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+}
+
+.lineage .who {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  transform: translate(-50%, -50%);
+  padding: 0.5em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: clamp(0.75rem, 3.5cqw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lineage .who.is-me {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.fact {
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Publications ---------- */
+
+.bibliography {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.bibliography > li:first-child .pub {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.bibliography > li:last-child .pub {
+  padding-bottom: 0;
+}
+
+.pub-tag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.pub-venue {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.pub-year {
+  color: var(--ink-3);
+}
+
+.pub-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.pub-authors {
+  margin: 0.45rem 0 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.pub-authors .me {
+  color: var(--ink);
+}
+
+.pub-authors a {
+  text-decoration-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.pub-where,
+.pub-note {
+  margin: 0.2rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+
+.bibtex summary {
+  list-style: none;
+}
+
+.bibtex summary::-webkit-details-marker {
+  display: none;
+}
+
+.bibtex[open] {
+  flex-basis: 100%;
+  order: 9;
+}
+
+.bibtex[open] summary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.bibtex pre {
+  margin: 0.6rem 0 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border-radius: 0.875rem;
+  background: var(--wash);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.78125rem;
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ---------- Inner pages ---------- */
+
+.page-head {
+  padding-block: clamp(1.75rem, 6vw, 4.5rem) clamp(2.25rem, 6vw, 4rem);
+}
+
+.page-title {
+  margin: 0;
+  font-size: min(clamp(2.75rem, 1.5rem + 5vw, 5rem), (100vw - 2 * var(--gutter)) / 6.4);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+/* Experience page: who and when on the left, what on the right. */
+.job {
+  padding-block: clamp(2.25rem, 5.5vw, 4rem);
+}
+
+.job-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.job-org {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.job-role {
+  margin: 0.6rem 0 0;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.job-team,
+.job-when {
+  margin: 0.15rem 0 0;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.job-text {
+  max-width: 40rem;
+  color: var(--ink-2);
+}
+
+.job-text p {
+  margin: 0;
+}
+
+.notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.job-text + .notes {
+  margin-top: 1.5rem;
+}
+
+.notes li {
+  padding-block: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.notes li:last-child {
+  padding-bottom: 0;
+}
+
+.job-media {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.reel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--night);
+  color: var(--night-ink);
+  text-decoration: none;
+}
+
+.reel img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.reel:hover img {
+  transform: scale(1.03);
+}
+
+.reel-cap {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 0.8rem 0.75rem;
+  background: linear-gradient(to top, rgb(12 13 16 / 0.85), rgb(12 13 16 / 0));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+
+.quote blockquote p {
+  margin: 0;
+}
+
+.quote figcaption {
+  margin-top: 1rem;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.quote figcaption a {
+  display: block;
+  width: fit-content;
+  color: var(--ink-2);
+}
+
+.shot {
+  margin-top: 1rem;
+}
+
+.shot summary {
+  width: fit-content;
+  list-style: none;
+}
+
+.shot summary::-webkit-details-marker {
+  display: none;
+}
+
+.shot img {
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+}
+
+/* Hobbies */
+.motto blockquote {
+  margin: 0;
+}
+
+.motto blockquote p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.motto blockquote footer {
+  margin-top: 0.9rem;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.motto .main p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--ink-2);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+  background: var(--wash);
+  transition: filter 0.3s;
+}
+
+.photo a:hover img {
+  filter: brightness(1.06);
+}
+
+.photo figcaption {
+  margin-top: 0.6rem;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+
+/* Not found */
+.lost {
+  padding-block: clamp(3rem, 12vw, 9rem) clamp(4rem, 12vw, 9rem);
+}
+
+.lost-num {
+  margin: 0 0 1.25rem;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.lost-line {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.star {
+  color: var(--hot-ink);
+  font-style: normal;
+}
+
+.lost-note {
+  margin: 1.75rem 0 1.5rem;
+  max-width: 34rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+.closing {
+  display: grid;
+  gap: 2.5rem var(--gap);
+  padding-block: clamp(3rem, 7.5vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.closing > * {
+  min-width: 0;
+}
+
+.footer-note {
+  margin: 0;
+  color: var(--ink-3);
+}
+
+.footer-mail {
+  display: inline-block;
+  margin-top: 0.3rem;
+  /* The address is one unbreakable word of about 11 em. */
+  font-size: min(clamp(1.5rem, 0.4rem + 3.4vw, 3.5rem), (100vw - 2 * var(--gutter)) / 11.2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+
+.footer-mail:hover {
+  background-size: 100% 2px;
+}
+
+.closing-mail .icons {
+  margin-top: 1.75rem;
+}
+
+.closing-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+}
+
+.footer-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--ink);
+}
+
+.colophon {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* The key to the signature below: each of the eight neighbourhoods and the cell it produces. */
+.rule-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.rule-key svg {
+  width: 13rem;
+  height: auto;
+  color: var(--ink);
+}
+
+.rule-key rect {
+  fill: currentColor;
+}
+
+.rule-key rect.off {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.09;
+  opacity: 0.45;
+}
+
+/* The signature: the nickname as wide as the column, printed by Rule 30 and cut off by the end of the page.
+   The script sets its height. */
+.sig canvas {
+  width: 100%;
+  height: 100%;
+}
+
+html:not(.js) .sig,
+html:not(.js) .rule-key {
+  display: none;
+}
+
+@media (min-width: 68rem) {
+  .closing {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .closing-mail {
+    grid-column: 1 / span 7;
+  }
+
+  .closing-links {
+    grid-column: 9 / -1;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The home page arrives once: the name, then the stage, then the sentence a word at a time, as it would be
+     shown to someone reading it in a study, then the question and its pictures. */
+  .js .masthead > * {
+    animation: rise 0.7s var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js .stage {
+    animation: appear 0.7s ease-out both;
+  }
+
+  .stage.is-ready[data-state="ask"] .leaf {
+    animation: word 0.55s var(--ease) both;
+    animation-delay: calc(350ms + var(--k) * 190ms);
+  }
+
+  .stage.is-ready[data-state="ask"] .ask-q {
+    animation: appear 0.6s ease-out both;
+    animation-delay: 2000ms;
+  }
+
+  .stage.is-ready[data-state="ask"] .card {
+    animation: rise 0.7s var(--ease) both;
+    animation-delay: 2200ms;
+  }
+
+  .stage.is-ready[data-state="ask"] .card + .card {
+    animation-delay: 2340ms;
+  }
+
+  /* A picture is chosen: every word travels from its place in the sentence to its place under the tree. The
+     script gives each word the moment it sets off (--d, in milliseconds): the last line goes first. */
+  .stage.is-moving .leaf {
+    transition:
+      transform 0.72s cubic-bezier(0.6, 0.02, 0.2, 1) calc(var(--d, 0) * 1ms),
+      color 0.5s ease calc(0.45s + var(--d, 0) * 1ms);
+  }
+
+  .stage.is-moving .leaf.is-first > span {
+    transition: opacity 0.3s ease 0.3s;
+  }
+
+  .stage.is-moving .leaf.is-stop {
+    transition: opacity 0.2s;
+  }
+
+  .stage.is-told .ask-a,
+  .stage.is-told + .fig-cap {
+    transition: opacity 0.7s ease-out;
+  }
+
+  /* The line of sight: it drifts in both pictures while the question is open, and runs in the picture under
+     the pointer and in the chosen one. */
+  .stage[data-state="ask"] .scene-sight {
+    animation: look 2.8s linear infinite;
+  }
+
+  .card:hover .scene-sight,
+  .card:focus-visible .scene-sight,
+  .card[aria-pressed="true"] .scene-sight {
+    animation: look 1.1s linear infinite;
+  }
+
+  /* The question lights up word by word as it is scrolled into the middle of the window. */
+  @supports (animation-timeline: view()) {
+    .question {
+      view-timeline: --question block;
+    }
+
+    .question .w {
+      animation: lit linear both;
+      animation-timeline: --question;
+      animation-range: cover calc(10% + var(--w) / var(--n) * 28%) cover calc(19% + var(--w) / var(--n) * 28%);
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+
+@keyframes look {
+  to {
+    stroke-dashoffset: -9px;
+  }
+}
+
+@keyframes lit {
+  from {
+    color: var(--line-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 67.99rem) {
+  .section > .aside,
+  .ch .split > .aside {
+    margin-bottom: 0.5rem;
+  }
+
+  .statement,
+  .talk .video {
+    max-width: 46rem;
+  }
+
+  .about .aside {
+    margin-bottom: 1rem;
+  }
+
+  .portrait img {
+    max-width: 15rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .nav {
+    column-gap: 0.8rem;
+    font-size: 0.875rem;
+  }
+
+  .nav .nav-file {
+    min-height: 2.125rem;
+    padding: 0 0.75rem;
+  }
+
+  .nav .nav-file .icon {
+    display: none;
+  }
+
+  /* The stage runs from edge to edge, so the sentence is as large as the screen allows. */
+  .stage {
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1.25rem var(--gutter) 1.5rem;
+    border-radius: 0;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-tag {
+    flex-direction: row;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .job-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reel {
+    max-width: 11rem;
+  }
+
+  .photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 24rem) {
+  /* Too narrow for four header links: the CV stays in the row of profile buttons below. */
+  .nav li:has(.nav-file) {
+    display: none;
+  }
+
+  .icons {
+    gap: 0.375rem;
+  }
+
+  .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .icon-btn.has-text {
+    padding: 0 0.6rem 0 0.85rem;
+  }
+
+  .cards {
+    gap: 0.5rem;
+  }
+
+  .card-label {
+    padding-inline: 0.7rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 19rem) {
+  .btn {
+    padding: 0 0.95rem 0 0.8rem;
+    font-size: 0.875rem;
+  }
+
+  .icon-btn.has-text {
+    padding: 0 0.75rem;
+  }
+
+  .icon-btn.has-text .icon {
+    display: none;
+  }
+
+  .card-label {
+    gap: 0.35rem;
+    padding-inline: 0.55rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Print ---------- */
+
+@media print {
+  .site-header nav,
+  .cards,
+  .sig,
+  .skip {
+    display: none;
+  }
+
+  .stage {
+    border: 1px solid #999;
+    background: none;
+    color: #000;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
