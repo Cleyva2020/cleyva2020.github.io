@@ -17,15 +17,17 @@ This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own
 
 - `_pages/`: one file per page. `about.md` is the home page; its front matter feeds the hero and the Research section.
 - `_layouts/`: `default` (shell), `home`, `page`, `bib` (one publication, used by jekyll-scholar), `redirect`.
-- `_includes/`: `head`, `nav`, `footer`, `news-list`, the two figures, and four small parts: `mark` (the site mark),
-  `icon` (every icon, as inline SVG), `socials` (the row of profile buttons) and `logo` (an organisation's logo in a tile).
-- `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `citations.yml` (written by a workflow; a hand edit lasts
-  until its next run).
+- `_includes/`: `head`, `nav`, `footer`, `news-list`, the two figures (`figure-ambiguity`, `figure-lineage`), `scene`
+  (one of the two pictures in the experiment), and four small parts: `mark` (the site mark), `icon` (every icon, as
+  inline SVG), `socials` (the row of profile buttons) and `logo` (an organisation's logo in a tile).
+- `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `repos.yml` (the repositories on the home page; `about`
+  is each repository's own description on GitHub, word for word), `citations.yml` (written by a workflow; a hand
+  edit lasts until its next run).
 - `_bibliography/papers.bib`: all publications and presentations.
 - `_news/`: one Markdown file per news item (`date`, optional `embed`, then the text).
 - `assets/css/site.css`: every style. Colours, fonts and widths are custom properties at the top.
-- `assets/js/site.js`: the move between the two trees in the figure, Rule 30 in the footer, and the talk video,
-  which loads only when asked for. No libraries.
+- `assets/js/site.js`: the experiment on the home page, the Rule 30 signature at the foot of every page, and the
+  talk video, which loads only when asked for. No libraries.
 - `_src/`: originals of images and the share card. Not published. `bin/build-images.sh` makes the copies in `assets/img/`.
 
 ## Build and check
@@ -38,39 +40,57 @@ builds into `_site/` in a Docker image with the gems, without network access. Wi
 `bundle exec jekyll build` does the same. A clean build prints no warnings.
 
 Before handing work back, look at the pages you touched at a phone width and a desktop width. Look once with motion
-allowed and once with reduced motion: the entrance animation is skipped under reduced motion, so a screenshot taken
-that way cannot show a fault in it. The site has no test suite; the check is the build output and the rendered pages.
+allowed and once with reduced motion: the entrance animation and the growth of the tree are skipped under reduced
+motion, so a screenshot taken that way cannot show a fault in them. On the home page, choose a picture, then the
+other one. The site has no test suite; the check is the build output and the rendered pages.
 
-## The figure on the home page
+## The experiment on the home page
 
-It redraws Fig. 11 of "Processing Structural Ambiguity in Minimalist Grammar" as one tree for *the detective saw the
-man with binoculars*. `_includes/figure-ambiguity.html` holds analysis (a) as static SVG lines and HTML labels, so the
-figure is complete without JavaScript. `assets/js/site.js` has the same coordinates (`NODES`) and moves one joint to
-reach (b): the point where the object NP and the PP meet leaves VP and becomes an NP of its own. Nothing else moves.
+One sentence, two pictures, two structures: *the detective saw the man with binoculars*. A visitor reads the
+sentence, picks the picture that matches what they read, and the tree for that reading grows from the words. The
+other picture then moves one joint of the same tree. It redraws Fig. 11 of "Processing Structural Ambiguity in
+Minimalist Grammar". Nothing plays by itself: the tree is shown only after a choice.
 
+- `_includes/figure-ambiguity.html` holds analysis (a) as static SVG lines and HTML labels, so the figure is complete
+  without JavaScript (the question and the pictures are hidden then). `assets/js/site.js` has the same coordinates
+  (`NODES`) and moves one joint to reach (b): the point where the object NP and the PP meet leaves VP and becomes
+  an NP of its own. Nothing else moves.
+- The stage has two states, set by the script on `data-state`: `ask` (the sentence and the pictures) and `tree`.
+  The words are always the leaves of the tree. While the figure is a sentence, each leaf is moved and scaled onto
+  its twin in a hidden paragraph (`.sentence`, one phrase to a line), which the stylesheet lays out; the script
+  only measures it and writes `--tx`, `--ty`, `--s` and `--d` on each leaf. To change how the sentence is set,
+  change `.sentence` in the stylesheet, not the script.
+- When a picture is chosen the words travel home (the last line first, so no word passes through another) and
+  `schedule()` says when each stem, branch and label appears. A branch grows by moving its upper end; no dashes.
 - Coordinates are in a 100 x 68 box. If the geometry changes, change `NODES` in the script, then copy the numbers it
   produces for (a) into the include and into `_src/og.html`.
 - The script measures the labels and words, so edges stop clear of them at any size, and it sets `--px` (one screen
-  pixel in box units) on the tree. Line weights use `--px`. Do not put `vector-effect: non-scaling-stroke` back on
-  lines that are drawn in with a dash: browsers then count the dash in screen pixels and the lines stay dashed.
-- The question and the two answers under the tree are a segmented control (`data-seg`); the script also turns the
-  figure over a few times by itself until someone chooses.
+  pixel in box units) on the tree. Line weights use `--px`.
+- `_includes/scene.html` is one drawing used twice (`reading="a"` or `"b"`): the two pictures differ only in the
+  binoculars, the arm that holds them and where the line of sight starts.
 
 ## Rule 30
 
 The site mark is the first four rows of the Rule 30 cellular automaton (`_includes/mark.html`; the same cells are in
-`assets/img/favicon.svg`, in the touch icon recipe in `bin/build-images.sh` and in `_src/og.html`). The footer grows
-the automaton from one cell on a canvas (`initAutomaton` in `site.js`), with a key of the eight neighbourhoods beside it.
+`assets/img/favicon.svg`, in the touch icon recipe in `bin/build-images.sh` and in `_src/og.html`). Every page ends
+with the signature: the word in `nickname` (`_config.yml`), as wide as the column, cut off by the end of the page
+and printed one row at a time by the automaton when it scrolls into view (`initSignature` in `site.js`). The cells
+are a band of the triangle taken far enough down to be wider than the page. A key of the eight neighbourhoods sits
+beside it in the footer.
 
 ## Conventions
 
 - Liquid reads two opening braces as the start of an output tag, so literal braces in a template go inside a raw block.
   The raw tag here does not accept the whitespace-trimming dash.
-- CSS: plain CSS, breakpoints at the end of the file. Wide pages share one twelve-column grid (`.split`: five columns
-  for the heading side, seven for the content). Entrance animation sits inside `prefers-reduced-motion: no-preference`;
+- CSS: plain CSS, breakpoints at the end of the file. Wide pages share one twelve-column grid (`.split`: four columns
+  for the label side, eight for what it introduces). Animation sits inside `prefers-reduced-motion: no-preference`;
   a `reduce` block switches every animation and transition off.
-- Type: Schibsted Grotesk for everything. Newsreader italic is kept for language under study (the example sentence,
-  its bracketed fragments, the Latin motto). The accent colour marks a structure that is being pointed at, nothing else.
+- The home page is a row of chapters (`.ch`), each under a hairline; one of them sits on a grey band (`.band`). The
+  heading of a chapter is a quiet label (`.h`); what it introduces is the large thing.
+- Type: Schibsted Grotesk for everything. Newsreader is kept for language and for questions: italic for language
+  under study (the example sentence, its bracketed fragments, the Latin motto), upright for the question the
+  research turns on and for the line each repository asks. The accent colour marks a structure that is being
+  pointed at, nothing else.
 - Wrapping: headings are balanced, names and dates carry `.nb` so they never break, and the large lines (the name, a
   page title, the address in the footer) are sized from the viewport so they fit a narrow phone.
 - Images: WebP for photos, PNG for logos, with `width` and `height` set in the markup. In `_data/experience.yml`,

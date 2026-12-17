@@ -22,7 +22,7 @@ photo() { # photo <source> <name> <width>...
 }
 
 # Portrait. prof_pic.jpg keeps its old address because other sites may link to it.
-for w in 320 640; do
+for w in 320 640 960; do
   magick "$OUT/prof_pic.jpg" -auto-orient -resize "${w}x" -strip "$TMP/img.png"
   cwebp -quiet -q 82 -m 6 -sharp_yuv "$TMP/img.png" -o "$OUT/portrait-${w}.webp"
 done

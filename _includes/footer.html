@@ -1,10 +1,12 @@
 {%- assign socials = site.data.socials -%}
 <footer class="site-footer">
-  <div class="wrap footer split">
-    <div class="aside footer-text">
+  <div class="wrap closing">
+    <div class="closing-mail">
       <p class="footer-note">Feel free to reach out via email.</p>
       <a class="footer-mail" href="mailto:{{ socials.email }}">{{ socials.email }}</a>
       {% include socials.html %}
+    </div>
+    <div class="closing-links">
       <ul class="footer-nav" aria-label="Pages">
         <li><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
         <li><a href="{{ '/experiences/' | relative_url }}">Experience</a></li>
@@ -15,15 +17,20 @@
         &copy; {{ site.time | date: '%Y' }} {{ site.title }}. Built with <a href="https://jekyllrb.com/">Jekyll</a>,
         hosted by <a href="https://pages.github.com/">GitHub Pages</a>.
       </p>
-      {%- comment -%} The key to the drawing beside it: each of the eight neighbourhoods and the cell it produces. {%- endcomment -%}
+      {%- comment -%} The key to the signature: each of the eight neighbourhoods and the cell it produces. {%- endcomment -%}
       <p class="rule-key">
         <span>Rule 30</span>
         <svg viewBox="0 0 35.2 2.3" width="208" height="14" aria-hidden="true" focusable="false"><rect x="0.07" y="0.07" width="0.86" height="0.86" /><rect x="1.07" y="0.07" width="0.86" height="0.86" /><rect x="2.07" y="0.07" width="0.86" height="0.86" /><rect class="off" x="1.115" y="1.415" width="0.77" height="0.77" /><rect x="4.67" y="0.07" width="0.86" height="0.86" /><rect x="5.67" y="0.07" width="0.86" height="0.86" /><rect class="off" x="6.715" y="0.115" width="0.77" height="0.77" /><rect class="off" x="5.715" y="1.415" width="0.77" height="0.77" /><rect x="9.27" y="0.07" width="0.86" height="0.86" /><rect class="off" x="10.315" y="0.115" width="0.77" height="0.77" /><rect x="11.27" y="0.07" width="0.86" height="0.86" /><rect class="off" x="10.315" y="1.415" width="0.77" height="0.77" /><rect x="13.87" y="0.07" width="0.86" height="0.86" /><rect class="off" x="14.915" y="0.115" width="0.77" height="0.77" /><rect class="off" x="15.915" y="0.115" width="0.77" height="0.77" /><rect x="14.87" y="1.37" width="0.86" height="0.86" /><rect class="off" x="18.515" y="0.115" width="0.77" height="0.77" /><rect x="19.47" y="0.07" width="0.86" height="0.86" /><rect x="20.47" y="0.07" width="0.86" height="0.86" /><rect x="19.47" y="1.37" width="0.86" height="0.86" /><rect class="off" x="23.115" y="0.115" width="0.77" height="0.77" /><rect x="24.07" y="0.07" width="0.86" height="0.86" /><rect class="off" x="25.115" y="0.115" width="0.77" height="0.77" /><rect x="24.07" y="1.37" width="0.86" height="0.86" /><rect class="off" x="27.715" y="0.115" width="0.77" height="0.77" /><rect class="off" x="28.715" y="0.115" width="0.77" height="0.77" /><rect x="29.67" y="0.07" width="0.86" height="0.86" /><rect x="28.67" y="1.37" width="0.86" height="0.86" /><rect class="off" x="32.315" y="0.115" width="0.77" height="0.77" /><rect class="off" x="33.315" y="0.115" width="0.77" height="0.77" /><rect class="off" x="34.315" y="0.115" width="0.77" height="0.77" /><rect class="off" x="33.315" y="1.415" width="0.77" height="0.77" /></svg>
       </p>
     </div>
-    {%- comment -%} Rule 30, grown from a single cell, one row for each generation. site.js draws it. {%- endcomment -%}
-    <div class="main automaton" data-automaton>
-      <canvas aria-hidden="true"></canvas>
-    </div>
   </div>
+  {%- comment -%}
+    The signature: the nickname from _config.yml, as wide as the column, printed one row at a time by Rule 30
+    (site.js) and cut off by the end of the page. Decoration only; the name is in the header.
+  {%- endcomment -%}
+  {%- if site.nickname -%}
+    <div class="wrap">
+      <div class="sig" data-signature="{{ site.nickname | escape }}" aria-hidden="true"><canvas></canvas></div>
+    </div>
+  {%- endif -%}
 </footer>

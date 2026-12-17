@@ -18,9 +18,11 @@ small [Jekyll](https://jekyllrb.com) site with its own layouts and one styleshee
 | Navigation, site title and description      | `_config.yml`                                                           |
 | CV                                          | replace `assets/pdf/Carlos_Leyva_CV.pdf`                                |
 | Colours, type, layout                       | `assets/css/site.css` (colours and fonts are the variables at the top)  |
-| The figure on the home page                 | `_includes/figure-ambiguity.html` and `assets/js/site.js`               |
+| The repositories on the home page           | `_data/repos.yml`                                                       |
+| The experiment on the home page             | `_includes/figure-ambiguity.html`, `_includes/scene.html` (the two pictures), `assets/js/site.js` |
 | Icons                                       | `_includes/icon.html`                                                   |
-| The site mark and the drawing in the footer | `_includes/mark.html`, `_includes/footer.html`, `assets/js/site.js`     |
+| The site mark                               | `_includes/mark.html`                                                   |
+| The word at the foot of every page          | `nickname` in `_config.yml` (drawn by `assets/js/site.js`)              |
 
 Photos and logos: put the original in `_src/img/`, add a line to `bin/build-images.sh` and run it. It writes the
 web-sized copies to `assets/img/`. The share card (`assets/img/og.png`) is made by the same script from `_src/og.html`.
@@ -51,5 +53,5 @@ enable it again under Actions.
 
 The citation script (`bin/update_scholar_citations.py`), its workflow and `_plugins/hide-custom-bibtex.rb` come from
 [al-folio](https://github.com/alshedivat/al-folio), under the MIT license in `LICENSE`. Text is set in Schibsted
-Grotesk, with Newsreader italic for example sentences, both served by Google Fonts. The logos and the profile icons
+Grotesk, with Newsreader for example sentences (italic) and for questions (upright), both served by Google Fonts. The logos and the profile icons
 belong to their organisations.

@@ -1,0 +1,20 @@
+# Public repositories shown on the home page, in the order listed.
+# `name` is the repository's name under the GitHub account in socials.yml.
+# `about` is the repository's own description on GitHub, word for word.
+
+- name: review-vs-resolve
+  about: >-
+    Review or re-solve: what one more model call buys after a first answer, and why a review mostly hands the
+    answer back.
+  language: Python
+
+- name: library-tax
+  about: >-
+    What a learned library costs the program searches that do not use it, and what gives the cost back.
+  language: Python
+
+- name: skill-vs-harness
+  about: >-
+    Skill or harness: do written instructions or a step-by-step program make a model a better reviewer?
+    Registered tests on reports with planted flaws.
+  language: Python
