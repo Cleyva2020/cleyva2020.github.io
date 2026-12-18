@@ -177,6 +177,9 @@ beside it in the footer.
   (`_includes/repo-figure.html`: `bars`, `split` or `pairs`), in one ink, every mark named on its own row.
 - Hobbies is one screen on a wide display: the photographs take the height the window leaves (`100svh` less the
   header, the names and the captions). If a photograph or a line is added there, check that it still fits.
+- Until Schibsted Grotesk has arrived the text is set in Arial, scaled for each weight to take the same room
+  (`Schibsted Grotesk fallback` at the top of the stylesheet), so the name does not shrink and nothing moves when
+  it comes. If the weights in use change, or the typeface, measure the scales again.
 - Type: Schibsted Grotesk for everything. Baskervville is kept for language and for questions: italic for language
   under study (the bracketed fragments, the Latin motto), upright for the example sentence, the question the
   research turns on and the question each repository asks. The accent colour marks a structure that is being

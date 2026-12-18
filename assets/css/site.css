@@ -37,7 +37,8 @@
 
   --hot-ink: #c9380d; /* the accent, dark enough for text and thin lines on the page and on white */
 
-  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Schibsted Grotesk", "Schibsted Grotesk fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Helvetica Neue", Arial, sans-serif;
   --serif: "Baskervville", Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
   --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -46,6 +47,60 @@
   --gap: 1.5rem;
   --radius: 1.25rem;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* Until Schibsted Grotesk has arrived the text is set in Arial, scaled for each weight to take the same room
+   and given the same ascent and descent, so nothing moves when it comes. (In the system font the name was
+   about 7% narrower, and shrank for a moment on a first visit.) The scales were measured on the site's own
+   text: the running text for the regular weights, the headings for the bold ones, and the name at 700. */
+@font-face {
+  font-family: "Schibsted Grotesk fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 439;
+  size-adjust: 103.7%;
+  ascent-override: 94.5%;
+  descent-override: 25.07%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 440 549;
+  size-adjust: 104.8%;
+  ascent-override: 93.51%;
+  descent-override: 24.81%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 624;
+  size-adjust: 99.6%;
+  ascent-override: 98.39%;
+  descent-override: 26.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 625 674;
+  size-adjust: 100.8%;
+  ascent-override: 97.22%;
+  descent-override: 25.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 675 1000;
+  size-adjust: 103.47%;
+  ascent-override: 94.71%;
+  descent-override: 25.13%;
+  line-gap-override: 0%;
 }
 
 /* ---------- Base ---------- */
