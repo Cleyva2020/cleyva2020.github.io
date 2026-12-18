@@ -13,7 +13,7 @@ pub_pictures: false
 
 # Visitor counts with GoatCounter (no cookies). The code is the first part of the address of the GoatCounter site,
 # as in CODE.goatcounter.com. Empty: nothing is loaded.
-goatcounter: ""
+goatcounter: "calc"
 
 # Navigation, in order. `external: true` opens a file instead of a page.
 nav:
