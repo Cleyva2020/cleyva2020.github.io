@@ -1815,6 +1815,7 @@
   var LEAN_OUT = 900; // and to stand back
   var OVER = 5; // how far above the letter he looks over his eyes are then, in units
   var LOOK = 2600; // the least a look through the binoculars lasts, once somebody has been pointed at
+  var TOUR_GAP = 1200; // between the detective putting them away and the man taking them out, when they show it
   var GIVE_UP = 10000; // how long he has to get them to his eyes before he is let off it
   var NEAR = 125; // how near the visitor's pointer has to come for one of them to notice it, in units
   var BORED = 2400; // how long it has to rest before he stops minding it
@@ -2066,6 +2067,10 @@
      letter; when he has had his look he stands back and steals off again. He touches the letters at no
      other time. The man looks at a bird, which flies in for him to look at.
 
+     Few visitors point at them before they click, so the two show it once, unasked: the first time the man
+     turns his back on the detective, the detective has a turn with the binoculars as if he had been pointed
+     at, and when he has put them away, the man has his. Pointing at either of them, or choosing, ends it.
+
      Positions are in the units of a figure, from the left edge of the picture; the picture is as wide as its
      element, and the two may go beyond it as far as the edges of the window. */
   function makeCast(svg, buttons, landed, took) {
@@ -2192,7 +2197,10 @@
     var alert = false;
     var frozenAt = 0;
     var last = 0; // which way the man strolled last
+    var strolls = 0; // how many times he has set off by himself
     var wary = 0; // until when the man has his doubts about the detective
+    var tour = 0; // the two showing what pointing at them does: 0 not yet, 1 the detective, 2 the man, 3 over
+    var tourAt = 0; // when the detective put the binoculars away
 
     // Hands the binoculars to one of them, or to nobody, and says so.
     function give(a, now) {
@@ -2394,13 +2402,25 @@
     }
 
     function stroll(now) {
-      if (detective.on && !calm && Math.random() < (now < wary ? 0.6 : 0.1)) {
+      // He came on towards the sentence, reading it: the first thing he does by himself is go away from it,
+      // which is when the detective first has his back to look at.
+      var first = !strolls++;
+      if (!first && detective.on && !calm && Math.random() < (now < wary ? 0.6 : 0.1)) {
         wary = 0;
         return eye(now);
       }
       var right = room(man, 1, 3);
       var left = room(man, -1, 3);
-      var dir = !right ? -1 : !left ? 1 : last && Math.random() < 0.3 ? last : last ? -last : 1;
+      if (first && !left && man.heading === 0) {
+        // With no room to go that way he only turns his back on it, and has a look at the time.
+        last = -1;
+        face(man, 180, now);
+        todo(man, among(300, 700), function (t) {
+          begin(man, "watch", among(1000, 1600), t);
+        });
+        return;
+      }
+      var dir = !right ? -1 : !left ? 1 : first ? -1 : last && Math.random() < 0.3 ? last : last ? -last : 1;
       var steps = dir > 0 ? right : left;
       if (!steps) {
         // No room to walk: he reads, or looks at the time.
@@ -2841,6 +2861,8 @@
       // Who has the binoculars: "a" the detective, "b" the man, or nobody.
       hold: function (id) {
         wanted = id === "a" ? detective : id === "b" ? man : null;
+        // A visitor who points at one of them has found out what it does: they need not show it any more.
+        if (wanted) tour = 3;
         // Whoever is pointed at gets them at once. One who was, and is no longer, has his look first: `step`
         // sees to that.
         if (wanted) give(wanted, performance.now());
@@ -2867,7 +2889,10 @@
       calm: function (on) {
         if (on === calm) return;
         calm = on;
-        if (on) cover = null;
+        if (on) {
+          cover = null;
+          tour = 3;
+        }
         ground();
       },
       seen: function (on) {
@@ -3040,6 +3065,23 @@
             var left = lookAt ? LOOK - (now - lookAt) : GIVE_UP - (now - heldAt);
             if (left <= 0) give(null, now);
             else due(left);
+          }
+        }
+
+        // The first time the man has turned his back on the detective, the detective has his turn with the
+        // binoculars, as if a visitor had pointed at him; once he has put them away, the man has his.
+        if (tour < 3 && !calm && seen && man.on && detective.on) {
+          if (tour === 0 && !holder && man.heading === 180 && !man.turning && !man.aside) {
+            tour = 1;
+            give(detective, now);
+          } else if (tour === 1 && !holder) {
+            if (!tourAt) tourAt = now;
+            if (now - tourAt >= TOUR_GAP) {
+              tour = 2;
+              give(man, now);
+            } else due(TOUR_GAP - (now - tourAt));
+          } else if (tour === 2 && !holder) {
+            tour = 3;
           }
         }
 
@@ -3229,15 +3271,16 @@
         // What each of them has his eyes on, besides what he is doing: the pointer, and the man the bird as it
         // goes.
         var gone = holder !== man && man.on && !man.gesture ? bird.at() : null;
-        // It takes each a moment to look at what he has noticed.
-        function seen(a) {
+        // It takes each a moment to look at what he has noticed. (Not called `seen`: that is whether the scene
+        // is in the window, which the two need to know below.)
+        function noticed(a) {
           if (!a.minds) return null;
           if (now - a.mindAt >= REACT) return a.minds;
           due(REACT - (now - a.mindAt));
           return null;
         }
-        attend(man, seen(man) || gone, now, dt);
-        attend(d, now - d.mindAt < WARY_LOOK ? seen(d) : null, now, dt);
+        attend(man, noticed(man) || gone, now, dt);
+        attend(d, now - d.mindAt < WARY_LOOK ? noticed(d) : null, now, dt);
         d.walker.hold(freeze);
         if (spyTo !== d.spy.to()) d.spy.send(spyTo, now, spyTo ? LEAN_IN : quick ? 520 : LEAN_OUT);
         // His weight on the letters: on the one under his foot once it is down, on the other once his hand is.
@@ -4107,6 +4150,10 @@
     function hint(reading) {
       if (reading) stage.setAttribute("data-hint", reading);
       else stage.removeAttribute("data-hint");
+      // The name of whoever has them is shown as it is when it is pointed at, also when nobody points.
+      buttons.forEach(function (b) {
+        b.classList.toggle("is-holding", b.getAttribute("data-reading") === reading);
+      });
     }
 
     function point(reading) {

@@ -847,8 +847,10 @@ strong {
     text-decoration-color 0.25s;
 }
 
+/* While he has the binoculars his name looks pointed at, also when the scene hands them to him itself. */
 .actor:hover .actor-label,
-.actor:focus-visible .actor-label {
+.actor:focus-visible .actor-label,
+.actor.is-holding .actor-label {
   color: var(--fig-ink);
   text-decoration-color: currentColor;
 }

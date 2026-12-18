@@ -54,7 +54,8 @@ under reduced motion, so a screenshot taken that way cannot show a fault in them
 the two people and let the pointer go again, choose one, then the other, then the same one again, and change your
 mind while an object is being built. Where the papers are listed (the home page and Publications), watch each
 picture being drawn, then point at its entry and watch it play again. The site has no test
-suite; the check is the build output and the rendered pages.
+suite; the check is the build output and the rendered pages. Let the home page play once without touching
+anything: after the man first turns his back, the detective and then the man take out the binoculars.
 
 ## The experiment on the home page
 
@@ -123,6 +124,13 @@ is only a button with a name, which the script keeps under its figure.
   their world. Narrower, the two stand in a strip under the sentence and nothing is leant on. Under reduced motion
   nobody walks: a figure pointed at has the binoculars where he stands.
 - Each of them minds the visitor's pointer when it comes near: the head follows it, and turns away after a while.
+- Few visitors point at them before they click, so the scene shows it once (`tour` in `makeCast`): the first time
+  the man turns his back on the detective, the detective has a turn with the binoculars as if he had been pointed
+  at, and when he has put them away, the man has his. The man's first move after reading the sentence is away from
+  it (where he has no room to walk, he turns round and looks at his watch), so this comes soon after the question
+  is typed. Pointing at either of them, or choosing, ends it. Whoever has the binoculars has his name shown as if
+  pointed at (`is-holding`), and the sentence shows what he would group, as under the pointer.
+- Out of the window the two finish what they are doing and then rest until the scene is in view again.
 
 ## The pictures beside the papers
 
