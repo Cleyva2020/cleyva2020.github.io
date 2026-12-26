@@ -20,12 +20,10 @@ This is Carlos A. Leyva-Capote's personal site: a small Jekyll site with its own
 - `_pages/`: one file per page. `about.md` is the home page; its front matter feeds the hero and the Research section.
 - `_layouts/`: `default` (shell), `home`, `page`, `bib` (one publication, used by jekyll-scholar), `redirect`.
 - `_includes/`: `head`, `nav`, `footer`, `news-list`, the two figures (`figure-ambiguity`, `figure-lineage`),
-  `repo-figure` (the small chart beside a repository), `pub-visual` (the picture beside a paper, one of the drawings
-  in `visuals/`) and four small parts: `mark` (the site mark), `icon` (every icon, as inline SVG), `socials` (the
-  row of profile buttons) and `logo` (an organisation's logo in a tile).
-- `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `repos.yml` (the repositories on the home page: `about`
-  is each repository's own description on GitHub, word for word; `asks` and `found` are sentences of its README, and
-  every number in `figure` is in the README's abstract), `visuals.yml` (which paper has which picture, and what the
+  `pub-visual` (the picture beside a paper, one of the drawings in `visuals/`) and four small parts: `mark` (the site
+  mark), `icon` (every icon, as inline SVG), `socials` (the row of profile buttons) and `logo` (an organisation's logo
+  in a tile).
+- `_data/`: `experience.yml`, `socials.yml`, `coauthors.yml`, `visuals.yml` (which paper has which picture, and what the
   picture shows, in words), `citations.yml` (written by a workflow; a hand
   edit lasts until its next run), `derivation.json` (the two derivations the experiment plays, written by
   `_src/derivation/run.sh` from the parser's report; not edited by hand).
@@ -181,18 +179,17 @@ beside it in the footer.
 - The home page is a row of chapters (`.ch`), each under a hairline; one of them sits on a white band (`.band`). The
   heading of a chapter is a quiet label (`.h`); what it introduces is the large thing.
 - About: the introduction starts level with the head of the portrait and where he studied (`.edu`) ends level with
-  its foot. Experiments: each repository has its question, what it found and a small chart
-  (`_includes/repo-figure.html`: `bars`, `split` or `pairs`), in one ink, every mark named on its own row.
+  its foot.
 - Hobbies is one screen on a wide display: the photographs take the height the window leaves (`100svh` less the
   header, the names and the captions). If a photograph or a line is added there, check that it still fits.
 - Until Schibsted Grotesk has arrived the text is set in Arial, scaled for each weight to take the same room
   (`Schibsted Grotesk fallback` at the top of the stylesheet), so the name does not shrink and nothing moves when
   it comes. If the weights in use change, or the typeface, measure the scales again.
 - Type: Schibsted Grotesk for everything. Baskervville is kept for language and for questions: italic for language
-  under study (the bracketed fragments, the Latin motto), upright for the example sentence, the question the
-  research turns on and the question each repository asks. The accent colour marks a structure that is being
-  pointed at, nothing else. In a picture beside a paper that is the one thing the paper is about: the phrase that
-  attaches in two places, the derivation that is chosen, the sentence as it was rewritten.
+  under study (the bracketed fragments, the Latin motto), upright for the example sentence and the question the
+  research turns on. The accent colour marks a structure that is being pointed at, nothing else. In a picture beside
+  a paper that is the one thing the paper is about: the phrase that attaches in two places, the derivation that is
+  chosen, the sentence as it was rewritten.
 - Wrapping: headings are balanced, names and dates carry `.nb` so they never break, and the large lines (the name, a
   page title, the address in the footer) are sized from the viewport so they fit a narrow phone.
 - Images: WebP for photos, PNG for logos, with `width` and `height` set in the markup. In `_data/experience.yml`,

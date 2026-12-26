@@ -19,7 +19,6 @@ small [Jekyll](https://jekyllrb.com) site with its own layouts and one styleshee
 | Navigation, site title and description      | `_config.yml`                                                           |
 | CV                                          | replace `assets/pdf/Carlos_Leyva_CV.pdf`                                |
 | Colours, type, layout                       | `assets/css/site.css` (colours and fonts are the variables at the top)  |
-| The repositories on the home page           | `_data/repos.yml` (question, finding and the numbers of the small chart) |
 | The experiment on the home page             | `_includes/figure-ambiguity.html`, `assets/js/site.js` (which also draws the two people) |
 | The derivations the experiment plays        | `_data/derivation.json`, written by `_src/derivation/run.sh` (see below)  |
 | Icons                                       | `_includes/icon.html`                                                   |

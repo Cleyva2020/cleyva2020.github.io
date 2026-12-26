@@ -150,45 +150,6 @@ layout: default
   </div>
 </section>
 
-{%- comment -%}
-  Recent public repositories (_data/repos.yml). Each has the question it asks, what it found, in the words of its
-  README, and a small chart of the numbers that say so.
-{%- endcomment -%}
-{%- if site.data.repos -%}
-  <section class="ch" aria-labelledby="h-code">
-    <div class="wrap split">
-      <div class="aside">
-        <h2 class="h" id="h-code">Experiments</h2>
-        <p class="more">
-          <a href="https://github.com/{{ socials.github_username }}">github.com/{{ socials.github_username }}{% include icon.html name="arrow" %}</a>
-        </p>
-      </div>
-      <div class="main">
-        <ul class="repos">
-          {%- for repo in site.data.repos -%}
-            <li>
-              <a class="repo" href="https://github.com/{{ socials.github_username }}/{{ repo.name }}">
-                <span class="repo-about">{{ repo.asks | default: repo.about }}</span>
-                {%- if repo.found or repo.figure -%}
-                  <span class="repo-body">
-                    {%- if repo.found -%}<span class="repo-found">{{ repo.found }}</span>{%- endif -%}
-                    {%- if repo.figure -%}{% include repo-figure.html figure=repo.figure %}{%- endif -%}
-                  </span>
-                {%- endif -%}
-                <span class="repo-meta">
-                  <span class="repo-name">{% include icon.html name="github" %}{{ repo.name }}</span>
-                  <span class="repo-lang">{{ repo.language }}</span>
-                  {%- include icon.html name="arrow" -%}
-                </span>
-              </a>
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </div>
-  </section>
-{%- endif -%}
-
 <section class="ch band" aria-labelledby="h-exp">
   <div class="wrap">
     <div class="ch-head">
